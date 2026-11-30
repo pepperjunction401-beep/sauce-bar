@@ -2191,7 +2191,7 @@
 #pj-merc-detail .pj-merc-properties{width:100%;display:flex;flex-direction:column;gap:clamp(3px,.35vw,6px)}
 #pj-merc-detail .pj-merc-property{display:grid;grid-template-columns:47% 1fr;gap:4%;align-items:center;text-align:left;border-bottom:1px solid #b98a39;padding:0 0 clamp(2px,.4vw,6px)}
 /* Cast-brass classification nameplates: layered metallic patina, bevel, and rivets. */
-#pj-merc-detail .pj-merc-property span{
+#pj-merc-detail .pj-merc-property span,#pj-merc-detail #pj-merc-return{
  position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(26px,2.6vw,33px);
  box-sizing:border-box;padding:clamp(4px,.42vw,7px) clamp(10px,1vw,15px);isolation:isolate;
  color:#fff0c0;text-align:center;text-shadow:0 1px 1px #150b02,0 -1px 0 #f2c27155;
@@ -2200,14 +2200,14 @@
  background:linear-gradient(180deg,#f1c977 0%,#bb8434 8%,#764619 17%,#3b210d 48%,#5a330f 79%,#b97c29 91%,#e6b662 100%);
  box-shadow:inset 0 1px 0 #ffe3a5,inset 0 -1px 0 #1e0d03,inset 1px 0 0 #e6b46588,inset -1px 0 0 #1d0e03,0 1px 1px #000c,0 3px 5px #0009;
 }
-#pj-merc-detail .pj-merc-property span::before,#pj-merc-detail .pj-merc-property span::after{
+#pj-merc-detail .pj-merc-property span::before,#pj-merc-detail .pj-merc-property span::after,#pj-merc-detail #pj-merc-return::before,#pj-merc-detail #pj-merc-return::after{
  content:'';position:absolute;top:50%;width:clamp(3px,.38vw,5px);height:clamp(3px,.38vw,5px);
  border-radius:50%;transform:translateY(-50%);pointer-events:none;
  background:radial-gradient(circle at 31% 27%,#fff2ba 0%,#d4a44f 25%,#79501e 66%,#35200b 100%);
  box-shadow:0 0 0 1px #281707,0 1px 1px #0008;
 }
-#pj-merc-detail .pj-merc-property span::before{left:clamp(3px,.45vw,6px)}
-#pj-merc-detail .pj-merc-property span::after{right:clamp(3px,.45vw,6px)}
+#pj-merc-detail .pj-merc-property span::before,#pj-merc-detail #pj-merc-return::before{left:clamp(3px,.45vw,6px)}
+#pj-merc-detail .pj-merc-property span::after,#pj-merc-detail #pj-merc-return::after{right:clamp(3px,.45vw,6px)}
 #pj-merc-detail .pj-merc-property strong{text-shadow:0 1px 2px #000a}
 #pj-merc-detail .pj-merc-property strong{color:#ffe2ae;font:700 clamp(10px,1.4vw,18px)/1.15 Georgia,serif;overflow-wrap:anywhere}
 #pj-merc-detail #pj-merc-flavor{font:clamp(9px,1.25vw,16px)/1.2 Georgia,serif}
@@ -2248,6 +2248,15 @@
   top:17%;right:11%;font-size:clamp(15px,4.5vw,23px);
   transform:rotate(8deg);
  }
+}
+/* Mercantile return navigation: shared brass nameplate, upper-left alcove. */
+#pj-merc-detail #pj-merc-return{position:absolute;top:4%;left:4%;z-index:4;white-space:nowrap;cursor:pointer;padding-inline:clamp(14px,1.5vw,20px)}
+#pj-merc-detail #pj-merc-return:focus-visible{outline:2px solid #fff0c0;outline-offset:3px}
+@media(max-width:650px){
+ #pj-merc-detail #pj-merc-return{top:4%;left:4%;min-height:44px;font-size:clamp(10px,2.5vw,13px);padding:6px 14px}
+}
+@media(max-width:650px) and (orientation:portrait){
+ #pj-merc-detail #pj-merc-return{top:-44px;left:4%}
 }
 /* Mobile-only full-cabinet stage: maintain original cabinet artwork and proportions. */
 .pj-merc-cabinet-layer{display:none}
