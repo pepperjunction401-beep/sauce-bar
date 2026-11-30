@@ -2285,6 +2285,32 @@
 #pj-merc-3d:active{cursor:grabbing}
 #pj-merc-3d canvas{display:block;width:100%;height:100%;touch-action:none}
 #pj-merc-3d:focus-visible{outline:2px solid #f7dcac}
+/* Shared phone portrait showcase: taller cabinet, contained board and touch controls. */
+@media(max-width:650px) and (orientation:portrait){
+ #pj-merc-detail{padding:0;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
+ #pj-merc-detail .pj-merc-alcove{width:100%;aspect-ratio:auto;height:auto;min-height:clamp(350px,100vw,510px);margin:auto 0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:minmax(0,1fr);padding:18% 10% 17% 11%;gap:3%;align-items:stretch}
+ #pj-merc-detail #pj-merc-return{top:17%;left:11%;min-height:32px;padding:5px 10px;font-size:clamp(9px,2.4vw,12px);max-width:37%}
+ #pj-merc-detail #pj-merc-return::before{left:3px}
+ #pj-merc-detail #pj-merc-return::after{right:3px}
+ #pj-merc-detail .pj-merc-alcove-bottle{left:12%;width:35%;bottom:17%;height:52%}
+ #pj-merc-detail #pj-merc-3d{left:11%;width:37%;bottom:17%;height:52%}
+ #pj-merc-detail .pj-merc-price{top:17%;right:11%;font-size:clamp(15px,4.3vw,25px)}
+ #pj-merc-detail .pj-merc-price.is-pending{font-size:clamp(8px,2.3vw,12px);transform:none}
+ #pj-merc-detail .pj-merc-board{grid-column:2;position:relative;inset:auto;width:100%;height:auto;min-width:0;min-height:0;padding:30px 0 0;gap:5px;justify-content:center;overflow:visible}
+ #pj-merc-detail #pj-merc-focus-title{font-size:clamp(12px,3.5vw,18px);line-height:1.08;overflow-wrap:anywhere}
+ #pj-merc-detail .pj-merc-properties{gap:4px}
+ #pj-merc-detail .pj-merc-property{grid-template-columns:minmax(0,48%) minmax(0,1fr);gap:4%;padding-bottom:3px}
+ #pj-merc-detail .pj-merc-property span{font-size:clamp(8px,2.15vw,11px);min-height:23px;padding:3px 6px;letter-spacing:0}
+ #pj-merc-detail .pj-merc-property span::before{left:2px}
+ #pj-merc-detail .pj-merc-property span::after{right:2px}
+ #pj-merc-detail .pj-merc-property strong{font-size:clamp(9px,2.5vw,13px);line-height:1.12}
+ #pj-merc-detail #pj-merc-flavor{font-size:clamp(9px,2.5vw,13px);overflow-wrap:anywhere}
+ #pj-merc-detail .pj-merc-rating{padding:3px 1px}
+ #pj-merc-detail .pj-merc-rating::before,#pj-merc-detail .pj-merc-rating::after{display:none}
+ #pj-merc-detail .pj-merc-actions{position:static;inset:auto;width:100%;grid-template-columns:minmax(0,1fr);gap:5px}
+ #pj-merc-detail .pj-merc-actions a{min-height:44px;padding:5px 3px;font-size:clamp(10px,2.6vw,13px)}
+ #pj-merc-detail .pj-merc-actions .pj-merc-quantity button{min-height:44px}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
