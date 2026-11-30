@@ -2855,7 +2855,7 @@ async function startMerc3D(p){
     renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(active())stopMerc3D()},{signal});
     host.append(renderer.domElement);host.hidden=false;resize();apply();renderer.render(scene,camera);image.style.visibility='hidden';
     observer=new ResizeObserver(resize);observer.observe(host);
-    function tick(now){if(!active()||disposed)return;try{const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(!document.hidden&&!reduced.matches&&!pointers.size&&now-lastInput>5000){const blend=1-Math.exp(-5*dt);pitch*=1-blend;roll*=1-blend;zoom+=(1-zoom)*blend;yaw+=Math.PI*2/20*dt}apply();renderer.render(scene,camera);frame=requestAnimationFrame(tick)}catch(e){console.warn('Mercantile 3D rendering unavailable',e);stopMerc3D()}}
+    function tick(now){if(!active()||disposed)return;try{const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(!document.hidden&&!reduced.matches&&!pointers.size&&now-lastInput>2000){const blend=1-Math.exp(-5*dt);pitch*=1-blend;roll*=1-blend;zoom+=(1-zoom)*blend;yaw+=Math.PI*2/12*dt}apply();renderer.render(scene,camera);frame=requestAnimationFrame(tick)}catch(e){console.warn('Mercantile 3D rendering unavailable',e);stopMerc3D()}}
     frame=requestAnimationFrame(tick);
   }catch(e){cleanup();if(active()){merc3dCleanup=null;host.hidden=true;image.style.visibility='';console.warn('Mercantile 3D unavailable; showing bottle image',e)}}
 }
