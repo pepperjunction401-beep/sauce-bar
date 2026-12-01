@@ -4773,6 +4773,7 @@ document.addEventListener('click',function(event){
 <script src="assets/js/cart-engine.js"></script>
 <script src="assets/js/cart-drawer.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 <script src="assets/js/pj-auth.js"></script>
 <script src="assets/js/pj-review-data.js"></script>
 <script src="assets/js/pj-review-board-live.js"></script>
@@ -5275,6 +5276,15 @@ document.addEventListener('click',function(event){
         stateNote.textContent='Your Badge Depot · Earned badges appear in full color; others remain locked.';
         if(depotFrame)depotFrame.hidden=false;
         if(depotFrame)depotFrame.style.height=Math.max(doc.body.scrollHeight,750)+'px';
+        // Mount presentation only after the existing authenticated projection.
+        if(depotFrame && loyaltyReady && !depotFrame.dataset.pjLoyalty3dMounted){
+          depotFrame.dataset.pjLoyalty3dMounted='pending';
+          import('./assets/js/pj-loyalty-3d.mjs').then(function(module){
+            if(!depotFrame.isConnected || depotFrame.contentDocument!==doc)return;
+            module.mount(depotFrame);
+            depotFrame.dataset.pjLoyalty3dMounted='true';
+          }).catch(function(error){console.warn('Loyalty 3D presentation unavailable',error);});
+        }
       }
       // The iframe first exposes about:blank with readyState='complete', before
       // its srcdoc State cards exist. Painting that blank document falsely marks
