@@ -2257,7 +2257,7 @@
 }
 /* Mobile-only full-cabinet stage: maintain original cabinet artwork and proportions. */
 .pj-merc-cabinet-layer{display:none}
-@media(max-width:650px){
+/* An explicitly opened cabinet retains its layout at every viewport size. */
  .pj-merc-cabinet-layer.is-visible{display:flex}
  .pj-merc-cabinet-layer{padding:0;background:#090706}
  .pj-merc-cabinet-wrap{width:100vw;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center}
@@ -2271,6 +2271,13 @@
  .pj-merc-cabinet-hotspots button img{display:block;flex:1 1 0;min-width:0;max-width:30%;height:74%;object-fit:contain;object-position:bottom center;filter:drop-shadow(1px 2px 1px #000b);pointer-events:none}
  .pj-merc-cabinet-hotspots button:active img{transform:translateY(-2px)}
  .pj-merc-cabinet-hotspots button:focus-visible{outline:2px solid #f3d49b;outline-offset:-2px}
+/* Mercantile phone landscape: fit the active stage to the changing browser viewport.
+   Scope to the three overlays; preserve ordinary desktop and portrait presentation. */
+@media (orientation:landscape) and (max-height:650px) and (pointer:coarse){
+ .pj-merc-layer{box-sizing:border-box;bottom:auto;height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain}
+ .pj-merc-cabinet-wrap{width:min(100%,calc((100dvh - 44px)*1.5));max-height:100%;overflow:auto}
+ .pj-merc-frame{max-height:100%;max-width:100%}
+ #pj-merc-detail .pj-merc-alcove{width:min(1100px,96vw,calc((100dvh - 24px)*1.75687));flex:none}
 }
 @media(prefers-reduced-motion:reduce){.pj-merc-frame,.pj-merc-alcove{animation:none}.pj-merc-bottle img{transition:none}}
 </style>
@@ -2776,7 +2783,7 @@ const groups=[
 ['SNACKS',p=>p.Category==='SNACKS'],
 ['OILS & VINEGARS',p=>p.Category==='Olive Oil/Vinegar']
 ];
-const el=id=>document.getElementById(id);const shelf=el('pj-merc-shelf'),detail=el('pj-merc-detail'),cabinet=el('pj-merc-cabinet');const isMobileMerc=()=>window.matchMedia('(max-width:650px)').matches;let data=[],trigger=null,lastBottle=null,currentProduct=null,currentCommercial=null,priceRequest=0,ratingRequest=0;
+const el=id=>document.getElementById(id);const shelf=el('pj-merc-shelf'),detail=el('pj-merc-detail'),cabinet=el('pj-merc-cabinet');const isMobileMerc=()=>window.matchMedia('(max-width:650px), (max-height:650px) and (pointer:coarse)').matches;let data=[],trigger=null,lastBottle=null,currentProduct=null,currentCommercial=null,priceRequest=0,ratingRequest=0;
 function show(layer,on){layer.classList.toggle('is-visible',on);layer.setAttribute('aria-hidden',String(!on));document.body.style.overflow=shelf.classList.contains('is-visible')||detail.classList.contains('is-visible')||cabinet.classList.contains('is-visible')?'hidden':''}
 function openShelf(i,button){if(!data.length)return;show(cabinet,false);trigger=button;const items=data.filter(groups[i][1]).filter(p=>art[p.slug]);const two=items.length>6;el('pj-merc-title').textContent=groups[i][0]+'';el('pj-merc-shelf-art').src='assets/mercantile/'+(two?'Pullman_Expanded_2_Shelves.jpg':'Pullman_Expanded_1_Shelves.jpg');const slots=el('pj-merc-products');slots.className='pj-merc-bottles '+(two?'two':'one');slots.dataset.dept=String(i);slots.style.setProperty('--pj-merc-columns',Math.max(1,two?Math.ceil(items.length/2):items.length));slots.replaceChildren();items.forEach((p,index)=>{const b=document.createElement('button');b.type='button';b.className='pj-merc-bottle'+(two&&index<Math.ceil(items.length/2)?' pj-merc-upper':'');b.setAttribute('aria-label','Inspect '+p['Product Name']);b.title=p['Product Name'];b.dataset.pjMercSlug=p.slug;const img=document.createElement('img');img.src=art[p.slug];img.alt='';b.append(img);b.addEventListener('click',()=>openBottle(p,b));slots.append(b)});show(shelf,true);el('pj-merc-exit').focus({preventScroll:true})}
 function mercQuantity(){if(!currentProduct||!window.PJCart)return 0;const item=window.PJCart.read().items.find(x=>x.product_id===currentProduct.slug);return item?Number(item.quantity)||0:0}
@@ -2888,7 +2895,7 @@ el('pj-merc-add').addEventListener('click',()=>{if(!currentProduct||!currentComm
 });
 el('pj-merc-subtract').addEventListener('click',()=>{if(currentProduct&&window.PJCart&&mercQuantity()>0){window.PJCart.decrement(currentProduct.slug);refreshMercCart()}});
 window.addEventListener('pj-cart-updated',refreshMercCart);
-function backBottle(){stopMerc3D();show(detail,false);show(shelf,true);lastBottle?.focus({preventScroll:true})}function closeShelf(){show(shelf,false);if(isMobileMerc()){show(cabinet,true);el('pj-merc-cabinet-close').focus({preventScroll:true})}else trigger?.focus({preventScroll:true})}
+function backBottle(){stopMerc3D();show(detail,false);show(shelf,true);lastBottle?.focus({preventScroll:true})}function closeShelf(){show(shelf,false);if(trigger?.closest('#pj-merc-cabinet-hotspots')||isMobileMerc()){show(cabinet,true);el('pj-merc-cabinet-close').focus({preventScroll:true})}else trigger?.focus({preventScroll:true})}
 function populateCabinet(){
   const buttons=el('pj-merc-cabinet-hotspots').querySelectorAll('[data-pj-cabinet-dept]');
   buttons.forEach(button=>{
