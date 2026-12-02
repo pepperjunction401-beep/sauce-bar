@@ -100,7 +100,7 @@ export function mount(frame){
     const h=Math.max(1,Math.round(e.host.clientHeight*Math.min(devicePixelRatio||1,1.75)));
     if(w<2||h<2)return;
     const {scene,camera,turn,tilt,side}=e.model;
-    const aspect=w/h, span=1.52/e.zoom;
+    const aspect=w/h, span=1.32/e.zoom;
     camera.left=-span*Math.max(1,aspect);camera.right=-camera.left;
     camera.top=span*Math.max(1,1/aspect);camera.bottom=-camera.top;camera.updateProjectionMatrix();
     turn.rotation.y=e.yaw;tilt.rotation.x=e.pitch;side.rotation.z=e.roll;

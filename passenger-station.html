@@ -1881,6 +1881,10 @@ body {
   padding: 8px 6px 10px;
 }
 #loyalty .pj-loyalty-stage { overflow: hidden; }
+/* Balance-qualified Loyalty cards only: use existing depot burgundy. */
+#loyalty .pj-loyalty-card:not(.unearned):not([aria-disabled=&quot;true&quot;]) .pj-loyalty-upper {
+  background: var(--depot-burgundy, #750E0D);
+}
 #loyalty .pj-loyalty-details {
   flex: 1;
   padding: 8px 8px 12px;
