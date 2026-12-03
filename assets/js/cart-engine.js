@@ -24,16 +24,24 @@
   var cashRegisterAudio = null;
   var cartEngineScript = document.currentScript;
 
+  function prepareCashRegister() {
+    if (!cashRegisterAudio) {
+      var audioUrl = cartEngineScript && cartEngineScript.src
+        ? new URL('../audio/pj_cash_register.mp3', cartEngineScript.src).href
+        : 'assets/audio/pj_cash_register.mp3';
+      var audio = new Audio();
+      audio.preload = 'auto';
+      audio.volume = 0.35;
+      audio.src = audioUrl;
+      cashRegisterAudio = audio;
+    }
+    return cashRegisterAudio;
+  }
+
   // Optional shopping feedback; never interrupt a cart operation.
   function playCashRegister() {
     try {
-      if (!cashRegisterAudio) {
-        var audioUrl = cartEngineScript && cartEngineScript.src
-          ? new URL('../audio/pj_cash_register.mp3', cartEngineScript.src).href
-          : 'assets/audio/pj_cash_register.mp3';
-        cashRegisterAudio = new Audio(audioUrl);
-        cashRegisterAudio.volume = 0.35;
-      }
+      prepareCashRegister();
       cashRegisterAudio.pause();
       cashRegisterAudio.currentTime = 0;
       var playback = cashRegisterAudio.play();
@@ -1231,5 +1239,12 @@
   };
 
   notify();
+
+  // Prepare the small sound on touch-first devices; desktop remains lazy.
+  try {
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+      prepareCashRegister();
+    }
+  } catch (_) {}
 
 })();
