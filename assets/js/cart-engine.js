@@ -264,29 +264,33 @@
   function updateQuantity(productId, quantity) {
     var qty = normalizeQty(quantity);
     var cart = readCart();
+    var increased = false;
 
     cart.items = cart.items.map(function (item) {
       if (item.product_id === productId && !isReviewReward(item)) {
+        if (qty > normalizeQty(item.quantity)) increased = true;
         item.quantity = qty;
       }
       return item;
     });
 
-    writeCart(cart);
+    if (writeCart(cart) && increased) playCashRegister();
     return getCartSummary();
   }
 
   function increment(productId) {
     var cart = readCart();
+    var increased = false;
 
     cart.items = cart.items.map(function (item) {
       if (item.product_id === productId && !isReviewReward(item)) {
         item.quantity = normalizeQty(item.quantity) + 1;
+        increased = true;
       }
       return item;
     });
 
-    writeCart(cart);
+    if (writeCart(cart) && increased) playCashRegister();
     return getCartSummary();
   }
 
