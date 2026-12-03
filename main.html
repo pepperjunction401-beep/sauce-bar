@@ -2286,7 +2286,7 @@
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredericka+the+Great&display=swap">
 <style>
-/* Stanky-only GLB pilot: transparent canvas over the original alcove; static image remains fallback. */
+/* Universal Mercantile GLB showcase: transparent canvas; static image remains fallback. */
 #pj-merc-3d{position:absolute;left:16%;bottom:16%;width:36%;height:59%;z-index:2;touch-action:none;cursor:grab;outline-offset:2px}
 #pj-merc-3d[hidden]{display:none!important}
 #pj-merc-3d:active{cursor:grabbing}
@@ -2837,8 +2837,17 @@ function refreshMercRating(p){
     ratingEl.hidden=false;
   }).catch(()=>{if(request===ratingRequest)ratingEl.hidden=true;});
 }
-/* Stanky GLB pilot. Presentation only; no commercial or discovery authority. */
-const mercModels={'stanky-honey-mango-habanero':'assets/mercantile/3D/3D_stanky_honey_mango_habanero.glb'};
+/* Universal GLB discovery from the existing authoritative catalog slug. Presentation only. */
+function mercModelPath(slug){
+  if(typeof slug!=='string'||! /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))return null;
+  return 'assets/mercantile/3D/3D_'+slug.replace(/-/g,'_')+'.glb';
+}
+async function mercModelAvailable(path,signal){
+  const response=await fetch(path,{method:'HEAD',signal,cache:'no-cache'});
+  if(!response.ok)return false;
+  const type=(response.headers.get('content-type')||'').toLowerCase();
+  return !type.includes('text/html')&&!type.includes('application/xhtml+xml');
+}
 let merc3dGeneration=0,merc3dCleanup=null;
 function stopMerc3D(){
   ++merc3dGeneration;
@@ -2847,7 +2856,7 @@ function stopMerc3D(){
 }
 async function startMerc3D(p){
   stopMerc3D();
-  const model=mercModels[p.slug];if(!model)return;
+  const model=mercModelPath(p.slug);if(!model)return;
   const generation=merc3dGeneration,host=el('pj-merc-3d'),image=el('pj-merc-focus-img');
   const active=()=>generation===merc3dGeneration&&currentProduct?.slug===p.slug&&detail.classList.contains('is-visible');
   let renderer=null,root=null,frame=0,observer=null,disposed=false;
@@ -2856,6 +2865,9 @@ async function startMerc3D(p){
   const cleanup=()=>{if(disposed)return;disposed=true;events.abort();cancelAnimationFrame(frame);observer?.disconnect();disposeRoot();if(renderer){renderer.dispose();renderer.domElement.remove();renderer=null}};
   merc3dCleanup=cleanup;
   try{
+    const available=await mercModelAvailable(model,signal);
+    if(!active()||disposed)return;
+    if(!available){cleanup();merc3dCleanup=null;return}
     const [T,{GLTFLoader}]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js')]);
     if(!active()||disposed)return;
     const gltf=await new GLTFLoader().loadAsync(model);
