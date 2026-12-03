@@ -21,6 +21,27 @@
     '.supabase.co/functions/v1/square-checkout';
   var lifetimeContext = null;
   var checkoutInFlight = false;
+  var cashRegisterAudio = null;
+  var cartEngineScript = document.currentScript;
+
+  // Optional shopping feedback; never interrupt a cart operation.
+  function playCashRegister() {
+    try {
+      if (!cashRegisterAudio) {
+        var audioUrl = cartEngineScript && cartEngineScript.src
+          ? new URL('../audio/pj_cash_register.mp3', cartEngineScript.src).href
+          : 'assets/audio/pj_cash_register.mp3';
+        cashRegisterAudio = new Audio(audioUrl);
+        cashRegisterAudio.volume = 0.35;
+      }
+      cashRegisterAudio.pause();
+      cashRegisterAudio.currentTime = 0;
+      var playback = cashRegisterAudio.play();
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(function () {});
+      }
+    } catch (_) {}
+  }
 
   function money(value) {
     var n = Number(value || 0);
@@ -61,8 +82,10 @@
     try {
       sessionStorage.setItem(CART_KEY, JSON.stringify(cart));
       notify();
+      return true;
     } catch (e) {
       console.warn('PJCart: sessionStorage unavailable.', e);
+      return false;
     }
   }
 
@@ -221,7 +244,7 @@
       cart.items.push(item);
     }
 
-    writeCart(cart);
+    if (writeCart(cart)) playCashRegister();
     return getCartSummary();
   }
 
