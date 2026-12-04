@@ -5280,6 +5280,15 @@ document.addEventListener('click',function(event){
         stateNote.textContent='Your Badge Depot · Earned badges appear in full color; others remain locked.';
         if(depotFrame)depotFrame.hidden=false;
         if(depotFrame)depotFrame.style.height=Math.max(doc.body.scrollHeight,750)+'px';
+        // Purchase Progress presentation is isolated from Loyalty Bridge and awards.
+        if(depotFrame && !results[5].error && !depotFrame.dataset.pjProgress3dMounted){
+          depotFrame.dataset.pjProgress3dMounted='pending';
+          import('./assets/js/pj-purchase-progress-3d.mjs').then(function(module){
+            if(!depotFrame.isConnected || depotFrame.contentDocument!==doc){delete depotFrame.dataset.pjProgress3dMounted;return;}
+            module.mount(depotFrame);
+            depotFrame.dataset.pjProgress3dMounted='true';
+          }).catch(function(error){delete depotFrame.dataset.pjProgress3dMounted;console.warn('Purchase Progress 3D presentation unavailable',error);});
+        }
         // Mount presentation only after the existing authenticated projection.
         if(depotFrame && loyaltyReady && !depotFrame.dataset.pjLoyalty3dMounted){
           depotFrame.dataset.pjLoyalty3dMounted='pending';
