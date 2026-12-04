@@ -2653,6 +2653,81 @@
         '; max-age=' + maxAge + '; path=/; SameSite=Lax';
     }
 
+    // Main lounge ambience: independent of the video mute buttons.
+    var loungeAudio = null;
+    var loungeFade = 0;
+    var loungeAttempt = 0;
+    var loungePending = false;
+    var loungeLeaving = false;
+    var LOUNGE_VOLUME = 0.20;
+    var LOUNGE_FADE_MS = 3000;
+
+    function loungeAllowed() {
+      return !loungeLeaving && !document.hidden &&
+        !document.getElementById('video-gate').classList.contains('active') &&
+        !document.getElementById('bartender-gate').classList.contains('active');
+    }
+
+    function pauseLounge() {
+      loungeAttempt++;
+      loungePending = false;
+      cancelAnimationFrame(loungeFade);
+      if (loungeAudio) loungeAudio.pause();
+    }
+
+    function startLounge() {
+      if (!loungeAllowed() || loungePending) return;
+      if (!loungeAudio) {
+        try {
+          loungeAudio = new Audio('assets/audio/pj_main_lounge_v5.mp3');
+          loungeAudio.preload = 'none';
+          loungeAudio.loop = true;
+        } catch (e) { return; }
+      }
+      if (!loungeAudio.paused) return;
+      var attempt = ++loungeAttempt;
+      loungePending = true;
+      try {
+        loungeAudio.volume = 0;
+        Promise.resolve(loungeAudio.play()).then(function () {
+          if (attempt !== loungeAttempt) return;
+          loungePending = false;
+          if (!loungeAllowed()) { pauseLounge(); return; }
+          var started = performance.now();
+          function fade(now) {
+            if (attempt !== loungeAttempt || !loungeAllowed() || loungeAudio.paused) return;
+            var progress = Math.min(1, (now - started) / LOUNGE_FADE_MS);
+            loungeAudio.volume = LOUNGE_VOLUME * Math.max(0, progress);
+            if (progress < 1) loungeFade = requestAnimationFrame(fade);
+          }
+          loungeFade = requestAnimationFrame(fade);
+        }).catch(function () {
+          if (attempt === loungeAttempt) loungePending = false;
+          // Browser autoplay policy: retry on the next eligible user interaction.
+        });
+      } catch (e) { loungePending = false; }
+    }
+
+    // Retry after a trusted interaction, without starting under an open video gate.
+    document.addEventListener('click', function (event) {
+      if (event.isTrusted) startLounge();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.isTrusted && !event.repeat) startLounge();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) pauseLounge();
+      else startLounge();
+    });
+    window.addEventListener('pagehide', function () {
+      loungeLeaving = true;
+      pauseLounge();
+    });
+    window.addEventListener('pageshow', function () {
+      loungeLeaving = false;
+      startLounge();
+    });
+
     // ── Reusable gate wiring: one function builds mute/skip/restart
     //    behavior for any {gate, video, mute, skip, restart} id set ──
     function wireGate(ids) {
@@ -2688,10 +2763,12 @@
         skipBtn.classList.remove('visible');
         clearTimeout(skipTimer);
         if (ids.onClose) ids.onClose();
+        startLounge();
       }
 
       function openGate(startMuted) {
         gate.classList.add('active');
+        pauseLounge();
         video.currentTime = 0;
         video.muted = startMuted;
         updateMuteBtn();
@@ -2763,6 +2840,8 @@
       } else {
         bartender.open(true);
       }
+    } else {
+      startLounge();
     }
   })();
   </script>
