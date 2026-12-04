@@ -1899,7 +1899,7 @@ body {
 #purchase-progress .pj-progress-card{position:relative;min-width:0;display:flex;flex-direction:column;align-items:stretch;align-self:start;isolation:isolate}
 #purchase-progress .pj-progress-globe{position:relative;width:76%;aspect-ratio:1;margin:0 0 0 15.5%;flex:none}
 #purchase-progress .pj-progress-globe .coin-img{filter:drop-shadow(0 3px 8px #0008)}
-#purchase-progress .pj-progress-card.unearned .coin-img{filter:grayscale(100%) brightness(.2) contrast(.75)}
+#purchase-progress .pj-progress-card.unearned{filter:grayscale(100%) contrast(1.12)}
 #purchase-progress .pj-progress-pump{position:relative;width:100%;container-type:inline-size;isolation:isolate}
 #purchase-progress .pj-progress-housing{display:block;width:100%;height:auto}
 #purchase-progress .pj-progress-field{position:absolute;display:flex;justify-content:center;align-items:center;transform:translate(-50%,-50%);font:bold 6cqw/1 Georgia,serif;white-space:nowrap}
@@ -5125,6 +5125,28 @@ document.addEventListener('click',function(event){
           close.onclick=function(){dismiss();bell.focus();};
           history.onkeydown=function(e){if(e.key==='Escape'){e.preventDefault();dismiss();bell.focus();}};
         });
+        // Outside dismissal applies only to Purchase Progress history panels.
+        if(!doc.__pjProgressOutsideDismiss){
+          const dismissOutside=function(event){
+            doc.querySelectorAll('#purchase-progress .pj-progress-history:not([hidden])').forEach(function(history){
+              const bell=history.closest('.pj-progress-card').querySelector('.pj-progress-bell');
+              if(history.contains(event.target)||bell.contains(event.target))return;
+              history.hidden=true;
+              bell.setAttribute('aria-expanded','false');
+            });
+          };
+          doc.addEventListener('click',dismissOutside,true);
+          // The outer Passenger Station is a separate document from the Depot iframe.
+          const dismissOuter=function(){
+            if(depotFrame.contentDocument!==doc){document.removeEventListener('click',dismissOuter,true);return;}
+            doc.querySelectorAll('#purchase-progress .pj-progress-history:not([hidden])').forEach(function(history){
+              history.hidden=true;
+              history.closest('.pj-progress-card').querySelector('.pj-progress-bell').setAttribute('aria-expanded','false');
+            });
+          };
+          document.addEventListener('click',dismissOuter,true);
+          doc.__pjProgressOutsideDismiss=true;
+        }
         // Loyalty Bridge is a LIVING balance-qualified collection, not a
         // permanent earned badge. These statuses come only from the authenticated
         // Phase 3 projection; never from a browser-side credits calculation.
