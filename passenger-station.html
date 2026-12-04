@@ -4817,7 +4817,8 @@ document.addEventListener('click',function(event){
       auth.client.rpc('pj_loyalty_my_collection'),
       auth.client.rpc('pj_state_my_collection'),
       // Review Badge Phase 3 permanent awards; customer-only RLS read.
-      auth.client.from('pj_review_badge_awards').select('tier').eq('customer_id',user.id)
+      auth.client.from('pj_review_badge_awards').select('tier').eq('customer_id',user.id),
+      auth.client.rpc('pj_purchase_progress_my_pump_details')
     ];
     Promise.all(sections).then(function(results){
       // An optional family may not yet exist in the active Supabase project.
@@ -5091,6 +5092,17 @@ document.addEventListener('click',function(event){
         });
         // Purchase Progress stationary display; reuse the existing verified levels.
         const progressLevels=new Map((results[5].data||[]).map(function(a){return [a.badge_code,Number(a.earned_level)];}));
+        const pumpDetails=new Map((!results[14].error&&Array.isArray(results[14].data)?results[14].data:[]).map(function(row){return [row.badge_code,row];}));
+        function pumpTotal(row){
+          if(!row||row.latest_total==null||row.latest_total==='')return '—';
+          const amount=Number(row.latest_total);
+          return Number.isFinite(amount)&&amount>=0?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(amount):'—';
+        }
+        function pumpDate(row){
+          if(!row||!row.first_earned)return '—';
+          const date=new Date(row.first_earned);
+          return Number.isFinite(date.getTime())?new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'2-digit',day:'2-digit',year:'numeric'}).format(date):'—';
+        }
         doc.querySelectorAll('#purchase-progress .pj-progress-card').forEach(function(card){
           const count=progressLevels.get(card.dataset.badgeCode)||0;
           const earned=Number.isSafeInteger(count)&&count>0;
@@ -5099,6 +5111,12 @@ document.addEventListener('click',function(event){
           const housing=card.querySelector('.pj-progress-housing');
           // srcdoc has a production base URL; resolve new assets against the actual host page.
           if(!housing.hasAttribute('src'))housing.src=new URL('assets/badges/purchase-progress/purchase-progress-pump.png',window.location.href).href;
+          const details=earned?pumpDetails.get(card.dataset.badgeCode):null;
+          const total=card.querySelector('.pj-progress-total'),first=card.querySelector('.pj-progress-date');
+          total.textContent=pumpTotal(details);
+          first.textContent=pumpDate(details);
+          total.setAttribute('aria-label','Latest transaction total '+(total.textContent==='—'?'unavailable':total.textContent));
+          first.setAttribute('aria-label','First earned '+(first.textContent==='—'?'unavailable':first.textContent));
           const counter=card.querySelector('.pj-progress-earns');
           counter.textContent=String(earned?count:0).padStart(3,'0');
           counter.setAttribute('aria-label','Achievement count '+String(earned?count:0));
