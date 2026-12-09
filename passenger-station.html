@@ -128,6 +128,7 @@ header{background:#750E0D;border-bottom:2px solid #DFB454}
 .prize-preview{background:#355E3B;border-color:#DFB454}
 .no-image{color:#F3CA68}
 
+
 /* pj-mobile-board-swipe-20261118: presentation-only. Eight cards in a single
    independently scrolling row. Native overflow clamps at the final card. */
 @media (max-width:640px) {
@@ -1378,6 +1379,7 @@ try{if(window.parent!==window){window.parent.addEventListener('scroll',stationPo
       margin-top: 1rem;
       width: 100%;
     }
+
 
     /* G9 State collection: U.S. Census 4 regions / 9 divisions.
        Presentation only; original badge artwork, cards, and flips preserved. */
@@ -4681,7 +4683,7 @@ document.addEventListener('click',function(event){
  const ids=['board','depot','yard'];
  const previous={};
  function fit(id){
-   if(id==='yard')return; // Review Yard maintains its own viewport scrolling.
+   if(id==='yard')return; // Preserve viewport scrolling for the review detail dialog.
    const iframe=document.getElementById('frame-'+id);
    if(!iframe||!iframe.contentDocument)return;
    try{
@@ -4789,6 +4791,7 @@ document.addEventListener('click',function(event){
       link.style.cssText='display:inline-block;margin:12px 8px 0;padding:10px 14px;border:2px solid #F3CA68;border-radius:6px;background:#355E3B;color:#F5E6C8;font:700 12px Josefin Sans,Arial,sans-serif;text-decoration:none';
       header.appendChild(link);
     }).catch(function(){/* Owner shortcut stays hidden if verification fails. */});
+    // Review Board stays hidden until customer-specific purchase evidence is applied.
     if(window.PJReviewBoardLive)window.PJReviewBoardLive.mount();
 
     // Depot presentation adapter: original Command Center artwork and interactions
@@ -4813,7 +4816,7 @@ document.addEventListener('click',function(event){
       auth.client.rpc('pj_milestone_my_awards'),
       auth.client.rpc('pj_loyalty_my_collection'),
       auth.client.rpc('pj_state_my_collection'),
-      // Review Badge: customer-scoped permanent Phase 3 awards only.
+      // Review Badge Phase 3 permanent awards; customer-only RLS read.
       auth.client.from('pj_review_badge_awards').select('tier').eq('customer_id',user.id),
       auth.client.rpc('pj_purchase_progress_my_pump_details')
     ];
@@ -4855,7 +4858,8 @@ document.addEventListener('click',function(event){
       const milestoneAwards=results[10]&&!results[10].error?(results[10].data||[]):[];
       // G9: authenticated read-only State projection; no browser award evaluation.
       // Missing projection leaves State cards locked, without affecting other families.
-      // A missing/failed Review Badge read leaves every Review card locked.
+      // Review Badges are one-time lifetime tiers. Missing/failed projection
+      // leaves all review cards locked and all Easter Egg art concealed.
       const reviewResult=results[13];
       const reviewTiers=new Set(reviewResult&&!reviewResult.error?(reviewResult.data||[])
         .map(function(a){return Number(a.tier);})
@@ -4988,8 +4992,7 @@ document.addEventListener('click',function(event){
             card.hidden=true; // no secret hints or placeholders before verified earned state
           }
           if(sectionId==='reviews'){
-            // Review Badge ownership comes exclusively from authenticated
-            // server-authoritative tier records. No browser review counting.
+            // Only verified permanent Phase 3 awards unlock the review ladder.
             const reviewCards=Array.from(section.querySelectorAll('.badge-grid > .badge-card'));
             const tier=reviewCards.indexOf(card)+1;
             const isEarned=reviewTiers.has(tier);
@@ -4999,7 +5002,8 @@ document.addEventListener('click',function(event){
             const hint=card.querySelector('.depot-unlock');
             if(hint)hint.hidden=isEarned;
             if(tier>=10&&tier<=12){
-              // Do not mount spoiler artwork for an unearned secret badge.
+              // The final three pictures are spoilers. Never mount an image
+              // element or asset URL before an earned-only RLS result exists.
               const secretFile={10:'badge-reporter.png',11:'badge-journalist.png',12:'badge-anchorman.png'}[tier];
               const info=card.querySelector('.badge-info');
               let cover=card.querySelector('.pj-review-secret-cover');
