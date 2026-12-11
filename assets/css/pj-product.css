@@ -1850,3 +1850,8 @@ body {
   .pj-passenger-note-label { font-size: 11px; }
   .pj-passenger-note-value { font-size: 15px; }
 }
+
+/* ── External award link (NYC Hot Sauce Expo) — added 2026-12-11 ──
+   Inherits the surrounding text color; brand-neutral underline. */
+.pj-ext-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.pj-ext-link:hover, .pj-ext-link:focus-visible { text-decoration-thickness: 2px; }
