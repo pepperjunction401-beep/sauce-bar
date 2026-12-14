@@ -1,0 +1,444 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "13-stars-dragons-breath",
+   "src": "assets/audio/shelf/13-stars-dragons-breath.mp3",
+   "title": "Dragon’s Breath",
+   "caption": "An amazing Asian-style hot sauce with vibrant soy ginger, with medium heat.",
+   "slugs": [
+    "13-stars-dragons-breath"
+   ]
+  },
+  {
+   "id": "cajohns-la-segadora-carolina-reaper",
+   "src": "assets/audio/shelf/cajohns-la-segadora-carolina-reaper.mp3",
+   "title": "La Segadora Carolina Reaper",
+   "caption": "This took first place at the New York City Hot Sauce Expo in the Reaper category. It has vibrant taco flavors, hits right out of the gate, and leaves with absolutely no hard feelings.",
+   "slugs": [
+    "cajohns-la-segadora-carolina-reaper"
+   ]
+  },
+  {
+   "id": "dirty-dicks-hot-tropical-hot-sauce",
+   "src": "assets/audio/shelf/dirty-dicks-hot-tropical-hot-sauce.mp3",
+   "title": "Hot Tropical Hot Sauce",
+   "caption": "This is a two-time Hot Sauce of the Year recipient at the New York City Hot Sauce Expo. It has pineapple, mango, and banana, and then finishes off with brown sugar and raisin.",
+   "slugs": [
+    "dirty-dicks-hot-tropical-hot-sauce"
+   ]
+  },
+  {
+   "id": "ghost-scream",
+   "src": "assets/audio/shelf/ghost-scream.mp3",
+   "title": "Ghost Scream",
+   "caption": "Now, this is a very versatile hot sauce with roasted bell peppers and garlic notes. It was Hot Sauce of the Year at the New York City Hot Sauce Expo in 2016.",
+   "slugs": [
+    "ghost-scream"
+   ]
+  },
+  {
+   "id": "heartbreaking-dawns-the-green",
+   "src": "assets/audio/shelf/heartbreaking-dawns-the-green.mp3",
+   "title": "The Green",
+   "caption": "An excellent verde-style hot sauce with poblano, jalapeño, tomatillo, cilantro, garlic, and lime, with a touch of ghost pepper powder to give this typically mild style of hot sauce a backbone. Just enough heat to let you know that you're having a hot sauce.",
+   "slugs": [
+    "heartbreaking-dawns-the-green"
+   ]
+  },
+  {
+   "id": "high-river-sauces-hellacious",
+   "src": "assets/audio/shelf/high-river-sauces-hellacious.mp3",
+   "title": "Hellacious",
+   "caption": "An authentic chipotle hot sauce with habanero to give it a backbone.",
+   "slugs": [
+    "high-river-sauces-hellacious"
+   ]
+  },
+  {
+   "id": "high-river-sauces-psych-sauce",
+   "src": "assets/audio/shelf/high-river-sauces-psych-sauce.mp3",
+   "title": "Psych Sauce",
+   "caption": "A Louisiana-style hot sauce banging with fresh garlic and black pepper.",
+   "slugs": [
+    "high-river-sauces-psych-sauce"
+   ]
+  },
+  {
+   "id": "high-river-sauces-foo-foo-mama-choo",
+   "src": "assets/audio/shelf/high-river-sauces-foo-foo-mama-choo.mp3",
+   "title": "Foo Foo Mama Choo",
+   "caption": "An Asian-style hot sauce with delayed heat, and when it hits, it hits like a rip current, with suppressed heat and a beautiful finish of ginger and brown sugar sweetness.",
+   "slugs": [
+    "high-river-sauces-foo-foo-mama-choo"
+   ]
+  },
+  {
+   "id": "high-river-sauces-peppers-up",
+   "src": "assets/audio/shelf/high-river-sauces-peppers-up.mp3",
+   "title": "Peppers Up",
+   "caption": "A beautiful blend of extreme flavor from vibrant blackberries and blueberries that matches the extreme heat of the Apollo pepper.",
+   "slugs": [
+    "high-river-sauces-peppers-up"
+   ]
+  },
+  {
+   "id": "high-river-sauces-rogue",
+   "src": "assets/audio/shelf/high-river-sauces-rogue.mp3",
+   "title": "Rogue",
+   "caption": "A blood orange, pear, scorpion, ghost, with just a hint of apple to round it off, and then just enough heat to clear out the sinuses.",
+   "slugs": [
+    "high-river-sauces-rogue"
+   ]
+  },
+  {
+   "id": "high-river-sauces-tears-of-the-sun",
+   "src": "assets/audio/shelf/high-river-sauces-tears-of-the-sun.mp3",
+   "title": "Tears of the Sun",
+   "caption": "A Caribbean-style hot sauce with bold fruit of peaches, pineapple, papaya, and mango. Perfect for oysters on the half shell, fish tacos, rice, eggs, and has fun, zippy heat.",
+   "slugs": [
+    "high-river-sauces-tears-of-the-sun"
+   ]
+  },
+  {
+   "id": "high-river-sauces-taco-x",
+   "src": "assets/audio/shelf/high-river-sauces-taco-x.mp3",
+   "title": "Taco X",
+   "caption": "This is a taco-flavored hot sauce teamed with the mighty Pepper X. The heat doesn't back down, but neither does the flavor.",
+   "slugs": [
+    "high-river-sauces-taco-x"
+   ]
+  },
+  {
+   "id": "hells-kitchen-cinnamon-ghost",
+   "src": "assets/audio/shelf/hells-kitchen-cinnamon-ghost.mp3",
+   "title": "Cinnamon Ghost",
+   "caption": "Hot Sauce of the Year 2024 at the New York City Hot Sauce Expo. This is a cinnamon-zested hot sauce I brought on to complement Indian-style food, but amazing on chicken salad, and begs to be worked into butter to be melted onto pancakes and French toast.",
+   "slugs": [
+    "hells-kitchen-cinnamon-ghost"
+   ]
+  },
+  {
+   "id": "hells-kitchen-coconut-curry",
+   "src": "assets/audio/shelf/hells-kitchen-coconut-curry.mp3",
+   "title": "Coconut Curry",
+   "caption": "A well-balanced hot sauce with just enough curry to complement the coconut.",
+   "slugs": [
+    "hells-kitchen-coconut-curry"
+   ]
+  },
+  {
+   "id": "hells-kitchen-black-forest",
+   "src": "assets/audio/shelf/hells-kitchen-black-forest.mp3",
+   "title": "Black Forest",
+   "caption": "A black cherry balsamic hot sauce perfect for your favorite Italian grinder, cold cuts, or bringing some life to a charcuterie board.",
+   "slugs": [
+    "hells-kitchen-black-forest"
+   ]
+  },
+  {
+   "id": "hells-kitchen-black-westside-red",
+   "src": "assets/audio/shelf/hells-kitchen-black-westside-red.mp3",
+   "title": "Westside Red",
+   "caption": "A Louisiana-style hot sauce meets sriracha, with forward garlic and just a kiss of raspberry.",
+   "slugs": [
+    "hells-kitchen-black-westside-red"
+   ]
+  },
+  {
+   "id": "sauce-crafters-hogs-ass-garlic-habanero-sauce",
+   "src": "assets/audio/shelf/sauce-crafters-hogs-ass-garlic-habanero-sauce.mp3",
+   "title": "Hog's Ass Garlic Habanero Sauce",
+   "caption": "This is one of Pepper Junction's originals. A straight-up tangy garlic habanero hot sauce saturated with visible fresh garlic. Very versatile.",
+   "slugs": [
+    "sauce-crafters-hogs-ass-garlic-habanero-sauce"
+   ]
+  },
+  {
+   "id": "ashley-foods-mad-dog-sriracha",
+   "src": "assets/audio/shelf/ashley-foods-mad-dog-sriracha.mp3",
+   "title": "Mad Dog Sriracha",
+   "caption": "One of a very few hot sauces from Mad Dog that isn't made with an extract and is naturally hot from the pepper itself. Both the flavor and heat will hit like a tsunami.",
+   "slugs": [
+    "ashley-foods-mad-dog-sriracha"
+   ]
+  },
+  {
+   "id": "melindas-mango-habanero",
+   "src": "assets/audio/shelf/melindas-mango-habanero.mp3",
+   "title": "Mango Habanero",
+   "caption": "One of the most vibrant mango-flavored hot sauces on the market, with bold fruit and zippy heat.",
+   "slugs": [
+    "melindas-mango-habanero"
+   ]
+  },
+  {
+   "id": "melindas-original-naga-jolokia",
+   "src": "assets/audio/shelf/melindas-original-naga-jolokia.mp3",
+   "title": "Original Naga Jolokia",
+   "caption": "This is the sauce that's personally responsible for inspiring Pepper Junction. It's flavor first right out of the gate with a little bit of tanginess, and then the heat hits you like a riptide and just drags you right under.",
+   "slugs": [
+    "melindas-original-naga-jolokia"
+   ]
+  },
+  {
+   "id": "melindas-scotch-bonnet-sauce",
+   "src": "assets/audio/shelf/melindas-scotch-bonnet-sauce.mp3",
+   "title": "Scotch Bonnet Sauce",
+   "caption": "A Caribbean fruit-forward hot sauce with a flavorful Scotch bonnet pepper, which is cousin to the habanero.",
+   "slugs": [
+    "melindas-scotch-bonnet-sauce"
+   ]
+  },
+  {
+   "id": "mikey-vs-i-love-taco-sauce-hot",
+   "src": "assets/audio/shelf/mikey-vs-i-love-taco-sauce-hot.mp3",
+   "title": "I love Taco Sauce Hot",
+   "caption": "Mikey V is an actual person with a taco shop where you have to walk through his hot sauce shop to get to it, which is very clever. The sauce is his house recipe in a bottle. It's perfect to bring taco vibes to food when you're not cooking tacos, so think breakfast burritos or even nachos.",
+   "slugs": [
+    "mikey-vs-i-love-taco-sauce-hot"
+   ]
+  },
+  {
+   "id": "mikey-vs-jalapeno-dill-pickle",
+   "src": "assets/audio/shelf/mikey-vs-jalapeno-dill-pickle.mp3",
+   "title": "Jalapeno Dill Pickle",
+   "caption": "This one's for the mild hot sauce fan. It's a tangy and vibrant dill pickle hot sauce. It's loaded with flavor and perfect for sandwiches and dips.",
+   "slugs": [
+    "mikey-vs-jalapeno-dill-pickle"
+   ]
+  },
+  {
+   "id": "mikey-vs-reaper-jalapeno-dill-pickle",
+   "src": "assets/audio/shelf/mikey-vs-reaper-jalapeno-dill-pickle.mp3",
+   "title": "Reaper Jalapeno Dill Pickle",
+   "caption": "This is a tangy and vibrant dill pickle hot sauce, which is loaded with flavor and perfect for sandwiches and dips, backed by the Carolina Reaper pepper.",
+   "slugs": [
+    "mikey-vs-reaper-jalapeno-dill-pickle"
+   ]
+  },
+  {
+   "id": "mikey-vs-ghostly-garlic",
+   "src": "assets/audio/shelf/mikey-vs-ghostly-garlic.mp3",
+   "title": "Ghostly Garlic",
+   "caption": "Most garlic hot sauces are made with fresh garlic. This one is not. It is made with a roasted garlic, which lends just a touch of sweetness. It gives it a nice balance, and the ghost pepper is just enough to clear out the sinuses without knocking you out of your socks.",
+   "slugs": [
+    "mikey-vs-ghostly-garlic"
+   ]
+  },
+  {
+   "id": "sauce-crafters-mountain-man-fire-roasted-habanero",
+   "src": "assets/audio/shelf/sauce-crafters-mountain-man-fire-roasted-habanero.mp3",
+   "title": "Fire Roasted Habanero",
+   "caption": "The fire-roasted warmth shines through. This is the only hot sauce that sits on the console of my truck at all times, and is perfect for burgers off the grill, roast beef sandwiches, and steak and cheese grinders.",
+   "slugs": [
+    "sauce-crafters-mountain-man-fire-roasted-habanero"
+   ]
+  },
+  {
+   "id": "sauce-leopard-road-dawg-red-chili-garlic",
+   "src": "assets/audio/shelf/sauce-leopard-road-dawg-red-chili-garlic.mp3",
+   "title": "Road Dawg Red Chili Garlic",
+   "caption": "A slightly sweet chili-style hot sauce with an excellent backbone of garlic.",
+   "slugs": [
+    "sauce-leopard-road-dawg-red-chili-garlic"
+   ]
+  },
+  {
+   "id": "puckerbutt-puckerbutt-gator-sauce",
+   "src": "assets/audio/shelf/puckerbutt-puckerbutt-gator-sauce.mp3",
+   "title": "Puckerbutt Gator Sauce",
+   "caption": "A citrusy Pepper X hot sauce. Smokin' Ed's hot sauce is truly a balance of citrusy flavor and heat.",
+   "slugs": [
+    "puckerbutt-puckerbutt-gator-sauce"
+   ]
+  },
+  {
+   "id": "rheds-deja-vu",
+   "src": "assets/audio/shelf/rheds-deja-vu.mp3",
+   "title": "Deja Vu",
+   "caption": "A fermented Asian hot sauce with dynamic flavors and excellent versatility.",
+   "slugs": [
+    "rheds-deja-vu"
+   ]
+  },
+  {
+   "id": "rheds-lemon-drop",
+   "src": "assets/audio/shelf/rheds-lemon-drop.mp3",
+   "title": "Lemon Drop",
+   "caption": "A citrusy, lemon-forward hot sauce begging to be splashed on oysters, shrimp, lobster salad, and veggies.",
+   "slugs": [
+    "rheds-lemon-drop"
+   ]
+  },
+  {
+   "id": "rheds-original",
+   "src": "assets/audio/shelf/rheds-original.mp3",
+   "title": "Rhed's Original",
+   "caption": "A fermented, garlic-accented spin on a Louisiana-style hot sauce. Excellent flavor.",
+   "slugs": [
+    "rheds-original"
+   ]
+  },
+  {
+   "id": "stanky-sauce-clasico",
+   "src": "assets/audio/shelf/stanky-sauce-clasico.mp3",
+   "title": "The Clasico",
+   "caption": "This is a citrusy key lime hot sauce, perfect for seafood and Caribbean food.",
+   "slugs": [
+    "stanky-sauce-clasico"
+   ]
+  },
+  {
+   "id": "stanky-honey-mango-habanero",
+   "src": "assets/audio/shelf/stanky-honey-mango-habanero.mp3",
+   "title": "Honey Mango Habanero",
+   "caption": "This is a well-balanced hot sauce with forward notes of mango and just enough honey to complement the flavor without the bold sweetness.",
+   "slugs": [
+    "stanky-honey-mango-habanero"
+   ]
+  },
+  {
+   "id": "walker-son-slap-ya-mama-hot-sauce",
+   "src": "assets/audio/shelf/walker-son-slap-ya-mama-hot-sauce.mp3",
+   "title": "Slap Ya Mama Hot Sauce",
+   "caption": "This is an authentic Cajun hot sauce from Louisiana with layers of flavor, backed with plenty of garlic.",
+   "slugs": [
+    "walker-son-slap-ya-mama-hot-sauce"
+   ]
+  },
+  {
+   "id": "defcon-sauces",
+   "src": "assets/audio/shelf/defcon-sauces.mp3",
+   "title": "Defcon Sauces",
+   "caption": "If you're a wing sauce lover, honestly, there is no reason to look any further. In 2017, Defcon Sauces swept the entire category at the NYC Hot Sauce Expo: first, second, and third place. And that was the second year to do it. Here, Pepper Junction offers Defcon 3, which is a true mild; Defcon 2, which is a true medium; Cluckwing Orange, which has high heat right out of the gate with the scorpion pepper; and then finally, Curbstomp, with the Reaper pepper and a touch of extract. It is so delicious, but you will absolutely melt your face off trying to enjoy the flavor.",
+   "shelf": "BUFFALO & WING"
+  },
+  {
+   "id": "olive-oils-and-balsamics",
+   "src": "assets/audio/shelf/olive-oils-and-balsamics.mp3",
+   "title": "Olive Oils & Balsamics",
+   "caption": "I'm not sure it gets any better than these Mediterranean flavors. The olive oils are products of Greece, the balsamics are products of Italy, and the balsamics are made with Italian wine. I mean, I don't know how it gets any better. The olive oils are very clean, very smooth, and well balanced, while the balsamics are very smooth and have a nice velvety texture. So delicious, it made me start eating salads again. With this assortment of flavors, you really can't make a bad choice.",
+   "shelf": "OILS & VINEGARS"
+  },
+  {
+   "id": "mikey-vs-gator-toes",
+   "src": "assets/audio/shelf/mikey-vs-gator-toes.mp3",
+   "title": "Mikey V's Gator Toes",
+   "caption": "If you're addicted to garlic, then you just found your new addiction with Mikey V's Gator Toes. They are 100% fried garlic. They are light, airy, and have a crunch like a crouton. Enjoy dill pickle or barbecue, or if you need a little bit of spice, then grab either the buffalo or the spicy version, which is like a light Cajun dust, just to make it fun. Otherwise, if you really need the high spice, then grab the Loco Heat, and that's dusted with ghost, scorpion, and reaper pepper powder.",
+   "slugs": [
+    "mikey-vs-gator-toes-spicy",
+    "mikey-vs-gator-toes-bbq",
+    "mikey-vs-gator-toes-buffalo",
+    "mikey-vs-gator-toes-dill-pickle",
+    "mikey-vs-gator-toes-loco-spice"
+   ]
+  },
+  {
+   "id": "sweet-gs-smoked-cheddar-pretzels",
+   "src": "assets/audio/shelf/sweet-gs-smoked-cheddar-pretzels.mp3",
+   "title": "Sweet G's Smoked Cheddar Pretzels",
+   "caption": "True to its title, the sourdough pretzels featuring a smoked cheddar flavor will have you double-fisted snacking and drinking, hands down. Either enjoy the non-spicy version, or if you feel like drinking, get the spicy version.",
+   "slugs": [
+    "sweet-gs-smoked-cheddar-pretzels-sourdough",
+    "sweet-gs-smoked-cheddar-pretzels-spicy"
+   ]
+  },
+  {
+   "id": "the-spicy-shark-habanero-maple-syrup",
+   "src": "assets/audio/shelf/the-spicy-shark-habanero-maple-syrup.mp3",
+   "title": "Habanero Maple Syrup",
+   "caption": "Spicy Shark Maple Syrup. This maple syrup out of New Hampshire has flavor that does not back down. You get a nice wash of maple flavor followed by the zippy attitude of the habanero on the finish.",
+   "slugs": [
+    "the-spicy-shark-habanero-maple-syrup"
+   ]
+  },
+  {
+   "id": "sauce-crafters-colon-cleaner-mustard",
+   "src": "assets/audio/shelf/sauce-crafters-colon-cleaner-mustard.mp3",
+   "title": "Colon Cleaner Mustard",
+   "caption": "Colon Cleaner Mustard. Despite the funny name, this spicy mustard is a blend of Dijon and yellow mustard. It has a heck of a kick, and the flavor profile on this is absolutely incredible. This is perfect for Italian sausages, burgers off the grill, or any way that you typically use mustard.",
+   "slugs": [
+    "sauce-crafters-colon-cleaner-mustard"
+   ]
+  },
+  {
+   "id": "sucklebusters",
+   "src": "assets/audio/shelf/sucklebusters.mp3",
+   "title": "Sucklebusters",
+   "caption": "Sucklebusters is a seasoning company out of Texas, and they are in a league of their own. They sponsor three different competition teams, and their expert pitmasters help tweak the recipes. When they start winning, that's when they typically put it in the jar and sell it. Hogwaller, 2 Pig Mafia Steak Seasoning, and Clucker Dust are all national award winners. There's no bad stuff. They're all natural: no fillers, no preservatives, and no nine-syllable words you can't pronounce.",
+   "shelf": "BBQ SAUCES & RUBS"
+  },
+  {
+   "id": "sucklebusters-hogwaller-14oz",
+   "src": "assets/audio/shelf/sucklebusters-hogwaller-14oz.mp3",
+   "title": "Sucklebusters Hogwaller",
+   "caption": "Hogwaller is a nationally award-winning pork dry rub, ideal for pork shoulders, pork butts, and ribs.",
+   "slugs": [
+    "sucklebusters-hogwaller-14oz"
+   ]
+  },
+  {
+   "id": "suckelbusters-1836-14oz",
+   "src": "assets/audio/shelf/suckelbusters-1836-14oz.mp3",
+   "title": "Suckelbusters 1836",
+   "caption": "1836 Beef Rub. This is a bold, black pepper–forward beef rub, ideal for briskets, beef roasts, even burgers and steaks.",
+   "slugs": [
+    "suckelbusters-1836-14oz"
+   ]
+  },
+  {
+   "id": "2-pig-mafia-steak-seasoning-14oz",
+   "src": "assets/audio/shelf/2-pig-mafia-steak-seasoning-14oz.mp3",
+   "title": "2 Pig Mafia Steak Seasoning",
+   "caption": "2 Pig Mafia Steak Seasoning. Take your steak's flavor to the next level with this steak seasoning, the recipient of the 2009 World Steak Championship. You really can't beat this flavor profile, but it is excellent on pork chops, right along with burgers right off the grill.",
+   "slugs": [
+    "2-pig-mafia-steak-seasoning-14oz"
+   ]
+  },
+  {
+   "id": "pepper-junction-all-purpose-spg-14oz",
+   "src": "assets/audio/shelf/pepper-junction-all-purpose-spg-14oz.mp3",
+   "title": "All Purpose SPG",
+   "caption": "Pepper Junction's All-Purpose Seasoning is an authentic competition-style SPG: salt, pepper, garlic. The large granules of black pepper and garlic will give you miles of flavor in anything that you cook. This seasoning is a true utility player in the kitchen. Wherever you're looking for deep flavors that call for salt, pepper, and garlic, such as steaks, tuna, swordfish, a marinara sauce base, a soup base, potatoes, especially mashed potatoes, the list goes on. You cannot go wrong with this item.",
+   "slugs": [
+    "pepper-junction-all-purpose-spg-14oz"
+   ]
+  },
+  {
+   "id": "sucklebusters-clucker-dust-14oz",
+   "src": "assets/audio/shelf/sucklebusters-clucker-dust-14oz.mp3",
+   "title": "Sucklebusters Clucker Dust",
+   "caption": "Clucker Dust. Clucker Dust is a nationally award-winning chipotle barbecue dry rub with just the right amount of brown sugar and turbinado sugar to lend a nice caramelization to any kind of chicken or turkey with the skin on.",
+   "slugs": [
+    "sucklebusters-clucker-dust-14oz"
+   ]
+  },
+  {
+   "id": "sucklebusters-bamm-14oz",
+   "src": "assets/audio/shelf/sucklebusters-bamm-14oz.mp3",
+   "title": "Sucklebusters Bamm",
+   "caption": "Bamm! Sweet Heat. Bamm! is a sweet-style habanero barbecue dry rub where the fruitiness of the habanero will absolutely complement the natural sweetness of chicken. And the elevated sweetness is a true complement to pork ribs.",
+   "slugs": [
+    "sucklebusters-bamm-14oz"
+   ]
+  },
+  {
+   "id": "sucklebusters-bbq-sauces",
+   "src": "assets/audio/shelf/sucklebusters-bbq-sauces.mp3",
+   "title": "Sucklebusters BBQ Sauces",
+   "caption": "Sucklebusters BBQ sauces are nationally award-winning competition BBQ sauces. Whether you like to dip or glaze with your BBQ sauce, you will absolutely find layers of flavor with these BBQ sauces. Try the Original, or if you need a little kick, then go with the Chipotle, hands down.",
+   "slugs": [
+    "sucklebusters-original-bbq",
+    "sucklebusters-bbq-chipotle"
+   ]
+  },
+  {
+   "id": "seasonings",
+   "src": "assets/audio/shelf/seasonings.mp3",
+   "title": "Seasonings",
+   "caption": "Good luck trying to find something that these seasonings don't go great on. These are authentic Cajun seasonings right from Louisiana. Slap Ya Mama Original: salt, pepper, garlic, and red pepper. If you like a little more heat, then certainly go with the Hot Blend; it's just the addition of a little more red pepper. Or if you prefer to back off the salt, go with the Low Sodium Slap Ya Mama. It has the addition of onion powder, celery powder, and green bell pepper powder. Or if you need a little more heat, reach for the Ass Kickin' Habanero Garlic Salt. The salt flavor is immediately followed by a pleasant garlic flavor, then followed up by the zippiness of the habanero. The perfect complement for wings.",
+   "shelf": "SEASONINGS"
+  }
+ ]
+}

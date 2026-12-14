@@ -1,0 +1,40 @@
+/* PEPPER JUNCTION — MERCANTILE SHELF AUDIO
+   Gramophone "Listen" buttons on the shelf lip, the Listen legend, and the caption card.
+   Add-on only: works on top of the existing shelf markup and changes none of it. */
+
+.pj-sa-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
+.pj-sa-btn{position:absolute;width:clamp(26px,3.1vw,40px);height:clamp(26px,3.1vw,40px);transform:translate(-50%,-50%);
+  padding:0;border:0;border-radius:50%;background:#1c120cd9;cursor:pointer;pointer-events:auto;
+  box-shadow:0 2px 6px #000a;transition:box-shadow .2s ease,transform .15s ease;-webkit-tap-highlight-color:transparent}
+.pj-sa-btn svg{display:block;width:100%;height:100%}
+.pj-sa-btn::after{content:'';position:absolute;inset:-8px;border-radius:50%} /* bigger touch area than the icon */
+.pj-sa-btn:hover,.pj-sa-btn:focus-visible{transform:translate(-50%,-50%) scale(1.12);outline:none;box-shadow:0 0 0 2px #e9c477,0 2px 8px #000c}
+.pj-sa-btn.is-playing{box-shadow:0 0 0 3px #d4ab55,0 0 18px #d4ab55aa;animation:pjSaGlow 1.6s ease-in-out infinite}
+@keyframes pjSaGlow{50%{box-shadow:0 0 0 3px #d4ab55,0 0 28px #d4ab55dd}}
+
+/* Listen legend: sits just below the shelf. */
+.pj-sa-bar{display:flex;justify-content:center;padding:10px;background:#1a0d07;border:1px solid #b88d45;border-top:0;line-height:1.35}
+.pj-sa-legend{display:flex;align-items:center;gap:12px;align-self:center;max-width:100%;
+  background:#241209;border:1px solid #b88d45;border-radius:8px;padding:6px 14px 6px 8px;color:#d4ab55;font:inherit;text-align:left}
+button.pj-sa-legend{cursor:pointer}
+button.pj-sa-legend:hover,button.pj-sa-legend:focus-visible{outline:none;box-shadow:0 0 0 2px #e9c477}
+button.pj-sa-legend.is-playing{box-shadow:0 0 0 2px #d4ab55,0 0 16px #d4ab55aa}
+.pj-sa-legend svg{flex:none;width:clamp(30px,3.4vw,42px);height:clamp(30px,3.4vw,42px)}
+.pj-sa-legend b{display:block;font:clamp(15px,1.7vw,22px) 'Limelight',Georgia,serif;color:#e9c477;letter-spacing:.04em}
+.pj-sa-legend span{display:block;font:clamp(11px,1.15vw,14px) Georgia,serif;color:#e8d8b8}
+
+/* Caption card: a paper tasting tag with a brass edge. Floats at the bottom of the screen while a line plays. */
+.pj-sa-card{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9998;width:min(620px,calc(100vw - 24px));box-sizing:border-box;background:#f0ede0;color:#2a1c12;
+  border:2px solid #b8893a;border-radius:6px;padding:12px 44px 12px 16px;box-shadow:0 10px 24px #0008;animation:pjSaIn .2s ease both}
+.pj-sa-card[hidden]{display:none}
+@keyframes pjSaIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.pj-sa-card h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;color:#6b0f1a;font:700 clamp(14px,1.5vw,19px) 'Limelight',Georgia,serif}
+.pj-sa-card h3 svg{flex:none;width:22px;height:22px}
+.pj-sa-card p{margin:0 0 9px;font:clamp(13px,1.3vw,16px)/1.5 Georgia,serif}
+.pj-sa-progress{height:4px;background:#d9cdb5;border-radius:2px;overflow:hidden}
+.pj-sa-progress i{display:block;height:100%;width:0;background:#6b0f1a}
+.pj-sa-close{position:absolute;top:2px;right:2px;width:40px;height:40px;border:0;background:none;color:#6b0f1a;font:22px/1 Georgia,serif;cursor:pointer}
+.pj-sa-close:focus-visible{outline:2px solid #6b0f1a;outline-offset:-4px}
+
+@media(max-width:650px){.pj-sa-btn{width:clamp(18px,4.6vw,28px);height:clamp(18px,4.6vw,28px)}.pj-sa-bar{padding:6px}.pj-sa-card{bottom:max(8px,env(safe-area-inset-bottom))}.pj-sa-legend{gap:8px;padding:4px 10px 4px 6px}.pj-sa-card{padding:10px 40px 10px 12px}}
+@media(prefers-reduced-motion:reduce){.pj-sa-btn,.pj-sa-card{transition:none;animation:none}.pj-sa-btn.is-playing{animation:none}}
