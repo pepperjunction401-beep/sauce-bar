@@ -152,8 +152,8 @@
       legend = legendBtn = el('button', 'pj-sa-legend', ICON + '<div><b>Listen</b><span></span></div>');
       legend.type = 'button';
       legend.setAttribute('aria-pressed', 'false');
-      legend.setAttribute('aria-label', 'Listen: the Head Pepper on ' + shelfItem.title);
-      legend.querySelector('span').textContent = 'Hear the Head Pepper on ' + shelfItem.title + (seen.length ? ', or tap the gramophone under a bottle.' : '.');
+      legend.setAttribute('aria-label', 'Listen: ' + shelfItem.title);
+      legend.querySelector('span').textContent = 'Hear about ' + shelfItem.title + (seen.length ? ', or tap the gramophone to hear the bottle\u2019s description.' : '.');
       legend.addEventListener('click', function () { play(shelfItem, [legend]); });
     } else {
       legend = el('div', 'pj-sa-legend', ICON + '<div><b>Listen</b><span></span></div>');
