@@ -146,7 +146,7 @@
     close.addEventListener('click', function () { stop(true); });
     card.append(close);
 
-    var hint = seen.length ? 'Tap the gramophone under a bottle to hear the Head Pepper describe it.' : '';
+    var hint = seen.length ? 'Tap the gramophone to hear the bottle\u2019s description.' : '';
     var legend;
     if (shelfItem) {
       legend = legendBtn = el('button', 'pj-sa-legend', ICON + '<div><b>Listen</b><span></span></div>');
