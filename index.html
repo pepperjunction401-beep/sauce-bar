@@ -436,6 +436,21 @@
       box-shadow: 0 0 60px rgba(212,168,50,0.7), 0 12px 40px rgba(0,0,0,0.6);
     }
 
+
+    /* ── ENTRANCE VIDEO (2026-12-15) ───────────────────────────── */
+    #pj-entry { position: fixed; inset: 0; z-index: 900; background: #000; }
+    #pj-entry video { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+    #pj-entry button {
+      position: fixed; bottom: 28px; z-index: 950;
+      font-family: 'Josefin Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(240,236,228,0.85); background: rgba(0,0,0,0.55); border: 1px solid rgba(240,236,228,0.35);
+      padding: 12px 22px; border-radius: 2px; cursor: pointer;
+    }
+    #pj-entry button[hidden] { display: none; }
+    #pj-entry-mute { left: 28px; }
+    #pj-entry-skip { right: 28px; }
+    @media (max-width: 600px) { #pj-entry button { bottom: 20px; font-size: 10px; padding: 10px 16px; } #pj-entry-mute { left: 16px; } #pj-entry-skip { right: 16px; } }
+
   </style>
 </head>
 <body>
@@ -445,283 +460,86 @@
     <button id="enter-btn">Click to Enter<br><span style="font-size:11px;letter-spacing:0.45em;opacity:0.75;">Pepper Junction</span></button>
   </div>
 
-  <!-- ═══ AUDIO ══════════════════════════════════════════════ -->
-  <audio id="platform-audio" src="assets/audio/RR_Essex_3.mp3" preload="auto"></audio>
-  <audio id="flap-audio" src="assets/audio/Split_Flap_Board_Chatter.mp3" preload="auto"></audio>
-  <button id="mute-btn">♪ Mute</button>
-  <div id="audio-credit">Platform audio · @connecticut_rail_films</div>
-
-  <!-- ═══ SPLIT-FLAP BOARD ═══════════════════════════════════ -->
-  <div id="board-overlay">
-    <div class="board-wrap">
-      <div class="board-station">
-        <span class="board-station-left">Providence Union Station</span>
-        <span class="board-station-right">Pepper Junction · Est. 2014</span>
-      </div>
-      <div class="board-col-header">
-        <span class="board-col-label">Destination</span>
-        <span class="board-col-label">Time</span>
-        <span class="board-col-label">Trk</span>
-      </div>
-      <div id="board-rows" style="display:flex;flex-direction:column;gap:3px;"></div>
-      <button class="board-skip" id="board-skip"><span style="font-size:15px;line-height:1;">&#9193;</span> Skip</button>
-    </div>
+  <!-- ═══ ENTRANCE VIDEO (2026-12-15) ═══════════════════════════
+       The split-flap board, platform audio and the Conductor "Welcome Aboard"
+       page were set aside per Pepper (copy kept in archive/split-flap-board/).
+       Enter now plays the greeting right here, so the click lets it start WITH
+       sound, then hands off to main.html. main.html sees the
+       'pj_auto_greeting_seen' flag and does not play it a second time.
+       Same rules as main.html: first visit (or 60 days away) gets the full
+       welcome video; returning visitors get the bartender greeting. -->
+  <div id="pj-entry">
+    <video id="pj-entry-player" playsinline preload="auto"></video>
+    <button type="button" id="pj-entry-mute" hidden><span aria-hidden="true">&#128266;</span> Mute</button>
+    <button type="button" id="pj-entry-skip" hidden><span aria-hidden="true">&#9193;</span> Skip</button>
   </div>
 
-  <div class="stage">
-
-    <img src="assets/Landing_page_image_Pullman.png"
-         alt="NYNH&H Pullman parlor car conductor welcoming passengers aboard" />
-
-   <div class="greeting">
-      <span class="greeting-main">Welcome Aboard!</span>
-      <span class="greeting-sub">Join us on the Main Page or the Pairing Bar.</span>
-    </div>
-
-    <div class="buttons">
-      <a class="btn" href="main.html">Main</a>
-      <!-- Pairing Bar button turned off 2026-12-11 per Pepper (Fuzion Bar transition). Remove the comment markers to restore. -->
-      <!-- <a class="btn" href="pairing-bar.html">Pairing Bar</a> -->
-    </div>
-   </div>
-
-  <!-- ═══ BOARD SCRIPT ════════════════════════════════════════ -->
   <script>
   (function () {
+    var WELCOME_COOKIE  = 'pj_welcome_seen';           // shared with main.html
+    var WELCOME_MAX_AGE = 60 * 60 * 24 * 60;           // 60 days
+    var WELCOME = { src: 'assets/video/pepper-junction-welcome.mp4?v=20261215',
+                    poster: 'assets/video/pepper-junction-welcome-poster.jpg', start: 0.5 }; // skips the fade-in from black
+    var BARTENDER = { src: 'assets/video/bartender-welcome-video.mp4?v=20261212',
+                      poster: 'assets/video/bartender-welcome-video-poster.jpg', start: 0 };
 
-    const DEPARTURES = [
-      { dest: 'INSPIRED BY:',       time: '9:08A', trk: '4'  },
-      { dest: 'RI RAIL ROAD',       time: '9:22A', trk: '2'  },
-      { dest: 'SHORE LINE SERVICE', time: '9:45A', trk: '6'  },
-      { dest: 'C. 1930S',           time: '9:13P', trk: '1'  },
-      { dest: 'PEPPER JUNCTION',    time: '7:11P', trk: '20' },
-      { dest: 'EST. 2014',          time: '4:15P', trk: '13' },
-      { dest: 'ALL ABOARD!',        time: '——',    trk: '——' },
-    ];
-
-    const CHARS = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.!·:—APM';
-
-    const overlay = document.getElementById('board-overlay');
-    const rowsEl  = document.getElementById('board-rows');
-    const skipBtn = document.getElementById('board-skip');
-
-    function makeCell(ch) {
-      const isSpace = (ch === ' ');
-      const isPunct = ('·:—-'.indexOf(ch) >= 0);
-      const cell = document.createElement('div');
-      cell.className = 'flap-cell' +
-        (isSpace ? ' is-space' : '') +
-        (isPunct ? ' is-punct' : '');
-      if (!isSpace) {
-        const span = document.createElement('span');
-        span.textContent = CHARS[Math.floor(Math.random() * (CHARS.length - 1))];
-        cell.appendChild(span);
-      }
-      return cell;
+    function getCookie(name) {
+      var m = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return m ? decodeURIComponent(m[2]) : null;
+    }
+    function setCookie(name, val, maxAge) {
+      document.cookie = name + '=' + encodeURIComponent(val) + '; max-age=' + maxAge + '; path=/; SameSite=Lax';
     }
 
-    function makeCol(text) {
-      const col = document.createElement('div');
-      col.className = 'board-col';
-      Array.from(text).forEach(function (ch) { col.appendChild(makeCell(ch)); });
-      return col;
-    }
+    var firstVisit = !getCookie(WELCOME_COOKIE);
+    var clip    = firstVisit ? WELCOME : BARTENDER;
+    var overlay = document.getElementById('enter-overlay');
+    var btn     = document.getElementById('enter-btn');
+    var video   = document.getElementById('pj-entry-player');
+    var muteBtn = document.getElementById('pj-entry-mute');
+    var skipBtn = document.getElementById('pj-entry-skip');
+    var started = false, leaving = false;
 
-    function buildDOM() {
-      rowsEl.innerHTML = '';
-      const topDiv = document.createElement('div');
-      topDiv.className = 'board-divider';
-      rowsEl.appendChild(topDiv);
-
-      DEPARTURES.forEach(function (dep, idx) {
-        const row = document.createElement('div');
-        row.className = 'board-row';
-        row.dataset.idx = idx;
-        row.appendChild(makeCol(dep.dest));
-        row.appendChild(makeCol(dep.time));
-        row.appendChild(makeCol(dep.trk));
-        rowsEl.appendChild(row);
-
-        const div = document.createElement('div');
-        div.className = 'board-divider';
-        rowsEl.appendChild(div);
-      });
-    }
-
-    function animateCell(cell, targetChar, startDelay, onDone) {
-      const span = cell.querySelector('span');
-      if (!span) { if (onDone) onDone(); return; }
-
-      const curIdx    = Math.max(0, CHARS.indexOf(span.textContent));
-      const targetIdx = Math.max(0, CHARS.indexOf(targetChar));
-
-      if (curIdx === targetIdx) { if (onDone) onDone(); return; }
-
-      const steps = [];
-      let i = curIdx;
-      while (true) {
-        i = (i + 1) % CHARS.length;
-        steps.push(CHARS[i]);
-        if (i === targetIdx) break;
-        if (steps.length > CHARS.length + 2) break;
-      }
-
-      let stepIdx = 0;
-      function tick() {
-        if (stepIdx >= steps.length) {
-          span.textContent = targetChar;
-          if (onDone) onDone();
-          return;
-        }
-        span.textContent = steps[stepIdx++];
-        const progress = stepIdx / steps.length;
-        const delay = 18 + Math.random() * 10 + (progress > 0.8 ? (progress - 0.8) * 60 : 0);
-        setTimeout(tick, delay);
-      }
-      setTimeout(tick, startDelay);
-    }
-
-    function animateCol(colEl, targetText, baseDelay, onDone) {
-      const cells = colEl.querySelectorAll('.flap-cell:not(.is-space)');
-      const chars = Array.from(targetText).filter(function (ch) { return ch !== ' '; });
-      let done = 0;
-      const total = cells.length;
-      if (total === 0) { if (onDone) onDone(); return; }
-      cells.forEach(function (cell, i) {
-        animateCell(cell, chars[i] || ' ', baseDelay + i * 42, function () {
-          done++;
-          if (done === total && onDone) onDone();
-        });
-      });
-    }
-
-    function revealRow(idx, onDone) {
-      const row = rowsEl.querySelector('.board-row[data-idx="' + idx + '"]');
-      if (!row) { if (onDone) onDone(); return; }
-      row.classList.add('active');
-      const dep  = DEPARTURES[idx];
-      const cols = row.querySelectorAll('.board-col');
-      let colsDone = 0;
-      function colDone() {
-        colsDone++;
-        if (colsDone === 3 && onDone) onDone();
-      }
-      animateCol(cols[0], dep.dest, 0,   colDone);
-      animateCol(cols[1], dep.time, 80,  colDone);
-      animateCol(cols[2], dep.trk,  140, colDone);
-    }
-
-    function showDividers() {
-      rowsEl.querySelectorAll('.board-divider').forEach(function (d) {
-        d.classList.add('active');
-      });
-    }
-
-    function runSequence() {
-      showDividers();
-
-      let rowIdx = 0;
-      function nextRow() {
-        if (rowIdx >= DEPARTURES.length) {
-          // Stop clatter immediately before dismiss to clip any tail
-          var flapAudioEarly = document.getElementById('flap-audio');
-          if (flapAudioEarly) {
-            flapAudioEarly.pause();
-            flapAudioEarly.currentTime = 0;
-          }
-          setTimeout(dismiss, 1800);
-          return;
-        }
-        revealRow(rowIdx++, function () {
-          setTimeout(nextRow, 0);
-        });
-      }
-      nextRow();
-    }
-
-    function dismiss() {
-      overlay.classList.add('fade-out');
-      setTimeout(function () { overlay.style.display = 'none'; }, 700);
-
-      // Stop flap chatter immediately — board is done
-      var flapAudio = document.getElementById('flap-audio');
-      if (flapAudio) {
-        flapAudio.pause();
-        flapAudio.currentTime = 0;
-      }
-
-      // Wire mute button to platform audio
-      var audio   = document.getElementById('platform-audio');
-      var muteBtn = document.getElementById('mute-btn');
-      if (muteBtn && audio) {
-        muteBtn.addEventListener('click', function () {
-          if (audio.paused) {
-            audio.play();
-            muteBtn.textContent = '♪ Mute';
-          } else {
-            audio.pause();
-            muteBtn.textContent = '♪ Play';
-          }
-        });
-      }
-    }
-
-    skipBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      dismiss();
+    // The opening frame sits behind the Enter button. '#t=' makes the browser show
+    // (and start from) that moment instead of the black first frame of the fade-in.
+    if (clip.start) video.addEventListener('loadedmetadata', function () {
+      if (!started) { try { video.currentTime = clip.start; } catch (e) {} }
     });
+    video.poster = clip.poster;
+    video.src = clip.src + (clip.start ? '#t=' + clip.start : '');
 
-    // Reset both audio elements on every page load
-    var platformAudio = document.getElementById('platform-audio');
-    var flapAudio2    = document.getElementById('flap-audio');
-    if (platformAudio) { platformAudio.currentTime = 0; }
-    if (flapAudio2)    { flapAudio2.currentTime = 0; }
+    function updateMute() {
+      muteBtn.innerHTML = video.muted ? '<span aria-hidden="true">&#128264;</span> Tap for Sound'
+                                      : '<span aria-hidden="true">&#128266;</span> Mute';
+    }
 
-    buildDOM();
-
-    // Enter button — single interaction unlocks everything
-    var enterOverlay = document.getElementById('enter-overlay');
-    var enterBtn     = document.getElementById('enter-btn');
+    function goInside() {
+      if (leaving) return; leaving = true;
+      try { sessionStorage.setItem('pj_auto_greeting_seen', '1'); } catch (e) {}
+      video.pause();
+      window.location.href = 'main.html';
+    }
 
     function onEnter() {
-      // Hide enter overlay
-      enterOverlay.style.display = 'none';
-
-      // Unlock AudioContext for mobile Safari
-      try {
-        var ac = new (window.AudioContext || window.webkitAudioContext)();
-        ac.resume();
-      } catch(e) {}
-
-      // Fire flap chatter
-      var flapAudio = document.getElementById('flap-audio');
-      if (flapAudio) {
-        flapAudio.currentTime = 0;
-        flapAudio.volume = 0.9;
-        flapAudio.play().catch(function () {});
-      }
-
-      // Essex audio leans in at 3 seconds — train already moving as board animates
-      var platformAudio = document.getElementById('platform-audio');
-      if (platformAudio) {
-        platformAudio.currentTime = 0;
-        platformAudio.volume = 0.75;
-        setTimeout(function () {
-          platformAudio.play().catch(function () {});
-          var muteBtn = document.getElementById('mute-btn');
-          var creditEl = document.getElementById('audio-credit');
-          if (muteBtn) muteBtn.style.display = 'block';
-          if (creditEl) creditEl.style.display = 'block';
-        }, 3000);
-      }
-
-      // Start board sequence
-      setTimeout(runSequence, 150);
+      if (started) return; started = true;
+      overlay.style.display = 'none';
+      if (firstVisit) setCookie(WELCOME_COOKIE, '1', WELCOME_MAX_AGE);
+      try { video.currentTime = clip.start; } catch (e) {}
+      video.muted = false;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {          // a browser that still refuses sound: play muted
+        video.muted = true; updateMute(); video.play().catch(function () {});
+      });
+      updateMute();
+      muteBtn.hidden = false;
+      setTimeout(function () { skipBtn.hidden = false; }, 5000);   // same 5 s as main.html
     }
 
-    enterBtn.addEventListener('click',      onEnter);
-    enterBtn.addEventListener('touchend',   function(e) { e.preventDefault(); onEnter(); });
-
+    muteBtn.addEventListener('click', function () { video.muted = !video.muted; updateMute(); });
+    skipBtn.addEventListener('click', goInside);
+    video.addEventListener('ended', goInside);
+    btn.addEventListener('click', onEnter);
+    btn.addEventListener('touchend', function (e) { e.preventDefault(); onEnter(); });
   })();
   </script>
 
