@@ -7,6 +7,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pepper Junction — Welcome Aboard</title>
+  <meta name="description" content="Pepper Junction — A flavor-first approach to craft hot sauces, spicy condiments, BBQ dry rubs, and artisan infused olive oils. Rhode Island's specialty sauce destination since 2014." />
   <!-- Link preview card (iMessage, Facebook, etc.) added 2026-12-12 -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Pepper Junction" />
@@ -451,6 +452,15 @@
     #pj-entry-skip { right: 28px; }
     @media (max-width: 600px) { #pj-entry button { bottom: 20px; font-size: 10px; padding: 10px 16px; } #pj-entry-mute { left: 16px; } #pj-entry-skip { right: 16px; } }
 
+    /* ── SKIP-THE-INTRO LINK (2026-12-16) ─────────────────────── */
+    #pj-skip-intro {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      font-family: 'Josefin Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(240,236,228,0.55); text-decoration: none; border-bottom: 1px solid rgba(240,236,228,0.25);
+      padding: 6px 2px; white-space: nowrap;
+    }
+    #pj-skip-intro:hover, #pj-skip-intro:focus-visible { color: rgba(240,236,228,0.9); border-bottom-color: rgba(212,168,50,0.8); outline: none; }
+    @media (max-width: 600px) { #pj-skip-intro { bottom: 20px; font-size: 9px; letter-spacing: 0.14em; } }
   </style>
 </head>
 <body>
@@ -458,6 +468,9 @@
   <!-- ═══ ENTER BUTTON ══════════════════════════════════════ -->
   <div id="enter-overlay">
     <button id="enter-btn">Click to Enter<br><span style="font-size:11px;letter-spacing:0.45em;opacity:0.75;">Pepper Junction</span></button>
+    <!-- Real link for visitors who want to skip the greeting, and for search engines / AI crawlers,
+         which read links but never click the Enter button. Added 2026-12-16. -->
+    <a id="pj-skip-intro" href="main.html">Skip the intro &mdash; go straight to the shop</a>
   </div>
 
   <!-- ═══ ENTRANCE VIDEO (2026-12-15) ═══════════════════════════
@@ -538,6 +551,9 @@
     muteBtn.addEventListener('click', function () { video.muted = !video.muted; updateMute(); });
     skipBtn.addEventListener('click', goInside);
     video.addEventListener('ended', goInside);
+    document.getElementById('pj-skip-intro').addEventListener('click', function () {
+      try { sessionStorage.setItem('pj_auto_greeting_seen', '1'); } catch (e) {}   // Main won't play it either
+    });
     btn.addEventListener('click', onEnter);
     btn.addEventListener('touchend', function (e) { e.preventDefault(); onEnter(); });
   })();
