@@ -176,7 +176,7 @@ const PJ_BRAND_DATA = {
     returns: {
       authorization_required: true,
       process:    "Contact Pepper Junction by phone or email before returning any item. Returns cannot be accepted without a Return Authorization.",
-      window:     "30 days from date of purchase.",
+      window:     "15 days from date of purchase.",
       condition:  "Items must be unopened, unused, in original packaging, and in completely resalable condition.",
       invoice:    "Include a copy of the original invoice to ensure prompt credit.",
       refund:     "Credit issued to the original payment method upon receipt of returned goods.",
