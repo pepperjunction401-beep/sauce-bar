@@ -1,0 +1,17 @@
+/* PEPPER JUNCTION — MERCANTILE "TURN YOUR PHONE" PROMPT
+   Shows an animated phone tipping sideways when the Mercantile is open on a phone held upright.
+   Goes away by itself once the phone is turned. Add-on only: changes none of the Mercantile markup. */
+
+.pj-rot{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:#080402cc;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:pjRotIn .25s ease both}
+.pj-rot[hidden]{display:none}
+@keyframes pjRotIn{from{opacity:0}to{opacity:1}}
+.pj-rot-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:min(300px,calc(100vw - 40px));box-sizing:border-box;
+  padding:26px 22px 22px;background:#1a0d07;border:2px solid #b88d45;border-radius:12px;box-shadow:0 0 0 3px #6b0f1a,0 12px 30px #000a;text-align:center}
+.pj-rot-icon{width:96px;height:96px}
+.pj-rot-phone{transform-box:fill-box;transform-origin:center;animation:pjRotTip 2.4s ease-in-out infinite}
+@keyframes pjRotTip{0%,20%{transform:rotate(0)}45%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.pj-rot-card b{font:clamp(17px,5vw,21px) 'Limelight',Georgia,serif;color:#e9c477;letter-spacing:.04em}
+.pj-rot-close{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#d4ab55;font:24px/1 Georgia,serif;cursor:pointer}
+.pj-rot-close:focus-visible{outline:2px solid #e9c477;outline-offset:-6px}
+@media(prefers-reduced-motion:reduce){.pj-rot{animation:none}.pj-rot-phone{animation:none;transform:rotate(-90deg)}}
