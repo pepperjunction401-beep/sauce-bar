@@ -52,7 +52,7 @@ window.PJ_HOST_ANSWERS = {
       "damage",
       "broken"
     ],
-    "answer": "Returns require prior authorization, a receipt, and must be requested within 30 days of purchase. Items must be unopened, unused, in their original packaging, and in resalable condition. If an order arrives damaged, photograph both the item and shipping box and contact Pepper Junction within 14 days of delivery."
+    "answer": "Returns require prior authorization, a receipt, and must be requested within 15 days of purchase. Items must be unopened, unused, in their original packaging, and in resalable condition. If an order arrives damaged, photograph both the item and shipping box and contact Pepper Junction within 14 days of delivery."
   },
   "events": {
     "terms": [
