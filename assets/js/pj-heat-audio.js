@@ -47,7 +47,7 @@
       btn.type = 'button';
       btn.className = 'pj-ha-btn';
       btn.setAttribute('aria-pressed', 'false');
-      btn.innerHTML = '<img src="' + BASE + 'assets/icons/pj-lucy-phone-disc.png" alt="" width="24" height="24">';
+      btn.innerHTML = '<img src="' + BASE + 'assets/icons/pj-lucy-phone-disc.png" alt="" width="32" height="32">';
       btn.addEventListener('click', function () { play(btn); });
       valEl.insertAdjacentElement('afterend', btn);
     }
