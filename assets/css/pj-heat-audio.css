@@ -1,0 +1,12 @@
+/* PEPPER JUNCTION — LUCY HEAT ONE-LINERS (added 2026-12-18). Add-on; see assets/js/pj-heat-audio.js. */
+.pj-ha-item{position:relative}
+.pj-ha-item .class-val{display:inline}
+.pj-ha-btn{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:6px;padding:0;width:26px;height:26px;
+  border:0;border-radius:50%;background:none;cursor:pointer;position:relative;transition:transform .15s ease}
+.pj-ha-btn img{display:block;width:24px;height:24px;border-radius:50%;box-shadow:0 1px 3px #0008}
+.pj-ha-btn::after{content:'';position:absolute;inset:-9px}            /* bigger tap area */
+.pj-ha-btn:hover{transform:scale(1.08)}
+.pj-ha-btn:focus-visible{outline:2px solid #D4A832;outline-offset:2px}
+.pj-ha-btn.is-playing img{animation:pjHaPulse 1.1s ease-in-out infinite}
+@keyframes pjHaPulse{0%,100%{box-shadow:0 0 0 0 #D4A83299,0 1px 3px #0008}50%{box-shadow:0 0 0 6px #D4A83200,0 1px 3px #0008}}
+@media(prefers-reduced-motion:reduce){.pj-ha-btn.is-playing img{animation:none;box-shadow:0 0 0 2px #D4A832}}
