@@ -1,0 +1,5 @@
+/* PEPPER JUNCTION — LUCY'S CANDLESTICK PHONE ON THE BAR (Phase 1, added 2026-12-18)
+   Sits on the counter between the Mild & Medium shelf and the Snacks shelf.
+   Positioned in % of the bar video, so it stays planted at any screen size. Add-on only. */
+.pj-lucy-phone{position:absolute;left:38.3%;top:38.8%;width:5%;aspect-ratio:251/320;z-index:5;pointer-events:none}
+.pj-lucy-phone img{display:block;width:100%;height:100%;filter:drop-shadow(0 .3vw .25vw rgba(0,0,0,.55))}
