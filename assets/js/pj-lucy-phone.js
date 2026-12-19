@@ -16,6 +16,11 @@
   var RING_WINDOWS = [[0.05, 2.45], [3.55, 6.05]];        // when the bell is sounding inside lucy-ring.mp3
   var RING_LEN = 6.48;
   var SESSION_KEY = 'pj_lucy_rang';
+  // Testing switches (2026-12-19). The ring after the greeting stays OFF until Pepper approves it.
+  //   main.html?lucytest=1  -> tap the phone anytime to answer Lucy's call (no ringing)
+  //   main.html?lucyring=1  -> the phone rings right away, as it will after the greeting
+  var RING_AFTER_GREETING = false;
+  var TEST_TAP = /[?&]lucytest=1\b/.test(location.search);
 
   // Lucy's intro, with when each line is spoken (seconds into lucy-intro.mp3)
   var INTRO = [
@@ -54,7 +59,7 @@
   }
 
   function onPhoneTap() {
-    if (state === 'ringing') answer();
+    if (state === 'ringing' || (TEST_TAP && state === 'idle')) answer();
     // idle: nothing yet — the Information line arrives in Phase 4
   }
 
@@ -243,7 +248,8 @@
 
   function init() {
     if (!placePhone()) return;
-    watchGreeting();
+    if (RING_AFTER_GREETING) watchGreeting();
+    if (TEST_TAP) { phone.classList.add('is-testable'); phone.tabIndex = 0; phone.setAttribute('aria-label', 'Telephone on the bar. Tap to answer.'); }
     if (/[?&]lucyring=1\b/.test(location.search)) setTimeout(startRinging, 1500);   // Dev testing
   }
 
