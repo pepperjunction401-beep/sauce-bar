@@ -16,6 +16,7 @@
   var RING_WINDOWS = [[0.05, 2.45], [3.55, 6.05]];        // when the bell is sounding inside lucy-ring.mp3
   var RING_LEN = 6.48;
   var SESSION_KEY = 'pj_lucy_rang';
+  var VOICE_DELAY = 500;                                  // ms between the close-up appearing and Lucy speaking
   // Testing switches (2026-12-19). The ring after the greeting stays OFF until Pepper approves it.
   //   main.html?lucytest=1  -> tap the phone anytime to answer Lucy's call (no ringing)
   //   main.html?lucyring=1  -> the phone rings right away, as it will after the greeting
@@ -155,8 +156,13 @@
     callAudio.addEventListener('timeupdate', syncCaption);
     callAudio.addEventListener('ended', function () { hangUp(true); });
     callAudio.addEventListener('error', function () { hangUp(false); });
-    showLine(INTRO[0][1]);
-    callAudio.play().catch(function () { /* opened by a tap, so this should play; Disconnect still works */ });
+    var thisCall = callAudio;
+    // Let the close-up finish fading in, then Lucy starts talking (Pepper, 2026-12-19)
+    setTimeout(function () {
+      if (callAudio !== thisCall) return;                 // hung up before she started
+      showLine(INTRO[0][1]);
+      callAudio.play().catch(function () { /* opened by a tap, so this should play; Disconnect still works */ });
+    }, VOICE_DELAY);
   }
 
   function syncCaption() {
