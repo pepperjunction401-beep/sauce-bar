@@ -31,3 +31,28 @@
 .pj-lucy-hangup:hover{background:#7d1422}
 .pj-lucy-hangup:focus-visible{outline:2px solid #e9c477;outline-offset:2px}
 .pj-lucy-hangup::after{content:'';position:absolute;inset:-10px}
+
+/* Phase 4 (2026-12-20): the Information line — typing line on the placard */
+.pj-lucy-text a,.pj-lucy-email a{color:#e9c477;text-decoration:underline;text-underline-offset:2px}
+.pj-lucy-email{font-size:16px;min-height:0;margin-top:2px}
+.pj-lucy-email:empty{display:none}
+.pj-lucy-call.is-info .pj-lucy-face{padding:20px 24px 16px}
+.pj-lucy-call.is-info .pj-lucy-text{font-size:19px;line-height:1.38;margin-top:10px;overflow:hidden}
+.pj-lucy-ask{display:flex;gap:8px;align-items:center;margin-top:8px}
+.pj-lucy-q{flex:1;min-width:0;height:38px;box-sizing:border-box;padding:0 12px;border:1px solid #8a6a35;border-radius:5px;
+  background:#0f0805;color:#f2e6c9;font:17px Georgia,serif;outline:none}
+.pj-lucy-q::placeholder{color:#a48b62}
+.pj-lucy-q:focus{border-color:#e9c477}
+.pj-lucy-q:disabled{opacity:.55}
+.pj-lucy-send{height:38px;padding:0 16px;border:2px solid #c9a050;border-radius:5px;background:#2a1a0c;color:#f2e6c9;font:600 17px Georgia,serif;cursor:pointer}
+.pj-lucy-send:disabled{opacity:.5;cursor:default}
+.pj-lucy-ask .pj-lucy-hangup{height:38px;padding:0 14px;font-size:17px;align-self:auto}
+/* small screens: Lucy's words and the typing line in a full-size panel under the close-up */
+.pj-lucy-call.has-dock{flex-direction:column;gap:8px}
+.pj-lucy-dock{width:min(640px,94vw);box-sizing:border-box;padding:10px 12px;background:#1a0d07;border:2px solid #b88d45;
+  box-shadow:0 0 0 2px #6b0f1a;border-radius:8px;color:#f2e6c9;font-family:Georgia,serif;display:flex;flex-direction:column;gap:6px}
+.pj-lucy-dock .pj-lucy-text{margin:0;font-size:16px;line-height:1.35;min-height:2.7em;flex:none}
+.pj-lucy-dock .pj-lucy-email{font-size:15px}
+.pj-lucy-dock .pj-lucy-ask{margin:0}
+.pj-lucy-dock .pj-lucy-q{font-size:16px}
+.pj-lucy-dock > .pj-lucy-hangup{align-self:flex-end;font-size:16px}
