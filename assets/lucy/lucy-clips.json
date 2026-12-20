@@ -1,0 +1,1022 @@
+{
+ "version": "2026-12-20",
+ "clips": [
+  {
+   "id": "location",
+   "file": "lucy-location.mp3",
+   "lines": [
+    [
+     0.0,
+     "Even if you have to take a taxi, we’re inside Jules Antiques & General Store, 320 Kingstown Road, that’s Route 138, in Richmond, Rhode Island, not Virginia."
+    ],
+    [
+     11.56,
+     "Big place, sweetheart. I’m talking about the store, not the state. Follow the hot sauce, you can’t miss us."
+    ]
+   ],
+   "title": "Where to find us",
+   "desc": "Where is Pepper Junction located? Store address, directions, Jules Antiques in Richmond Rhode Island, Route 138, Kingstown Road, how to get there, visit the shop in person.",
+   "kw": [
+    "where",
+    "location",
+    "located",
+    "address",
+    "directions",
+    "jules",
+    "richmond",
+    "route 138",
+    "kingstown",
+    "visit",
+    "store",
+    "shop",
+    "find you",
+    "get there"
+   ]
+  },
+  {
+   "id": "hours",
+   "file": "lucy-hours.mp3",
+   "lines": [
+    [
+     0.0,
+     "Toots. Every day. Ten to five. Seven days a week. The only days we’re closed:"
+    ],
+    [
+     5.84,
+     "Easter Sunday, Christmas, New Year’s Day, and the first full week of January."
+    ]
+   ],
+   "title": "Hours",
+   "desc": "What are your hours? When are you open, what time do you open and close, are you open today or on Sunday or holidays, closed days, Easter, Christmas, New Year's, first week of January.",
+   "kw": [
+    "hours",
+    "open",
+    "close",
+    "closed",
+    "time",
+    "today",
+    "sunday",
+    "holiday",
+    "christmas",
+    "easter",
+    "new year",
+    "when"
+   ]
+  },
+  {
+   "id": "popups",
+   "file": "lucy-popups.mp3",
+   "lines": [
+    [
+     0.0,
+     "Pop-ups and events are seasonal. Every year is different and nothing is set in stone. Sign up for the emails, but the easiest way?"
+    ],
+    [
+     8.2,
+     "Just order from the website and we’ll ship it to you, or if you’re lucky, we’ll deliver it."
+    ]
+   ],
+   "title": "Pop-ups and events",
+   "desc": "Do you do pop-ups, farmers markets, food festivals or events? Where will you be this weekend, event schedule, market dates.",
+   "kw": [
+    "pop-up",
+    "popup",
+    "pop up",
+    "market",
+    "farmers",
+    "festival",
+    "event",
+    "events",
+    "schedule",
+    "weekend",
+    "fair"
+   ]
+  },
+  {
+   "id": "how-to-order",
+   "file": "lucy-how-to-order.mp3",
+   "lines": [
+    [
+     0.0,
+     "How to order and how to pay. Is this your first time using a computer or something?"
+    ],
+    [
+     4.72,
+     "Add your items to the cart and tap the buttons to check out. We accept all major charge cards, monopoly money, library cards, and I.O.U.s."
+    ],
+    [
+     13.76,
+     "Ha! I couldn’t resist. Only the charge cards, hon."
+    ]
+   ],
+   "title": "How to order and pay",
+   "desc": "How do I order or buy online? How to check out, add to cart, what payment methods do you accept, credit cards, can I pay with cash or PayPal.",
+   "kw": [
+    "order",
+    "buy",
+    "purchase",
+    "checkout",
+    "check out",
+    "cart",
+    "pay",
+    "payment",
+    "credit card",
+    "paypal",
+    "cash",
+    "charge card",
+    "apple pay",
+    "google pay",
+    "venmo"
+   ]
+  },
+  {
+   "id": "shipping",
+   "file": "lucy-shipping.mp3",
+   "lines": [
+    [
+     0.0,
+     "Here’s the deal. We got shipping down with a $9.99 flat rate, so I wouldn’t order just one item."
+    ]
+   ],
+   "title": "Shipping",
+   "desc": "Do you ship? How much is shipping, shipping cost, flat rate, do you ship to my state, shipping anywhere in the United States.",
+   "kw": [
+    "ship",
+    "shipping",
+    "shipped",
+    "mail",
+    "cost of shipping",
+    "flat rate",
+    "usps",
+    "ups",
+    "send"
+   ]
+  },
+  {
+   "id": "delivery",
+   "file": "lucy-delivery.mp3",
+   "lines": [
+    [
+     0.0,
+     "This is where you gotta be on your toes. We do offer it for orders of $20 or more and within 15 miles of Cranston R.I."
+    ],
+    [
+     8.2,
+     "Here’s the snafu, because this wonderful new website is like your golf game. It has limitations. You have to pay for the $9.99 shipping rate up front."
+    ],
+    [
+     18.62,
+     "Then we’ll reimburse your charge card as soon as we confirm that’s what you’re looking for. Most of the time, depending on the day"
+    ],
+    [
+     25.04,
+     "you place your order, you’ll have it the next day, or maybe even the same day if we’re feeling snappy."
+    ]
+   ],
+   "title": "Local delivery",
+   "desc": "Do you offer local delivery? Free delivery near Cranston Rhode Island, deliver to my house, same day or next day delivery, delivery reimbursement.",
+   "kw": [
+    "delivery",
+    "deliver",
+    "local",
+    "cranston",
+    "free delivery",
+    "same day",
+    "next day",
+    "drop off",
+    "nearby",
+    "deliver to",
+    "warwick",
+    "providence",
+    "johnston"
+   ]
+  },
+  {
+   "id": "missing-order",
+   "file": "lucy-missing-order.mp3",
+   "lines": [
+    [
+     0.0,
+     "You’re looking for your order? This is the wrong department. You need to go straight to the top on this."
+    ],
+    [
+     5.56,
+     "You can call, text, or email the Head Pepper, John. Got something to write with? Jot this down. 401-300-1474, or Orders@pepperjunction401.com."
+    ]
+   ],
+   "email": "Orders@pepperjunction401.com",
+   "title": "Where's my order?",
+   "desc": "Where is my order or package? My order hasn't arrived, order status, tracking, late or missing package, I never got my order.",
+   "kw": [
+    "where's my",
+    "where is my",
+    "my order",
+    "my package",
+    "tracking",
+    "track",
+    "arrived",
+    "hasn't arrived",
+    "missing",
+    "late",
+    "status",
+    "never got"
+   ]
+  },
+  {
+   "id": "returns",
+   "file": "lucy-returns.mp3",
+   "lines": [
+    [
+     0.0,
+     "Unfreakin’ believable!"
+    ],
+    [
+     2.0,
+     "First of all, you have 15 days. That’s one five days from the date of purchase to contact the boss man you gotta email"
+    ],
+    [
+     10.0,
+     "at Orders@pepperjunction401.com. That was second. Third of all, the product has to be unopened. No exceptions. And in the original packaging."
+    ],
+    [
+     21.0,
+     "And last, we need proof of purchase. Fifth, I think we’re on, we’ll credit the same account that you paid with."
+    ],
+    [
+     27.0,
+     "If you paid in cash, we’ll figure something out. Let us know if you want a store credit or a check. If you paid in cash,"
+    ],
+    [
+     33.0,
+     "I’m not gonna say it’s impossible to prove if you don’t have a receipt, but having a key to a locked door"
+    ],
+    [
+     38.0,
+     "makes things a lot more simple if you catch my drift. Oh, and one last thing. If it’s our fault, we’ll handle the shipping."
+    ],
+    [
+     45.0,
+     "Otherwise, you gotta cover the shipping cost."
+    ]
+   ],
+   "email": "Orders@pepperjunction401.com",
+   "title": "Returns",
+   "desc": "What is your return policy? Can I return something, refund, send it back, exchange, how many days to return, cancel an order.",
+   "kw": [
+    "return",
+    "returns",
+    "refund",
+    "send back",
+    "exchange",
+    "money back",
+    "cancel",
+    "policy"
+   ]
+  },
+  {
+   "id": "damage",
+   "file": "lucy-damage.mp3",
+   "lines": [
+    [
+     0.0,
+     "Is it like my boyfriend’s brain, damaged?"
+    ],
+    [
+     2.9,
+     "You gotta take a picture of the damaged item or no dice. If it was shipped, we need a picture of the damaged box as well."
+    ],
+    [
+     9.88,
+     "Then email them to Support@pepperjunction401.com within 14 days of delivery, so we can file a claim with the carrier."
+    ]
+   ],
+   "email": "Support@pepperjunction401.com",
+   "title": "Damaged items",
+   "desc": "My order arrived damaged or broken. A bottle broke or leaked in shipping, what do I do with a damaged item, claim.",
+   "kw": [
+    "damaged",
+    "broken",
+    "broke",
+    "leak",
+    "leaked",
+    "cracked",
+    "smashed",
+    "damage",
+    "claim"
+   ]
+  },
+  {
+   "id": "wholesale",
+   "file": "lucy-wholesale.mp3",
+   "lines": [
+    [
+     0.0,
+     "Looking to stock our dry rubs? Check out the Wholesale page on this site or email Wholesale@pepperjunction401.com. They’ll take good care of you."
+    ]
+   ],
+   "email": "Wholesale@pepperjunction401.com",
+   "title": "Wholesale",
+   "desc": "Do you sell wholesale? Stocking your products in my store, bulk orders, wholesale pricing for retailers and restaurants.",
+   "kw": [
+    "wholesale",
+    "bulk",
+    "retailer",
+    "stock your",
+    "my store",
+    "resell",
+    "restaurant",
+    "distributor"
+   ]
+  },
+  {
+   "id": "about",
+   "file": "lucy-about.mp3",
+   "lines": [
+    [
+     0.0,
+     "Pepper Junction’s been at it since 2014. We’re a flavor first company. If it’s not delicious, it’s not getting on our shelves."
+    ],
+    [
+     7.92,
+     "And we don’t carry anything hot for the sake of being hot. You know what else is important?"
+    ],
+    [
+     12.72,
+     "You. But after that, our goal is to bring things to this area that you can’t find on local store shelves."
+    ]
+   ],
+   "title": "Who we are",
+   "desc": "What is Pepper Junction? Tell me about the company and the business, how long have you been around, what do you sell, flavor first.",
+   "kw": [
+    "who are you",
+    "what is pepper junction",
+    "about",
+    "company",
+    "business",
+    "how long",
+    "since",
+    "what do you sell",
+    "tell me about"
+   ]
+  },
+  {
+   "id": "owner",
+   "file": "lucy-owner.mp3",
+   "lines": [
+    [
+     0.0,
+     "You’ve got to understand that the Head Pepper has been in the Rhode Island restaurant business for over 40 years."
+    ],
+    [
+     6.0,
+     "He doesn’t claim to be a chef by any stretch of the imagination, but he knows his food and sauces,"
+    ],
+    [
+     11.5,
+     "and he’s always trying to bring your at-home food experience to the next level."
+    ]
+   ],
+   "title": "About the owner",
+   "desc": "Who owns Pepper Junction? Who is the Head Pepper, tell me about the owner, his background in restaurants.",
+   "kw": [
+    "owner",
+    "owns",
+    "head pepper",
+    "boss",
+    "who runs",
+    "founder",
+    "john"
+   ]
+  },
+  {
+   "id": "standard",
+   "file": "lucy-standard.mp3",
+   "lines": [
+    [
+     0.0,
+     "Rooted in the Rhode Island restaurant business, from his years as a professional waiter and bartender,"
+    ],
+    [
+     5.0,
+     "the Pepper Junction Standard is the Head Pepper’s mental checklist every product’s got to pass before it hits the shelf."
+    ],
+    [
+     11.0,
+     "Does it have quality ingredients? Is it balanced in its style between heat and flavor?"
+    ],
+    [
+     16.0,
+     "And it’s got to actually work on food. Heat alone? Like I’ve been saying, doesn’t cut it, bucko."
+    ]
+   ],
+   "title": "The Pepper Junction Standard",
+   "desc": "What is the Pepper Junction Standard? How do you choose your products, quality checklist, why these sauces.",
+   "kw": [
+    "standard",
+    "choose",
+    "pick your products",
+    "quality",
+    "checklist",
+    "select",
+    "curate"
+   ]
+  },
+  {
+   "id": "what-to-get",
+   "file": "lucy-what-to-get.mp3",
+   "lines": [
+    [
+     0.0,
+     "What should you get? You’re asking the wrong person. I’m information only, hon. The future will have a real-time consultant."
+    ],
+    [
+     7.0,
+     "But if you can’t wait that long, and I can’t say that I blame you, contact my boss, the Head Pepper. He knows everything. So he thinks. Ha!"
+    ]
+   ],
+   "email": "HeadPepper@pepperjunction401.com",
+   "title": "What should I get?",
+   "desc": "What should I get? Recommend a hot sauce, what's good, which sauce is hottest, what goes with wings or chicken, gift ideas, ingredients, allergies, gluten, vegan, food and sauce questions.",
+   "kw": [
+    "recommend",
+    "what should i",
+    "suggest",
+    "best sauce",
+    "hottest",
+    "favorite",
+    "pair",
+    "goes with",
+    "wings",
+    "chicken",
+    "gift",
+    "ingredient",
+    "allergy",
+    "gluten",
+    "vegan",
+    "spicy",
+    "mild",
+    "taste",
+    "flavor"
+   ]
+  },
+  {
+   "id": "signup",
+   "file": "lucy-signup.mp3",
+   "lines": [
+    [
+     0.0,
+     "Wanna get on board? Now you’re talking. On the banner above, tap Sign In, and that’ll bring you to another page."
+    ],
+    [
+     7.36,
+     "Tap Create Account, and jot down your email so we can give you the official nod. Your name, so we know who you are, duh."
+    ],
+    [
+     14.76,
+     "And phone number, so we can locate your previous purchases that you bought from us."
+    ],
+    [
+     18.84,
+     "We can’t make any promises, but the Head Pepper did everything he could to make this possible. It’s that simple."
+    ]
+   ],
+   "title": "Signing up",
+   "desc": "How do I sign up or create an account? Register, make a Pepper Junction account, sign in.",
+   "kw": [
+    "sign up",
+    "signup",
+    "create an account",
+    "register",
+    "make an account",
+    "join",
+    "sign in",
+    "log in",
+    "login"
+   ]
+  },
+  {
+   "id": "why-signup",
+   "file": "lucy-why-signup.mp3",
+   "lines": [
+    [
+     0.0,
+     "I know what you’re thinking, why should I get a Pepper Junction account?"
+    ],
+    [
+     3.84,
+     "Oh honey, please, if for no other reason for the free stuff you can redeem."
+    ],
+    [
+     9.4,
+     "If you know the Head Pepper, then you know he always says he likes to take care of people who support the business."
+    ],
+    [
+     15.48,
+     "But there’s an entire fun badge system that you can earn for different heat levels, food types, the time of day or the month you ordered in."
+    ],
+    [
+     23.08,
+     "There’s badges for how many bottles you ordered, the total price of your order, where ya sent them, and the list goes on and on."
+    ]
+   ],
+   "title": "Why sign up",
+   "desc": "Why should I create an account? What do I get for signing up, benefits, free stuff, badges, rewards.",
+   "kw": [
+    "why sign",
+    "why should i",
+    "benefit",
+    "what do i get",
+    "free stuff",
+    "worth it",
+    "perks"
+   ]
+  },
+  {
+   "id": "loyalty",
+   "file": "lucy-loyalty.mp3",
+   "lines": [
+    [
+     0.0,
+     "This is how your purchases get you freebies by earning Loyalty Bridge Tokens. First, common sense. You gotta have a Pepper Junction account."
+    ],
+    [
+     8.0,
+     "Second, every purchase earns PJ credits. As those credits keep building, they unlock the bridge tokens."
+    ],
+    [
+     15.0,
+     "And get this, the back of the token reveals an award you can redeem during your next purchase."
+    ],
+    [
+     20.0,
+     "Or if you want, sit on the tokens and maybe get a better award. Or just collect them all and never redeem them. Ha! That’s no fun."
+    ],
+    [
+     28.0,
+     "But here’s the thing. Once you redeem a loyalty token, the spent tokens become locked."
+    ],
+    [
+     33.0,
+     "But don’t worry honey, you can earn them back with future purchases. Now keep in mind, you can accumulate only so much."
+    ],
+    [
+     40.0,
+     "You max out at 275 points. So don’t be afraid to cash those tokens in for free prizes. You can find those Loyalty Bridge Tokens in your Badge Depot."
+    ],
+    [
+     49.0,
+     "Now scram! The boss man doesn’t think I’m working over here."
+    ]
+   ],
+   "email": "Badges@pepperjunction401.com",
+   "title": "Loyalty Bridge Tokens",
+   "desc": "Do you have a rewards or loyalty program? How do points, PJ credits and loyalty tokens work, how do I earn freebies, redeem rewards.",
+   "kw": [
+    "loyalty",
+    "rewards",
+    "reward",
+    "points",
+    "credits",
+    "token",
+    "tokens",
+    "freebie",
+    "redeem",
+    "earn",
+    "punch card"
+   ]
+  },
+  {
+   "id": "badge-depot",
+   "file": "lucy-badge-depot.mp3",
+   "lines": [
+    [
+     0.0,
+     "The Badge Depot. That’s where all the badges you’ve earned are kept."
+    ],
+    [
+     4.0,
+     "Like your little showcase of awards. It’s pretty neat. Wait until you see it in action."
+    ]
+   ],
+   "email": "Badges@pepperjunction401.com",
+   "title": "The Badge Depot",
+   "desc": "What is the Badge Depot? Where are my badges kept, badge collection, what are badges.",
+   "kw": [
+    "badge",
+    "badges",
+    "badge depot",
+    "collection",
+    "achievements"
+   ]
+  },
+  {
+   "id": "review-board",
+   "file": "lucy-review-board.mp3",
+   "lines": [
+    [
+     0.0,
+     "The Review Board. This is where you leave your product reviews, obviously, but this is where things get super interesting."
+    ],
+    [
+     7.0,
+     "This ain’t no ordinary review. This is where it turns sorta into a game where you can win a freebie on the house for completing those reviews."
+    ],
+    [
+     14.5,
+     "You heard me right, a freebie. There are several rows of all the Pepper Junction products."
+    ],
+    [
+     20.0,
+     "When you purchase a product with a valid account, unlocks the product card and you can leave a review."
+    ],
+    [
+     25.5,
+     "Don’t worry, those past purchases, if you gave your phone number when you signed up, should be already in there."
+    ],
+    [
+     31.0,
+     "And here’s the best part. Unlock and complete an entire row of reviews."
+    ],
+    [
+     35.5,
+     "You get to select any product from that row as your prize. You just can’t go wrong."
+    ]
+   ],
+   "email": "Reviews@pepperjunction401.com",
+   "title": "The Review Board",
+   "desc": "What is the Review Board? How do I leave a review, write product reviews, win a free product by completing reviews.",
+   "kw": [
+    "review board",
+    "leave a review",
+    "write a review",
+    "reviews",
+    "review",
+    "rate",
+    "rating"
+   ]
+  },
+  {
+   "id": "review-yard",
+   "file": "lucy-review-yard.mp3",
+   "lines": [
+    [
+     0.0,
+     "Remember those reviews you left?"
+    ],
+    [
+     1.96,
+     "The Review Yard is where you can revisit those product reviews any time you want. And the best part?"
+    ],
+    [
+     7.44,
+     "You can jot down your own notes about what you loved or didn’t love about the product,"
+    ],
+    [
+     11.72,
+     "keep track of its flavor or even what type of food it made you a little tingly down there. The point is, this area is just for you."
+    ],
+    [
+     19.88,
+     "No one is going to know about it. It’s your own private sauce diary."
+    ]
+   ],
+   "email": "Reviews@pepperjunction401.com",
+   "title": "The Review Yard",
+   "desc": "What is the Review Yard? My private notes, past reviews I wrote, tasting journal, sauce diary.",
+   "kw": [
+    "review yard",
+    "my reviews",
+    "notes",
+    "journal",
+    "diary",
+    "past reviews",
+    "tasting notes"
+   ]
+  },
+  {
+   "id": "phone-security",
+   "file": "lucy-phone-security.mp3",
+   "lines": [
+    [
+     0.0,
+     "Wondering if we protect your phone number?"
+    ],
+    [
+     2.0,
+     "We got it handled, sugar. It’s encrypted at rest with AES-256, and in transit over TLS."
+    ],
+    [
+     9.0,
+     "In other words, sitting in storage, it’s locked up tighter than a lid on a pickle jar. Same kind of lock the banks use."
+    ],
+    [
+     16.0,
+     "And while it’s traveling from your phone to us, it rides in an armored car, so nobody along the way can peek."
+    ],
+    [
+     22.0,
+     "Our only use is to find and pull your purchases and loyalty history to build badges you already earned and transfer your previous loyalty points."
+    ],
+    [
+     30.0,
+     "No problem if you want to change it or take it off, just go to your account settings. If you do, my feelings will be fine."
+    ]
+   ],
+   "title": "Is my phone number safe?",
+   "desc": "Why do you need my phone number? Is my phone number safe and secure, privacy, encryption, what do you do with my number.",
+   "kw": [
+    "phone number",
+    "my number",
+    "safe",
+    "secure",
+    "security",
+    "privacy",
+    "private",
+    "encrypt",
+    "data",
+    "why do you need"
+   ]
+  },
+  {
+   "id": "account-trouble",
+   "file": "lucy-account-trouble.mp3",
+   "lines": [
+    [
+     0.0,
+     "Having account trouble? I wish I could do everything around here, but that’s not my department. Send an email to Support@pepperjunction401.com."
+    ]
+   ],
+   "email": "Support@pepperjunction401.com",
+   "title": "Account trouble",
+   "desc": "I'm having trouble with my account. Forgot my password, can't sign in, can't log in, reset password, account problem.",
+   "kw": [
+    "password",
+    "forgot",
+    "can't log",
+    "cant log",
+    "can't sign",
+    "reset",
+    "locked",
+    "trouble",
+    "problem with my account",
+    "not working"
+   ]
+  },
+  {
+   "id": "how-it-hits",
+   "file": "lucy-how-it-hits.mp3",
+   "lines": [
+    [
+     0.0,
+     "Let’s talk about the Head Pepper’s renditions of how the heat hits, because these are important distinctions. Water Park."
+    ],
+    [
+     6.4,
+     "Playful, zippy heat without overwhelming intensity. Who really needs an explanation for Jacuzzi Heat?"
+    ],
+    [
+     13.24,
+     "It’s gradual, comfortable warmth that builds without an aggressive burn. Things are about to get very interesting. A freakin’ Bonfire."
+    ],
+    [
+     21.88,
+     "No sudden hit, just a persistent, strong heat. Rip Current. If this catches you sleeping, you’re all done."
+    ],
+    [
+     28.92,
+     "The flavor arrives first, no problem, then the heat hits so hard it rips your legs right out from under you. Rogue Wave."
+    ],
+    [
+     36.64,
+     "The wall of heat comes out of nowhere when you’re least expecting it, and clobbers whoever is in its way."
+    ],
+    [
+     42.24,
+     "Tsunami heat has continuous, intensifying, powerful heat that just levels anything in its way."
+    ]
+   ],
+   "title": "How the heat hits",
+   "desc": "What does How It Hits mean? Water Park, Jacuzzi Heat, Bonfire, Rip Current, Rogue Wave, Tsunami heat explained.",
+   "kw": [
+    "how it hits",
+    "water park",
+    "jacuzzi",
+    "bonfire",
+    "rip current",
+    "rogue wave",
+    "tsunami",
+    "hits"
+   ]
+  },
+  {
+   "id": "how-it-finishes",
+   "file": "lucy-how-it-finishes.mp3",
+   "lines": [
+    [
+     0.0,
+     "How the heat finishes is just as important as how it hits, don’t you think?"
+    ],
+    [
+     4.48,
+     "When the heat and flavor leave, or finish, together, this is a clear Mutual Split, nice and simple."
+    ],
+    [
+     11.28,
+     "When the heat is smooth and winds down gently with a pleasant departure like the feeling of an old friend leaving,"
+    ],
+    [
+     17.28,
+     "we call this, Thanks for Stopping By. On the other hand, No Hard Feelings. We’ve all seen this before, when the heat just drops off."
+    ],
+    [
+     25.6,
+     "It’s there one second and gone the next. Poof, it’s gone."
+    ],
+    [
+     29.52,
+     "Then there’s heat that Stays for Coffee, when the heat lingers and stays longer than expected."
+    ],
+    [
+     34.56,
+     "Then there’s heat that needs a bouncer, the heat that needs to be Escorted Out because it has a"
+    ],
+    [
+     39.12,
+     "substantial lingering burn that refuses to leave quietly, like a rowdy drunk person. Finally, Say Goodnight heat."
+    ],
+    [
+     46.48,
+     "It’s overwhelming heat, long-lasting heat that’ll end your night."
+    ]
+   ],
+   "title": "How the heat finishes",
+   "desc": "What does Heat Finish mean? Mutual Split, Thanks for Stopping By, No Hard Feelings, Stays for Coffee, Escorted Out, Say Goodnight explained.",
+   "kw": [
+    "finish",
+    "finishes",
+    "mutual split",
+    "thanks for stopping",
+    "no hard feelings",
+    "stays for coffee",
+    "escorted out",
+    "say goodnight"
+   ]
+  },
+  {
+   "id": "gramophone",
+   "file": "lucy-gramophone.mp3",
+   "lines": [
+    [
+     0.0,
+     "Do you see this little symbol right here?"
+    ],
+    [
+     2.12,
+     "It’s called a gramophone. Before iTunes and Spotify, this is how music was played 100 years ago. When you see this symbol on product shelves, tap it."
+    ],
+    [
+     11.68,
+     "It’ll play the Head Pepper’s description of the product. I mean, who feels like reading anymore?"
+    ]
+   ],
+   "title": "The gramophone",
+   "desc": "What is the gramophone symbol or icon on the shelves? The little music player button, how do I hear product descriptions.",
+   "kw": [
+    "gramophone",
+    "symbol",
+    "icon",
+    "music",
+    "speaker",
+    "listen",
+    "hear",
+    "audio",
+    "button on the shelf"
+   ]
+  },
+  {
+   "id": "why-the-train",
+   "file": "lucy-why-the-train.mp3",
+   "lines": [
+    [
+     0.0,
+     "The inspiration for the Pepper Junction website was the hope to keep a little of Rhode Island’s railroad history alive."
+    ],
+    [
+     6.72,
+     "The Summit General Store in Coventry, where the old Providence, Hartford, and Fishkill Railroad once ran through the village, or more popularly known,"
+    ],
+    [
+     14.98,
+     "the Trestle Trail, was the boss man’s hangout growing up. This connection is what inspired this era steam locomotive"
+    ],
+    [
+     22.4,
+     "to the platform at Kingston Station, to the parlor cars you step into on the site. The same goes for the warm lighting, polished wood,"
+    ],
+    [
+     30.84,
+     "and yours truly on the vintage candlestick phone on the bar, in hopes to give people a vibe for what it might’ve been like"
+    ],
+    [
+     37.28,
+     "to ride a train here in the 1930s. If someone comes aboard to find a hot sauce and leaves with a hot sauce, and curious about"
+    ],
+    [
+     44.96,
+     "one of the railroads that used to run through their own town, that’s exactly what we hoped would happen."
+    ],
+    [
+     50.72,
+     "Rhode Island, like many states, have an amazing, yet unforgotten railroad history. I’m sure many Rhode Islanders have heard"
+    ],
+    [
+     58.16,
+     "of the infamous casino in Narragansett that burnt down. But did you know there was once a railroad line that ran from the Kingston train station,"
+    ],
+    [
+     66.1,
+     "through Wakefield and Peace Dale, all the way to the Boon Street restaurant in Narragansett?"
+    ],
+    [
+     71.08,
+     "Yeah, that’s a former railroad station."
+    ]
+   ],
+   "title": "Why the train?",
+   "desc": "Why is the website a train? The railroad theme, Pullman parlor car, Rhode Island railroad history, the story and inspiration behind Pepper Junction.",
+   "kw": [
+    "train",
+    "railroad",
+    "railway",
+    "pullman",
+    "parlor car",
+    "theme",
+    "why the train",
+    "history",
+    "inspiration",
+    "story",
+    "trestle",
+    "kingston station"
+   ]
+  }
+ ],
+ "special": {
+  "intro": {
+   "id": "intro",
+   "file": "lucy-intro.mp3",
+   "lines": [
+    [
+     0.0,
+     "Pepper Junction operator, Lucy speakin’, what can I do for yas?"
+    ],
+    [
+     4.0,
+     "Oh wait, I called you. Look honey, if you got any questions, I’m here for yas. It’s that simple. I know everything about this place."
+    ],
+    [
+     12.0,
+     "And if I don’t know the answer, I’ll just make one up. Byyyye!"
+    ]
+   ]
+  },
+  "connecting": {
+   "id": "connecting",
+   "file": "lucy-connecting.mp3",
+   "lines": [
+    [
+     0.0,
+     "Don’t touch that dial. Your answer’s coming right up."
+    ]
+   ]
+  },
+  "pay-grade": {
+   "id": "pay-grade",
+   "file": "lucy-pay-grade.mp3",
+   "lines": [
+    [
+     0.0,
+     "Oh, honey, please. Some information is above my pay grade. You’ll have to go straight to the top for that one."
+    ]
+   ],
+   "email": "HeadPepper@pepperjunction401.com"
+  },
+  "forgot": {
+   "id": "forgot",
+   "file": "lucy-forgot.mp3",
+   "lines": [
+    [
+     0.0,
+     "It’s Lucy again, hon. I forgot to tell you something. The Mercantile has tiny symbols called gramophones."
+    ],
+    [
+     7.0,
+     "Before iTunes and Spotify, this is how music was played 100 years ago. When you see this symbol under products, tap it."
+    ],
+    [
+     15.0,
+     "You’ll hear the Head Pepper’s description of the product. I mean, who feels like reading anymore?"
+    ]
+   ]
+  }
+ }
+}
