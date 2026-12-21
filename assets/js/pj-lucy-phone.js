@@ -40,16 +40,20 @@
   var OPERATOR_KEY = 'sb_publishable_1VOvjHvVLszMI_Rrb-tfig_Ox_EitKr';   // public (publishable) key, same as the rest of the site
   var OPERATOR_WAIT = 2500;                               // ms before the page stops waiting and matches the question itself
 
-  // Lucy's intro, with when each line is spoken (seconds into lucy-intro.mp3)
+  // Lucy's intro, with when each line is spoken (seconds into lucy-intro-v2.mp3, Pepper's 2026-12-21 recording)
   var INTRO = [
-    [0.0, 'Pepper Junction Operator, Lucy speakin\u2019. What can I do for yas?'],
-    [4.2, '\u2026Oh, wait. I called you.'],
-    [6.3, 'Look, honey, if you got any questions, I\u2019m here for yas. It\u2019s that simple. I know everything about this place.'],
-    [12.6, 'And if I don\u2019t know the answer, I\u2019ll just make one up. Byyyye!']
+    [0.0, 'Pepper Junction operator, Lucy speakin\u2019, what can I do for yas?'],
+    [3.8, 'Oh wait, I called you. Look honey, if you got any questions, I\u2019m here for yas.'],
+    [8.84, 'It\u2019s that simple. I know everything about this place.'],
+    [12.06, 'So if ya need answers to general questions, I\u2019m basically the 4-1-1 around here.'],
+    [16.66, 'Also, see our new phone on the bar? Tap it any time to reach me.'],
+    [20.8, 'And if you see a phone icon while exploring, tap it. It means I have something to tell ya.'],
+    [25.5, 'And as always, if I don\u2019t know the answer, I\u2019ll just make one up. Byyyye!']
   ];
 
   // The screen's top-row shortcuts: label -> Lucy's clip
   var QUICK = [['Hours', 'hours'], ['Location', 'location'], ['History', 'why-the-train'], ['About', 'about']];
+  var QUICK2 = [['Sign Up', 'signup'], ['[gramophone] ?', 'gramophone'], ['Loyalty Program', 'loyalty'], ['Earn Badges', 'earn-badges']];
   var HEAD_PEPPER_TEL = ['401', '300', '1474'];           // put together only when someone asks to call
   // iPhones only let sound play right after a tap, so each call keeps one speaker and switches it on
   // (silently) the moment Ask or a button is tapped; Lucy's answer then plays through it.
@@ -208,7 +212,7 @@
     hideBanner();
     state = 'call';
     openCloseup('call');
-    callAudio = new Audio(A + 'audio/lucy-intro.mp3');
+    callAudio = new Audio(A + 'audio/lucy-intro-v2.mp3');
     callAudio.addEventListener('timeupdate', syncCaption);
     callAudio.addEventListener('ended', function () { hangUp(true); });
     callAudio.addEventListener('error', function () { hangUp(false); });
@@ -255,8 +259,9 @@
         '<img class="pj-lucy-desk" src="' + A + 'pj-lucy-desk.webp" alt="" width="802" height="479" draggable="false">' +
         '<div class="pj-lucy-screen">' +
           '<div class="pj-lucy-hd"><span>Pepper Junction \u00b7 Information</span><span>Operator: Lucy</span></div>' +
-          (info ? '<div class="pj-lucy-quick">' + QUICK.map(function (b) {
-              return '<button type="button" class="pj-lucy-btn" data-clip="' + b[1] + '">' + b[0] + '</button>'; }).join('') + '</div>' : '') +
+          (info ? [QUICK, QUICK2].map(function (row) { return '<div class="pj-lucy-quick">' + row.map(function (b) {
+              var label = b[0].replace('[gramophone]', '<img class="pj-lucy-icon" src="' + BASE + 'assets/icons/pj-gramophone-disc.svg" alt="Gramophone">');
+              return '<button type="button" class="pj-lucy-btn" data-clip="' + b[1] + '">' + label + '</button>'; }).join('') + '</div>'; }).join('') : '') +
           '<div class="pj-lucy-talk"><div class="pj-lucy-who">Lucy</div><div class="pj-lucy-text" aria-live="polite"></div>' +
             '<div class="pj-lucy-email"></div></div>' +
           (info ? '<form class="pj-lucy-ask" autocomplete="off"><input class="pj-lucy-q" type="text" maxlength="300" enterkeyhint="send" ' +
@@ -330,7 +335,7 @@
   /* ── The Information line ───────────────────────────────── */
   function loadCatalog() {
     if (catalog) return Promise.resolve(catalog);
-    return fetch(A + 'lucy-clips.json?v=20261220c').then(function (r) { return r.json(); })
+    return fetch(A + 'lucy-clips.json?v=20261221').then(function (r) { return r.json(); })
       .then(function (d) { catalog = d; return d; });
   }
 

@@ -328,7 +328,7 @@
   },
   {
    "id": "what-we-carry",
-   "file": "lucy-what-we-carry.mp3",
+   "file": "lucy-what-we-carry-v2.mp3",
    "lines": [
     [
      0.0,
@@ -336,14 +336,14 @@
     ],
     [
      6.82,
-     "Wing sauces and condiments, seasonings, competition dry rubs and BBQ sauces, Mediterranean olive oils and vinegars…"
+     "Wing sauces and condiments, seasonings, competition dry rubs and barbecue sauces, Mediterranean olive oils and vinegars…"
     ],
     [
-     14.98,
+     14.74,
      "…and spicy snacks to go with all of it."
     ],
     [
-     17.5,
+     17.36,
      "Take a stroll. Let your fingers do the walking through the Mercantile and see for yourself."
     ]
    ],
@@ -617,6 +617,81 @@
     "redeem",
     "earn",
     "punch card"
+   ]
+  },
+  {
+   "id": "badge-overview",
+   "file": "lucy-badge-overview.mp3",
+   "lines": [
+    [
+     0.0,
+     "Every trip through Pepper Junction is an opportunity to discover something new."
+    ],
+    [
+     4.5,
+     "Our badge collection celebrates your journey, from exploring different heat levels and flavors…"
+    ],
+    [
+     9.04,
+     "…to reaching purchasing milestones and building your loyalty balance."
+    ],
+    [
+     13.04,
+     "Each badge family has its own personality and way of being earned."
+    ],
+    [
+     16.94,
+     "Some badges are yours to keep, others evolve as you progress, and some change as you earn and redeem PJ Credits."
+    ],
+    [
+     23.78,
+     "There are even a few surprises along the way!"
+    ],
+    [
+     26.22,
+     "Sign up ASAP to explore your collection, track your progress, and discover what you might unlock next."
+    ]
+   ],
+   "title": "About the badges",
+   "desc": "What are badges? Tell me about the badge collection, badge families, what badges are for, how badges work and change with PJ Credits.",
+   "kw": [
+    "what are badges",
+    "badge collection",
+    "badge families",
+    "about badges",
+    "tell me about badges"
+   ]
+  },
+  {
+   "id": "earn-badges",
+   "file": "lucy-earn-badges.mp3",
+   "lines": [
+    [
+     0.0,
+     "How do you earn badges, hon? What do women love most?"
+    ],
+    [
+     4.54,
+     "That’s right! All you gotta do is shop with Pepper Junction and you’ll be racking up those badges in no time."
+    ],
+    [
+     10.47,
+     "In fact, if you’ve shopped with Pepper Junction in the past and you signed up using your phone number…"
+    ],
+    [
+     15.33,
+     "…your past purchases should already give you a head start!"
+    ]
+   ],
+   "title": "How do I earn badges?",
+   "desc": "How do I earn badges? How do I get a badge, what do I have to do to unlock or win badges, how are badges earned.",
+   "kw": [
+    "earn badges",
+    "earn a badge",
+    "get badges",
+    "get a badge",
+    "unlock badges",
+    "how are badges"
    ]
   },
   {
@@ -997,19 +1072,35 @@
  "special": {
   "intro": {
    "id": "intro",
-   "file": "lucy-intro.mp3",
+   "file": "lucy-intro-v2.mp3",
    "lines": [
     [
      0.0,
      "Pepper Junction operator, Lucy speakin’, what can I do for yas?"
     ],
     [
-     4.0,
-     "Oh wait, I called you. Look honey, if you got any questions, I’m here for yas. It’s that simple. I know everything about this place."
+     3.8,
+     "Oh wait, I called you. Look honey, if you got any questions, I’m here for yas."
     ],
     [
-     12.0,
-     "And if I don’t know the answer, I’ll just make one up. Byyyye!"
+     8.84,
+     "It’s that simple. I know everything about this place."
+    ],
+    [
+     12.06,
+     "So if ya need answers to general questions, I’m basically the 4-1-1 around here."
+    ],
+    [
+     16.66,
+     "Also, see our new phone on the bar? Tap it any time to reach me."
+    ],
+    [
+     20.8,
+     "And if you see a phone icon while exploring, tap it. It means I have something to tell ya."
+    ],
+    [
+     25.5,
+     "And as always, if I don’t know the answer, I’ll just make one up. Byyyye!"
     ]
    ]
   },
