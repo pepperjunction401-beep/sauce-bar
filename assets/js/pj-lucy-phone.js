@@ -12,8 +12,14 @@
      - Type a question: Lucy says "Don't touch that dial…", her operator picks the recorded answer that fits,
        and it plays with her words on the placard (emails become tap-to-email links). Nothing fits ->
        her "above my pay grade" line with HeadPepper@ on the placard. Ask again, or Disconnect.
-     - The operator is the pj-lucy Supabase function (Supabase's built-in model). If it isn't reachable,
+     - The operator is the pj-lucy Supabase function (now Claude Haiku). If it isn't reachable,
        the page picks the answer itself by keywords, so the line never goes dead.
+   Lucy's screen (2026-12-20, Pepper's approved mockup): the phone picture on the left and a flat
+     screen covering the right half (on portrait phones the screen sits under the picture).
+     Top row: Hours · Location · History · About (play those clips directly). Middle: Lucy's words.
+     Then the question box, and Disconnect · Contact the Head Pepper (asks before dialing).
+     The operator is now Claude Haiku inside the pj-lucy function; "not my department" answers show
+     the department's name and email when Lucy finishes.
    Add-on only. Test on Dev without the greeting: add ?lucyring=1 to main.html. */
 (function () {
   'use strict';
@@ -43,9 +49,9 @@
     [12.6, 'And if I don\u2019t know the answer, I\u2019ll just make one up. Byyyye!']
   ];
 
-  // The blank placard's face in the close-up image (1624 x 969): top-left, top-right, bottom-left, bottom-right
-  var IMG_W = 1624, IMG_H = 969, FACE_W = 560, FACE_H = 280;
-  var FACE_QUAD = [846, 409, 1380, 409, 866, 680, 1425, 677];
+  // The screen's top-row shortcuts: label -> Lucy's clip
+  var QUICK = [['Hours', 'hours'], ['Location', 'location'], ['History', 'why-the-train'], ['About', 'about']];
+  var HEAD_PEPPER_TEL = ['401', '300', '1474'];           // put together only when someone asks to call
 
   var phone, state = 'idle', ringAudio = null, kitchenAudio = null, callAudio = null;
   var roundTimer = null, kitchenTimer = null, shakeRaf = 0, ringClock0 = 0, round = 0, soundBlocked = false;
@@ -205,39 +211,78 @@
 
   function openCloseup(mode) {
     var el = document.createElement('div');
-    el.className = 'pj-lucy-call';
+    el.className = 'pj-lucy-call' + (mode === 'info' ? ' is-info' : '');
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', 'On the phone with Lucy, the Pepper Junction operator');
+    var info = mode === 'info';
     el.innerHTML =
-      '<div class="pj-lucy-stage"><div class="pj-lucy-scene">' +
-        '<img class="pj-lucy-closeup" src="' + A + 'pj-lucy-closeup.webp" alt="" width="1624" height="969" draggable="false">' +
-        '<div class="pj-lucy-face">' +
-          '<div class="pj-lucy-who">Pepper Junction Operator \u00b7 Lucy</div>' +
-          '<div class="pj-lucy-text" aria-live="polite"></div>' +
-          '<div class="pj-lucy-email"></div>' +
-          (mode === 'info'
-            ? '<form class="pj-lucy-ask" autocomplete="off"><input class="pj-lucy-q" type="text" maxlength="300" enterkeyhint="send" ' +
-              'placeholder="Ask Lucy\u2026 (no personal info, please)" aria-label="Ask Lucy a question">' +
-              '<button type="submit" class="pj-lucy-send">Ask</button><button type="button" class="pj-lucy-hangup">Disconnect</button></form>'
-            : '<button type="button" class="pj-lucy-hangup">Disconnect</button>') +
+      '<div class="pj-lucy-box">' +
+        '<img class="pj-lucy-desk" src="' + A + 'pj-lucy-desk.webp" alt="" width="802" height="479" draggable="false">' +
+        '<div class="pj-lucy-screen">' +
+          '<div class="pj-lucy-hd"><span>Pepper Junction \u00b7 Information</span><span>Operator: Lucy</span></div>' +
+          (info ? '<div class="pj-lucy-quick">' + QUICK.map(function (b) {
+              return '<button type="button" class="pj-lucy-btn" data-clip="' + b[1] + '">' + b[0] + '</button>'; }).join('') + '</div>' : '') +
+          '<div class="pj-lucy-talk"><div class="pj-lucy-who">Lucy</div><div class="pj-lucy-text" aria-live="polite"></div>' +
+            '<div class="pj-lucy-email"></div></div>' +
+          (info ? '<form class="pj-lucy-ask" autocomplete="off"><input class="pj-lucy-q" type="text" maxlength="300" enterkeyhint="send" ' +
+              'placeholder="Type your question\u2026" aria-label="Ask Lucy a question"><button type="submit" class="pj-lucy-send">Ask</button></form>' +
+              '<div class="pj-lucy-hint">or tap \uD83C\uDFA4 on your keyboard to talk</div>' : '') +
+          '<div class="pj-lucy-bottom"><button type="button" class="pj-lucy-btn pj-lucy-hangup">Disconnect</button>' +
+            (info ? '<button type="button" class="pj-lucy-btn pj-lucy-boss">Contact the Head Pepper</button>' : '') + '</div>' +
+          '<div class="pj-lucy-confirm" hidden></div>' +
         '</div>' +
-      '</div></div>';
+      '</div>';
     document.body.appendChild(el);
-    if (mode === 'info') el.classList.add('is-info');
     call = { el: el, mode: mode, text: el.querySelector('.pj-lucy-text'), email: el.querySelector('.pj-lucy-email'),
-             form: el.querySelector('.pj-lucy-ask'), input: el.querySelector('.pj-lucy-q'), stage: el.querySelector('.pj-lucy-stage'),
-             scene: el.querySelector('.pj-lucy-scene'), face: el.querySelector('.pj-lucy-face') };
-    call.face.style.transform = quadTransform(FACE_W, FACE_H, FACE_QUAD);
+             form: el.querySelector('.pj-lucy-ask'), input: el.querySelector('.pj-lucy-q'), confirm: el.querySelector('.pj-lucy-confirm') };
     el.querySelector('.pj-lucy-hangup').addEventListener('click', function () { hangUp(false); });
+    if (info) {
+      el.querySelectorAll('.pj-lucy-quick .pj-lucy-btn').forEach(function (b) {
+        b.addEventListener('click', function () { quick(b.getAttribute('data-clip')); });
+      });
+      el.querySelector('.pj-lucy-boss').addEventListener('click', askToCall);
+    }
     document.addEventListener('keydown', onKey);
-    window.addEventListener('resize', fitStage);
-    fitStage();
     if (call.form) call.form.addEventListener('submit', function (e) { e.preventDefault(); ask(call.input.value); });
-    requestAnimationFrame(function () { el.classList.add('is-open'); if (mode !== 'info') el.querySelector('.pj-lucy-hangup').focus({ preventScroll: true }); });
+    requestAnimationFrame(function () { el.classList.add('is-open'); if (!info) el.querySelector('.pj-lucy-hangup').focus({ preventScroll: true }); });
   }
 
-  function onKey(e) { if (e.key === 'Escape') hangUp(false); }
+  // Top-row shortcuts play Lucy's clip straight away (no operator needed).
+  function quick(id) {
+    if (!call || asking) return;
+    setAsking(false);
+    var myCall = call;
+    loadCatalog().then(function () {
+      if (call !== myCall) return;
+      playClip(id, function () { if (call === myCall) setAsking(true); });
+    }).catch(function () { if (call === myCall) setAsking(true); });
+  }
+
+  // "Contact the Head Pepper": confirm before dialing (phones), or show the number (computers).
+  function askToCall() {
+    if (!call) return;
+    var num = HEAD_PEPPER_TEL.join('-'), canDial = matchMedia('(pointer:coarse)').matches;
+    call.confirm.innerHTML =
+      '<div class="pj-lucy-confirm-card"><p>Call the Head Pepper at Pepper Junction?</p>' +
+      (canDial ? '' : '<p class="pj-lucy-num">' + num + '</p>') +
+      '<div class="pj-lucy-confirm-row">' +
+        (canDial ? '<a class="pj-lucy-btn pj-lucy-dial" href="tel:+1' + HEAD_PEPPER_TEL.join('') + '">Call</a>' : '') +
+        '<button type="button" class="pj-lucy-btn pj-lucy-nevermind">' + (canDial ? 'Never mind' : 'Close') + '</button>' +
+      '</div></div>';
+    call.confirm.hidden = false;
+    var close = function () { if (call) { call.confirm.hidden = true; call.confirm.innerHTML = ''; } };
+    call.confirm.querySelector('.pj-lucy-nevermind').addEventListener('click', close);
+    var dial = call.confirm.querySelector('.pj-lucy-dial');
+    if (dial) dial.addEventListener('click', function () { setTimeout(close, 300); });
+    call.confirm.querySelector('.pj-lucy-btn').focus({ preventScroll: true });
+  }
+
+  function onKey(e) {
+    if (e.key !== 'Escape') return;
+    if (call && call.confirm && !call.confirm.hidden) { call.confirm.hidden = true; call.confirm.innerHTML = ''; return; }
+    hangUp(false);
+  }
 
   /* ── The Information line ───────────────────────────────── */
   function loadCatalog() {
@@ -280,6 +325,7 @@
     if (!call || !call.form) return;
     call.input.disabled = !on;
     call.form.querySelector('.pj-lucy-send').disabled = !on;
+    call.el.querySelectorAll('.pj-lucy-quick .pj-lucy-btn').forEach(function (b) { b.disabled = !on; });
   }
 
   function ask(question) {
@@ -363,54 +409,18 @@
     call.email.innerHTML = addr ? '<a href="mailto:' + addr + '">' + addr + '</a>' : '';
   }
 
-  // The close-up takes the better part of the screen and keeps its shape.
-  function fitStage() {
-    if (!call) return;
-    var dockRoom = Math.min(window.innerWidth * 0.96 / IMG_W, window.innerHeight * 0.92 / IMG_H) < 0.75 ? (call.form ? 150 : 110) : 0;
-    var s = Math.min(window.innerWidth * 0.96 / IMG_W, (window.innerHeight - dockRoom) * 0.92 / IMG_H);
-    call.stage.style.width = Math.round(IMG_W * s) + 'px';
-    call.stage.style.height = Math.round(IMG_H * s) + 'px';
-    call.scene.style.transform = 'scale(' + s + ')';
-    // On small screens the placard is too small to read or type on, so Lucy's words and the
-    // typing line (or Disconnect) move into a full-size panel under the close-up.
-    var small = s < 0.75;
-    var parts = [call.text, call.email, call.form || call.el.querySelector('.pj-lucy-hangup')];
-    if (small && !call.dock) {
-      call.dock = document.createElement('div');
-      call.dock.className = 'pj-lucy-dock';
-      parts.forEach(function (n) { call.dock.appendChild(n); });
-      call.el.appendChild(call.dock);
-    } else if (!small && call.dock) {
-      parts.forEach(function (n) { call.face.appendChild(n); });
-      call.dock.remove(); call.dock = null;
-    }
-    call.el.classList.toggle('has-dock', small);
-  }
-
   function hangUp(quick) {
     if (state !== 'call' && state !== 'info') return;
     state = 'idle';
     asking = false;
     if (callAudio) { callAudio.pause(); callAudio = null; }
     document.removeEventListener('keydown', onKey);
-    window.removeEventListener('resize', fitStage);
     var el = call && call.el;
     call = null;
     if (!el) return;
     el.classList.add(quick ? 'is-closing-quick' : 'is-closing');
     el.classList.remove('is-open');
     setTimeout(function () { el.remove(); }, quick ? 180 : 350);
-  }
-
-  /* ── Perspective: lays the flat text box onto the tilted placard ── */
-  function adj(m) { return [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]]; }
-  function mul(a, b) { var c = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) { var s = 0; for (var k = 0; k < 3; k++) s += a[3*i+k] * b[3*k+j]; c[3*i+j] = s; } return c; }
-  function mv(m, v) { return [m[0]*v[0]+m[1]*v[1]+m[2]*v[2], m[3]*v[0]+m[4]*v[1]+m[5]*v[2], m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]; }
-  function basis(x1, y1, x2, y2, x3, y3, x4, y4) { var m = [x1, x2, x3, y1, y2, y3, 1, 1, 1], v = mv(adj(m), [x4, y4, 1]); return mul(m, [v[0], 0, 0, 0, v[1], 0, 0, 0, v[2]]); }
-  function quadTransform(w, h, q) {
-    var s = basis(0, 0, w, 0, 0, h, w, h), d = basis(q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7]);
-    var t = mul(d, adj(s)); t = t.map(function (x) { return x / t[8]; });
-    return 'matrix3d(' + [t[0], t[3], 0, t[6], t[1], t[4], 0, t[7], 0, 0, 1, 0, t[2], t[5], 0, t[8]].join(',') + ')';
   }
 
   /* ── When to ring: right after the bartender greeting ends ── */
