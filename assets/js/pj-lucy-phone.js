@@ -39,7 +39,6 @@
   var OPERATOR_URL = 'https://cdbenwthxhypuuipyjlv.supabase.co/functions/v1/pj-lucy';
   var OPERATOR_KEY = 'sb_publishable_1VOvjHvVLszMI_Rrb-tfig_Ox_EitKr';   // public (publishable) key, same as the rest of the site
   var OPERATOR_WAIT = 2500;                               // ms before the page stops waiting and matches the question itself
-  var GREETING_END = 4.1;                                 // the Information line plays only the first line of lucy-intro.mp3
 
   // Lucy's intro, with when each line is spoken (seconds into lucy-intro.mp3)
   var INTRO = [
@@ -325,9 +324,8 @@
     openCloseup('info');
     setAsking(true);
     loadCatalog().catch(function () {});
-    var greet = new Audio(A + 'audio/lucy-intro.mp3');
+    var greet = new Audio(A + 'audio/lucy-greeting.mp3');   // just her first line, cut cleanly before "Oh, wait"
     callAudio = greet;
-    greet.addEventListener('timeupdate', function () { if (greet.currentTime >= GREETING_END) greet.pause(); });
     setTimeout(function () {
       if (callAudio !== greet) return;
       showLine(INTRO[0][1]);
