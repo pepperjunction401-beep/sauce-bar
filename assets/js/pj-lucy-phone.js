@@ -39,7 +39,6 @@
   var OPERATOR_URL = 'https://cdbenwthxhypuuipyjlv.supabase.co/functions/v1/pj-lucy';
   var OPERATOR_KEY = 'sb_publishable_1VOvjHvVLszMI_Rrb-tfig_Ox_EitKr';   // public (publishable) key, same as the rest of the site
   var OPERATOR_WAIT = 2500;                               // ms before the page stops waiting and matches the question itself
-  var GREETING_END = 4.1;                                 // the Information line plays only the first line of lucy-intro.mp3
 
   // Lucy's intro, with when each line is spoken (seconds into lucy-intro.mp3)
   var INTRO = [
@@ -205,9 +204,13 @@
     if (!call || call.text.getAttribute('data-line') === text) return;
     call.text.setAttribute('data-line', text);
     call.text.textContent = '';
-    // emails Lucy mentions become tap-to-email links
-    text.split(/([A-Za-z]+@pepperjunction401\.com)/).forEach(function (part, i) {
-      if (i % 2) { var a = document.createElement('a'); a.href = 'mailto:' + part; a.textContent = part; call.text.appendChild(a); }
+    // emails Lucy mentions become tap-to-email links; [gramophone] shows the gramophone icon
+    text.split(/([A-Za-z]+@pepperjunction401\.com|\[gramophone\])/).forEach(function (part, i) {
+      if (i % 2 && part === '[gramophone]') {
+        var img = document.createElement('img');
+        img.src = BASE + 'assets/icons/pj-gramophone-disc.svg'; img.alt = 'gramophone symbol'; img.className = 'pj-lucy-icon';
+        call.text.appendChild(img);
+      } else if (i % 2) { var a = document.createElement('a'); a.href = 'mailto:' + part; a.textContent = part; call.text.appendChild(a); }
       else call.text.appendChild(document.createTextNode(part));
     });
   }
@@ -299,7 +302,7 @@
   /* ── The Information line ───────────────────────────────── */
   function loadCatalog() {
     if (catalog) return Promise.resolve(catalog);
-    return fetch(A + 'lucy-clips.json?v=20261220b').then(function (r) { return r.json(); })
+    return fetch(A + 'lucy-clips.json?v=20261220c').then(function (r) { return r.json(); })
       .then(function (d) { catalog = d; return d; });
   }
 
@@ -321,9 +324,8 @@
     openCloseup('info');
     setAsking(true);
     loadCatalog().catch(function () {});
-    var greet = new Audio(A + 'audio/lucy-intro.mp3');
+    var greet = new Audio(A + 'audio/lucy-greeting.mp3');   // just her first line, cut cleanly before "Oh, wait"
     callAudio = greet;
-    greet.addEventListener('timeupdate', function () { if (greet.currentTime >= GREETING_END) greet.pause(); });
     setTimeout(function () {
       if (callAudio !== greet) return;
       showLine(INTRO[0][1]);
