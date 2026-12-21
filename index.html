@@ -529,6 +529,7 @@
     function goInside() {
       if (leaving) return; leaving = true;
       try { sessionStorage.setItem('pj_auto_greeting_seen', '1'); } catch (e) {}
+      if (clip === WELCOME) { try { sessionStorage.setItem('pj_lucy_call_pending', '1'); } catch (e) {} }   // Lucy calls once they're inside (2026-12-21)
       video.pause();
       window.location.href = 'main.html';
     }
