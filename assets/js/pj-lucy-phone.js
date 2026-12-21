@@ -33,9 +33,9 @@
   // Testing switches (2026-12-19). The ring after the greeting stays OFF until Pepper approves it.
   //   main.html?lucytest=1  -> tap the phone anytime to answer Lucy's call (no ringing)
   //   main.html?lucyring=1  -> the phone rings right away, as it will after the greeting
-  var RING_AFTER_GREETING = false;
+  var RING_AFTER_GREETING = true;                         // LIVE 2026-12-21: rings for first-time visitors after the welcome video
   var TEST_TAP = /[?&]lucytest=1\b/.test(location.search);
-  var INFO_LINE = TEST_TAP;                               // Main: Information line only with ?lucytest=1 until Pepper approves going public
+  var INFO_LINE = true;                                   // LIVE 2026-12-21: anyone can tap the phone for the Information line
   var OPERATOR_URL = 'https://cdbenwthxhypuuipyjlv.supabase.co/functions/v1/pj-lucy';
   var OPERATOR_KEY = 'sb_publishable_1VOvjHvVLszMI_Rrb-tfig_Ox_EitKr';   // public (publishable) key, same as the rest of the site
   var OPERATOR_WAIT = 2500;                               // ms before the page stops waiting and matches the question itself
@@ -109,6 +109,7 @@
     ringAudio.currentTime = 0;
     playOrWait(ringAudio);
     shakeLoop();
+    showBanner();
     if (round === 1) kitchenTimer = setTimeout(kitchenLine, KITCHEN_AT);
     roundTimer = setTimeout(function () {
       quietRing();
@@ -118,6 +119,7 @@
 
   function quietRing() {
     state = 'resting';
+    hideBanner();
     if (ringAudio) ringAudio.pause();
     cancelAnimationFrame(shakeRaf);
     phone.classList.remove('is-ringing', 'is-shaking');
@@ -149,6 +151,31 @@
     })();
   }
 
+  /* ── Incoming-call banner (2026-12-21): Answer / Decline, so nobody has to hunt for a tiny phone ── */
+  var banner = null;
+  function showBanner() {
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.className = 'pj-lucy-banner';
+      banner.setAttribute('role', 'alertdialog');
+      banner.setAttribute('aria-label', 'Lucy, the Pepper Junction operator, is calling');
+      banner.innerHTML = '<img src="' + BASE + 'assets/icons/pj-lucy-phone-disc.png" alt="" width="46" height="46">' +
+        '<div class="pj-lucy-banner-t"><b>Lucy is calling\u2026</b><small>Pepper Junction Operator</small></div>' +
+        '<button type="button" class="pj-lucy-banner-answer">Answer</button>' +
+        '<button type="button" class="pj-lucy-banner-decline">Decline</button>';
+      banner.querySelector('.pj-lucy-banner-answer').addEventListener('click', function () { if (state === 'ringing' || state === 'resting') answer(); });
+      banner.querySelector('.pj-lucy-banner-decline').addEventListener('click', decline);
+      document.body.appendChild(banner);
+    }
+    requestAnimationFrame(function () { if (banner) banner.classList.add('is-up'); });
+  }
+  function hideBanner() { if (banner) banner.classList.remove('is-up'); }
+  function decline() {
+    session(SESSION_KEY, '1');                // she won't call again this visit
+    stopRinging();
+    hideBanner();
+  }
+
   function kitchenLine() {
     if (state !== 'ringing') return;
     kitchenAudio = new Audio(A + 'audio/bartender-kitchen-lucy.mp3');
@@ -178,6 +205,7 @@
   /* ── Answering: the close-up ────────────────────────────── */
   function answer() {
     stopRinging();
+    hideBanner();
     state = 'call';
     openCloseup('call');
     callAudio = new Audio(A + 'audio/lucy-intro.mp3');
@@ -447,18 +475,21 @@
     setTimeout(function () { el.remove(); }, quick ? 180 : 350);
   }
 
-  /* ── When to ring: right after the bartender greeting ends ── */
+  /* ── When to ring: right after the welcome video (first-time visitors only, Pepper 2026-12-21) ── */
   function watchGreeting() {
-    ['bartender-gate', 'video-gate'].forEach(function (id) {
-      var g = document.getElementById(id);
-      if (!g) return;
-      var wasActive = g.classList.contains('active');
-      new MutationObserver(function () {
-        var now = g.classList.contains('active');
-        if (wasActive && !now && session(SESSION_KEY) !== '1') setTimeout(startRinging, 1500);
-        wasActive = now;
-      }).observe(g, { attributes: true, attributeFilter: ['class'] });
-    });
+    // Came in from the entrance page right after its welcome video
+    var pending = session('pj_lucy_call_pending') === '1';
+    if (pending) { try { sessionStorage.removeItem('pj_lucy_call_pending'); } catch (e) {} }
+    if (pending && session(SESSION_KEY) !== '1') { setTimeout(startRinging, 1500); return; }
+    // Or watched the welcome video here on main.html
+    var g = document.getElementById('video-gate');
+    if (!g) return;
+    var wasActive = g.classList.contains('active');
+    new MutationObserver(function () {
+      var now = g.classList.contains('active');
+      if (wasActive && !now && session(SESSION_KEY) !== '1') setTimeout(startRinging, 1500);
+      wasActive = now;
+    }).observe(g, { attributes: true, attributeFilter: ['class'] });
   }
 
   function init() {
