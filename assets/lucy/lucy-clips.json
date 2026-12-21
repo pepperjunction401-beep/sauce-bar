@@ -327,6 +327,42 @@
    ]
   },
   {
+   "id": "what-we-carry",
+   "file": "lucy-what-we-carry.mp3",
+   "lines": [
+    [
+     0.0,
+     "What do we carry? Oh, honey, don’t get me started. Hot sauces from mild to ‘call your mother.’"
+    ],
+    [
+     6.82,
+     "Wing sauces and condiments, seasonings, competition dry rubs and BBQ sauces, Mediterranean olive oils and vinegars…"
+    ],
+    [
+     14.98,
+     "…and spicy snacks to go with all of it."
+    ],
+    [
+     17.5,
+     "Take a stroll. Let your fingers do the walking through the Mercantile and see for yourself."
+    ]
+   ],
+   "title": "What we carry",
+   "desc": "What does Pepper Junction offer or sell? What do you carry, what kind of products, do you have dry rubs, BBQ sauce, wing sauce, condiments, seasonings, olive oil, vinegar, snacks; general overview of the store's product lines.",
+   "kw": [
+    "what do you carry",
+    "what do you sell",
+    "what do you offer",
+    "dry rub",
+    "olive oil",
+    "vinegar",
+    "snacks",
+    "seasoning",
+    "condiments",
+    "bbq sauce"
+   ]
+  },
+  {
    "id": "about",
    "file": "lucy-about.mp3",
    "lines": [
