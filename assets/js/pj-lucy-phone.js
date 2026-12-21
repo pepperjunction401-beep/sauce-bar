@@ -52,6 +52,9 @@
   // The screen's top-row shortcuts: label -> Lucy's clip
   var QUICK = [['Hours', 'hours'], ['Location', 'location'], ['History', 'why-the-train'], ['About', 'about']];
   var HEAD_PEPPER_TEL = ['401', '300', '1474'];           // put together only when someone asks to call
+  // iPhones only let sound play right after a tap, so each call keeps one speaker and switches it on
+  // (silently) the moment Ask or a button is tapped; Lucy's answer then plays through it.
+  var SILENCE = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
 
   var phone, state = 'idle', ringAudio = null, kitchenAudio = null, callAudio = null;
   var roundTimer = null, kitchenTimer = null, shakeRaf = 0, ringClock0 = 0, round = 0, soundBlocked = false;
@@ -252,11 +255,20 @@
   function quick(id) {
     if (!call || asking) return;
     setAsking(false);
+    primeSpeaker();
     var myCall = call;
     loadCatalog().then(function () {
       if (call !== myCall) return;
       playClip(id, function () { if (call === myCall) setAsking(true); });
     }).catch(function () { if (call === myCall) setAsking(true); });
+  }
+
+  function primeSpeaker() {
+    if (!call) return;
+    if (!call.player) call.player = new Audio();
+    if (callAudio && callAudio !== call.player) callAudio.pause();
+    call.player.src = SILENCE;
+    var p = call.player.play(); if (p && p.catch) p.catch(function () {});
   }
 
   // "Contact the Head Pepper": confirm before dialing (phones), or show the number (computers).
@@ -332,23 +344,22 @@
     question = String(question || '').replace(/\s+/g, ' ').trim();
     if (!call || asking || question.length < 2) return;
     setAsking(false);
+    primeSpeaker();
     call.input.value = '';
     if (call.input) call.input.blur();
     var myCall = call;
     var routed = loadCatalog().then(function () { return route(question); })
       .catch(function () { return { id: 'pay-grade' }; });
-    // "Don't touch that dial" plays while the operator connects
-    playClip('connecting', function () {
-      routed.then(function (r) {
+    // Straight to Lucy's answer (Pepper, 2026-12-20: no more "don't touch that dial" before every answer)
+    routed.then(function (r) {
+      if (call !== myCall) return;
+      var dept = r.dept ? deptById(r.dept) : null;
+      playClip(dept ? 'not-my-department' : (r.id || 'pay-grade'), function () {
         if (call !== myCall) return;
-        var dept = r.dept ? deptById(r.dept) : null;
-        playClip(dept ? 'not-my-department' : (r.id || 'pay-grade'), function () {
-          if (call !== myCall) return;
-          // "Not my department": once she's done, the screen shows who to contact.
-          if (dept) { showLine(dept.name); showEmail(dept.email); }
-          setAsking(true);
-          if (call.input && !matchMedia('(pointer:coarse)').matches) call.input.focus({ preventScroll: true });
-        });
+        // "Not my department": once she's done, the screen shows who to contact.
+        if (dept) { showLine(dept.name); showEmail(dept.email); }
+        setAsking(true);
+        if (call.input && !matchMedia('(pointer:coarse)').matches) call.input.focus({ preventScroll: true });
       });
     });
   }
@@ -387,21 +398,32 @@
   function playClip(id, done) {
     var clip = clipById(id);
     if (!clip || !call) { if (done) done(); return; }
-    if (callAudio) callAudio.pause();
-    var audio = new Audio(A + 'audio/' + clip.file);
+    if (callAudio && callAudio !== call.player) callAudio.pause();
+    var audio = call.player || new Audio();
+    var token = {};
+    audio._pjToken = token;
+    audio.pause();
+    audio.src = A + 'audio/' + clip.file;
     callAudio = audio;
     showLine(clip.lines[0][1]);
     showEmail(clip.email && clip.lines.every(function (l) { return l[1].indexOf(clip.email) === -1; }) ? clip.email : '');
-    audio.addEventListener('timeupdate', function () {
-      if (callAudio !== audio) return;
+    var mine = function () { return callAudio === audio && audio._pjToken === token; };
+    var onTime = function () {
+      if (!mine()) return;
       var line = clip.lines[0][1];
       clip.lines.forEach(function (l) { if (audio.currentTime >= l[0]) line = l[1]; });
       showLine(line);
-    });
-    var finished = false, finish = function () { if (finished || callAudio !== audio) return; finished = true; if (done) done(); };
+    };
+    var finished = false, finish = function () {
+      audio.removeEventListener('timeupdate', onTime);
+      audio.removeEventListener('ended', finish);
+      audio.removeEventListener('error', finish);
+      if (finished || !mine()) return; finished = true; if (done) done();
+    };
+    audio.addEventListener('timeupdate', onTime);
     audio.addEventListener('ended', finish);
     audio.addEventListener('error', finish);
-    audio.play().catch(finish);
+    var p = audio.play(); if (p && p.catch) p.catch(finish);
   }
 
   function showEmail(addr) {
