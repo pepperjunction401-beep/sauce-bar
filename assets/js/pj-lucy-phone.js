@@ -242,7 +242,7 @@
   /* ── The Information line ───────────────────────────────── */
   function loadCatalog() {
     if (catalog) return Promise.resolve(catalog);
-    return fetch(A + 'lucy-clips.json?v=20261220').then(function (r) { return r.json(); })
+    return fetch(A + 'lucy-clips.json?v=20261220b').then(function (r) { return r.json(); })
       .then(function (d) { catalog = d; return d; });
   }
 
@@ -250,6 +250,12 @@
     if (!catalog) return null;
     if (catalog.special[id]) return catalog.special[id];
     for (var i = 0; i < catalog.clips.length; i++) if (catalog.clips[i].id === id) return catalog.clips[i];
+    return null;
+  }
+
+  function deptById(id) {
+    var list = (catalog && catalog.departments) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
 
@@ -284,13 +290,16 @@
     if (call.input) call.input.blur();
     var myCall = call;
     var routed = loadCatalog().then(function () { return route(question); })
-      .catch(function () { return 'pay-grade'; });
+      .catch(function () { return { id: 'pay-grade' }; });
     // "Don't touch that dial" plays while the operator connects
     playClip('connecting', function () {
-      routed.then(function (id) {
+      routed.then(function (r) {
         if (call !== myCall) return;
-        playClip(id || 'pay-grade', function () {
+        var dept = r.dept ? deptById(r.dept) : null;
+        playClip(dept ? 'not-my-department' : (r.id || 'pay-grade'), function () {
           if (call !== myCall) return;
+          // "Not my department": once she's done, the screen shows who to contact.
+          if (dept) { showLine(dept.name); showEmail(dept.email); }
           setAsking(true);
           if (call.input && !matchMedia('(pointer:coarse)').matches) call.input.focus({ preventScroll: true });
         });
@@ -301,14 +310,18 @@
   // Ask the operator; if it's slow or unreachable, match the question here.
   function route(q) {
     var local = localRoute(q);
-    if (!window.fetch || !window.AbortController) return Promise.resolve(local);
+    if (!window.fetch || !window.AbortController) return Promise.resolve({ id: local });
     var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, OPERATOR_WAIT);
     return fetch(OPERATOR_URL, { method: 'POST', signal: ctl.signal, credentials: 'omit', cache: 'no-store',
                                  headers: { 'Content-Type': 'application/json', apikey: OPERATOR_KEY },
                                  body: JSON.stringify({ q: q }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { clearTimeout(timer); return clipById(d && d.clip) ? d.clip : local; })
-      .catch(function () { clearTimeout(timer); return local; });
+      .then(function (d) {
+        clearTimeout(timer);
+        if (d && d.dept && deptById(d.dept) && clipById('not-my-department')) return { id: 'not-my-department', dept: d.dept };
+        return { id: clipById(d && d.clip) ? d.clip : local };
+      })
+      .catch(function () { clearTimeout(timer); return { id: local }; });
   }
 
   function localRoute(q) {
