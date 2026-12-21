@@ -102,3 +102,4 @@
 .pj-lucy-banner button:focus-visible{outline:2px solid #e9c477;outline-offset:2px}
 @media (max-width:480px){.pj-lucy-banner{gap:10px;padding:10px}.pj-lucy-banner img{width:38px;height:38px}
   .pj-lucy-banner-t b{font-size:16px}.pj-lucy-banner-t small{font-size:10px;letter-spacing:.1em}.pj-lucy-banner button{padding:10px 12px;font-size:15px}}
+.pj-lucy-btn .pj-lucy-icon{height:1.35em;margin:-.2em .1em -.2em 0;vertical-align:middle}
