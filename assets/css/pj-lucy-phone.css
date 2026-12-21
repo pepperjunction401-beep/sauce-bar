@@ -84,3 +84,21 @@
   .pj-lucy-btn{font-size:11px;padding:1.4cqw .2cqw}
 }
 .pj-lucy-icon{height:1.4em;width:auto;vertical-align:-.35em;margin-left:.15em}
+/* Incoming-call banner (2026-12-21): slides up while the phone rings */
+.pj-lucy-banner{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:10040;width:min(560px,calc(100vw - 24px));box-sizing:border-box;
+  display:flex;align-items:center;gap:14px;padding:12px 14px;background:linear-gradient(160deg,#2e1a12,#1c0f0a);border:2px solid #c8964a;border-radius:12px;
+  box-shadow:0 0 0 1px #6b4422 inset,0 12px 36px rgba(0,0,0,.7);font-family:Georgia,serif;color:#f3e6cc;
+  transform:translate(-50%,140%);opacity:0;transition:transform .4s ease,opacity .4s ease;pointer-events:none}
+.pj-lucy-banner.is-up{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.pj-lucy-banner img{width:46px;height:46px;flex:none;animation:pjLucyBannerRock .5s ease-in-out infinite alternate}
+@keyframes pjLucyBannerRock{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.pj-lucy-banner img{animation:none}}
+.pj-lucy-banner-t{flex:1;min-width:0}
+.pj-lucy-banner-t b{display:block;font-size:19px;font-weight:normal}
+.pj-lucy-banner-t small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d8a85c;margin-top:2px}
+.pj-lucy-banner button{flex:none;border-radius:8px;padding:11px 16px;font:600 16px Georgia,serif;cursor:pointer}
+.pj-lucy-banner-answer{border:1.5px solid #c8964a;background:linear-gradient(#5a3a10,#3d270a);color:#f3e6cc}
+.pj-lucy-banner-decline{border:1.5px solid #a2412c;background:linear-gradient(#4a1f16,#30120c);color:#f0b8a8}
+.pj-lucy-banner button:focus-visible{outline:2px solid #e9c477;outline-offset:2px}
+@media (max-width:480px){.pj-lucy-banner{gap:10px;padding:10px}.pj-lucy-banner img{width:38px;height:38px}
+  .pj-lucy-banner-t b{font-size:16px}.pj-lucy-banner-t small{font-size:10px;letter-spacing:.1em}.pj-lucy-banner button{padding:10px 12px;font-size:15px}}
