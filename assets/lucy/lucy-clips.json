@@ -316,15 +316,14 @@
    ],
    "email": "Wholesale@pepperjunction401.com",
    "title": "Wholesale",
-   "desc": "Do you sell wholesale? Stocking your products in my store, wholesale pricing for retailers and restaurants.",
+   "desc": "Do you sell wholesale? BBQ dry rubs sold wholesale to commercial kitchens: restaurants, caterers, food trucks, food service.",
    "kw": [
     "wholesale",
-    "retailer",
-    "stock your",
-    "my store",
-    "resell",
+    "commercial kitchen",
     "restaurant",
-    "distributor"
+    "caterer",
+    "food truck",
+    "food service"
    ]
   },
   {
@@ -1053,7 +1052,7 @@
    "id": "wholesale",
    "name": "Wholesale",
    "email": "Wholesale@pepperjunction401.com",
-   "covers": "Stores or businesses that want to carry Pepper Junction products."
+   "covers": "Commercial kitchens buying BBQ dry rubs wholesale. Pepper Junction does not sell in bulk or for resale."
   },
   {
    "id": "badges",
