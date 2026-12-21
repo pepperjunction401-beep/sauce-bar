@@ -205,9 +205,13 @@
     if (!call || call.text.getAttribute('data-line') === text) return;
     call.text.setAttribute('data-line', text);
     call.text.textContent = '';
-    // emails Lucy mentions become tap-to-email links
-    text.split(/([A-Za-z]+@pepperjunction401\.com)/).forEach(function (part, i) {
-      if (i % 2) { var a = document.createElement('a'); a.href = 'mailto:' + part; a.textContent = part; call.text.appendChild(a); }
+    // emails Lucy mentions become tap-to-email links; [gramophone] shows the gramophone icon
+    text.split(/([A-Za-z]+@pepperjunction401\.com|\[gramophone\])/).forEach(function (part, i) {
+      if (i % 2 && part === '[gramophone]') {
+        var img = document.createElement('img');
+        img.src = BASE + 'assets/icons/pj-gramophone-disc.svg'; img.alt = 'gramophone symbol'; img.className = 'pj-lucy-icon';
+        call.text.appendChild(img);
+      } else if (i % 2) { var a = document.createElement('a'); a.href = 'mailto:' + part; a.textContent = part; call.text.appendChild(a); }
       else call.text.appendChild(document.createTextNode(part));
     });
   }
@@ -299,7 +303,7 @@
   /* ── The Information line ───────────────────────────────── */
   function loadCatalog() {
     if (catalog) return Promise.resolve(catalog);
-    return fetch(A + 'lucy-clips.json?v=20261220b').then(function (r) { return r.json(); })
+    return fetch(A + 'lucy-clips.json?v=20261220c').then(function (r) { return r.json(); })
       .then(function (d) { catalog = d; return d; });
   }
 
