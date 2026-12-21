@@ -6,7 +6,20 @@
      - About 12 s into the first round, the bartender says his kitchen line (only if nobody has answered).
      - Tapping the ringing phone answers it: the close-up fades in, Lucy's intro plays with her words
        on the placard, and the close-up fades away the moment she finishes. Disconnect hangs up early.
-     - Not ringing: the phone does nothing yet (the Information line is Phase 4).
+   Phase 4 (2026-12-20): the Information line.
+     - Tap the phone when it isn't ringing: the close-up fades in, Lucy says "Pepper Junction Operator,
+       Lucy speakin'. What can I do for yas?", and the placard gets a typing line.
+     - Type a question: Lucy says "Don't touch that dial…", her operator picks the recorded answer that fits,
+       and it plays with her words on the placard (emails become tap-to-email links). Nothing fits ->
+       her "above my pay grade" line with HeadPepper@ on the placard. Ask again, or Disconnect.
+     - The operator is the pj-lucy Supabase function (now Claude Haiku). If it isn't reachable,
+       the page picks the answer itself by keywords, so the line never goes dead.
+   Lucy's screen (2026-12-20, Pepper's approved mockup): the phone picture on the left and a flat
+     screen covering the right half (on portrait phones the screen sits under the picture).
+     Top row: Hours · Location · History · About (play those clips directly). Middle: Lucy's words.
+     Then the question box, and Disconnect · Contact the Head Pepper (asks before dialing).
+     The operator is now Claude Haiku inside the pj-lucy function; "not my department" answers show
+     the department's name and email when Lucy finishes.
    Add-on only. Test on Dev without the greeting: add ?lucyring=1 to main.html. */
 (function () {
   'use strict';
@@ -22,6 +35,11 @@
   //   main.html?lucyring=1  -> the phone rings right away, as it will after the greeting
   var RING_AFTER_GREETING = false;
   var TEST_TAP = /[?&]lucytest=1\b/.test(location.search);
+  var INFO_LINE = TEST_TAP;                               // Main: Information line only with ?lucytest=1 until Pepper approves going public
+  var OPERATOR_URL = 'https://cdbenwthxhypuuipyjlv.supabase.co/functions/v1/pj-lucy';
+  var OPERATOR_KEY = 'sb_publishable_1VOvjHvVLszMI_Rrb-tfig_Ox_EitKr';   // public (publishable) key, same as the rest of the site
+  var OPERATOR_WAIT = 2500;                               // ms before the page stops waiting and matches the question itself
+  var GREETING_END = 4.1;                                 // the Information line plays only the first line of lucy-intro.mp3
 
   // Lucy's intro, with when each line is spoken (seconds into lucy-intro.mp3)
   var INTRO = [
@@ -31,13 +49,13 @@
     [12.6, 'And if I don\u2019t know the answer, I\u2019ll just make one up. Byyyye!']
   ];
 
-  // The blank placard's face in the close-up image (1624 x 969): top-left, top-right, bottom-left, bottom-right
-  var IMG_W = 1624, IMG_H = 969, FACE_W = 560, FACE_H = 280;
-  var FACE_QUAD = [846, 409, 1380, 409, 866, 680, 1425, 677];
+  // The screen's top-row shortcuts: label -> Lucy's clip
+  var QUICK = [['Hours', 'hours'], ['Location', 'location'], ['History', 'why-the-train'], ['About', 'about']];
+  var HEAD_PEPPER_TEL = ['401', '300', '1474'];           // put together only when someone asks to call
 
   var phone, state = 'idle', ringAudio = null, kitchenAudio = null, callAudio = null;
   var roundTimer = null, kitchenTimer = null, shakeRaf = 0, ringClock0 = 0, round = 0, soundBlocked = false;
-  var call = null;
+  var call = null, catalog = null, asking = false;
 
   function session(k, v) {
     try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; }
@@ -60,8 +78,11 @@
   }
 
   function onPhoneTap() {
-    if (state === 'ringing' || (TEST_TAP && state === 'idle')) answer();
-    // idle: nothing yet — the Information line arrives in Phase 4
+    if (state === 'ringing') answer();
+    else if ((state === 'idle' || state === 'resting') && (INFO_LINE || TEST_TAP)) {
+      if (state === 'resting') stopRinging();               // Lucy gave up calling; they're calling her now
+      openInfoLine();
+    }
   }
 
   /* ── Ringing ────────────────────────────────────────────── */
@@ -98,8 +119,13 @@
     if (ringAudio) ringAudio.pause();
     cancelAnimationFrame(shakeRaf);
     phone.classList.remove('is-ringing', 'is-shaking');
-    phone.tabIndex = -1;
-    phone.setAttribute('aria-label', 'Telephone on the bar');
+    idleLabel();
+  }
+
+  function idleLabel() {
+    var live = INFO_LINE || TEST_TAP;
+    phone.tabIndex = live ? 0 : -1;
+    phone.setAttribute('aria-label', live ? 'Telephone on the bar: Pepper Junction Information. Tap to call Lucy.' : 'Telephone on the bar');
   }
 
   function stopRinging() {
@@ -151,7 +177,7 @@
   function answer() {
     stopRinging();
     state = 'call';
-    openCloseup();
+    openCloseup('call');
     callAudio = new Audio(A + 'audio/lucy-intro.mp3');
     callAudio.addEventListener('timeupdate', syncCaption);
     callAudio.addEventListener('ended', function () { hangUp(true); });
@@ -173,69 +199,228 @@
   }
 
   function showLine(text) {
-    if (call && call.text.textContent !== text) call.text.textContent = text;
+    if (!call || call.text.getAttribute('data-line') === text) return;
+    call.text.setAttribute('data-line', text);
+    call.text.textContent = '';
+    // emails Lucy mentions become tap-to-email links
+    text.split(/([A-Za-z]+@pepperjunction401\.com)/).forEach(function (part, i) {
+      if (i % 2) { var a = document.createElement('a'); a.href = 'mailto:' + part; a.textContent = part; call.text.appendChild(a); }
+      else call.text.appendChild(document.createTextNode(part));
+    });
   }
 
-  function openCloseup() {
+  function openCloseup(mode) {
     var el = document.createElement('div');
-    el.className = 'pj-lucy-call';
+    el.className = 'pj-lucy-call' + (mode === 'info' ? ' is-info' : '');
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', 'On the phone with Lucy, the Pepper Junction operator');
+    var info = mode === 'info';
     el.innerHTML =
-      '<div class="pj-lucy-stage"><div class="pj-lucy-scene">' +
-        '<img class="pj-lucy-closeup" src="' + A + 'pj-lucy-closeup.webp" alt="" width="1624" height="969" draggable="false">' +
-        '<div class="pj-lucy-face">' +
-          '<div class="pj-lucy-who">Pepper Junction Operator \u00b7 Lucy</div>' +
-          '<div class="pj-lucy-text" aria-live="polite"></div>' +
-          '<button type="button" class="pj-lucy-hangup">Disconnect</button>' +
+      '<div class="pj-lucy-box">' +
+        '<img class="pj-lucy-desk" src="' + A + 'pj-lucy-desk.webp" alt="" width="802" height="479" draggable="false">' +
+        '<div class="pj-lucy-screen">' +
+          '<div class="pj-lucy-hd"><span>Pepper Junction \u00b7 Information</span><span>Operator: Lucy</span></div>' +
+          (info ? '<div class="pj-lucy-quick">' + QUICK.map(function (b) {
+              return '<button type="button" class="pj-lucy-btn" data-clip="' + b[1] + '">' + b[0] + '</button>'; }).join('') + '</div>' : '') +
+          '<div class="pj-lucy-talk"><div class="pj-lucy-who">Lucy</div><div class="pj-lucy-text" aria-live="polite"></div>' +
+            '<div class="pj-lucy-email"></div></div>' +
+          (info ? '<form class="pj-lucy-ask" autocomplete="off"><input class="pj-lucy-q" type="text" maxlength="300" enterkeyhint="send" ' +
+              'placeholder="Type your question\u2026" aria-label="Ask Lucy a question"><button type="submit" class="pj-lucy-send">Ask</button></form>' +
+              '<div class="pj-lucy-hint">or tap \uD83C\uDFA4 on your keyboard to talk</div>' : '') +
+          '<div class="pj-lucy-bottom"><button type="button" class="pj-lucy-btn pj-lucy-hangup">Disconnect</button>' +
+            (info ? '<button type="button" class="pj-lucy-btn pj-lucy-boss">Contact the Head Pepper</button>' : '') + '</div>' +
+          '<div class="pj-lucy-confirm" hidden></div>' +
         '</div>' +
-      '</div></div>';
+      '</div>';
     document.body.appendChild(el);
-    call = { el: el, text: el.querySelector('.pj-lucy-text'), stage: el.querySelector('.pj-lucy-stage'),
-             scene: el.querySelector('.pj-lucy-scene'), face: el.querySelector('.pj-lucy-face') };
-    call.face.style.transform = quadTransform(FACE_W, FACE_H, FACE_QUAD);
+    call = { el: el, mode: mode, text: el.querySelector('.pj-lucy-text'), email: el.querySelector('.pj-lucy-email'),
+             form: el.querySelector('.pj-lucy-ask'), input: el.querySelector('.pj-lucy-q'), confirm: el.querySelector('.pj-lucy-confirm') };
     el.querySelector('.pj-lucy-hangup').addEventListener('click', function () { hangUp(false); });
+    if (info) {
+      el.querySelectorAll('.pj-lucy-quick .pj-lucy-btn').forEach(function (b) {
+        b.addEventListener('click', function () { quick(b.getAttribute('data-clip')); });
+      });
+      el.querySelector('.pj-lucy-boss').addEventListener('click', askToCall);
+    }
     document.addEventListener('keydown', onKey);
-    window.addEventListener('resize', fitStage);
-    fitStage();
-    requestAnimationFrame(function () { el.classList.add('is-open'); el.querySelector('.pj-lucy-hangup').focus({ preventScroll: true }); });
+    if (call.form) call.form.addEventListener('submit', function (e) { e.preventDefault(); ask(call.input.value); });
+    requestAnimationFrame(function () { el.classList.add('is-open'); if (!info) el.querySelector('.pj-lucy-hangup').focus({ preventScroll: true }); });
   }
 
-  function onKey(e) { if (e.key === 'Escape') hangUp(false); }
+  // Top-row shortcuts play Lucy's clip straight away (no operator needed).
+  function quick(id) {
+    if (!call || asking) return;
+    setAsking(false);
+    var myCall = call;
+    loadCatalog().then(function () {
+      if (call !== myCall) return;
+      playClip(id, function () { if (call === myCall) setAsking(true); });
+    }).catch(function () { if (call === myCall) setAsking(true); });
+  }
 
-  // The close-up takes the better part of the screen and keeps its shape.
-  function fitStage() {
+  // "Contact the Head Pepper": confirm before dialing (phones), or show the number (computers).
+  function askToCall() {
     if (!call) return;
-    var s = Math.min(window.innerWidth * 0.96 / IMG_W, window.innerHeight * 0.92 / IMG_H);
-    call.stage.style.width = Math.round(IMG_W * s) + 'px';
-    call.stage.style.height = Math.round(IMG_H * s) + 'px';
-    call.scene.style.transform = 'scale(' + s + ')';
+    var num = HEAD_PEPPER_TEL.join('-'), canDial = matchMedia('(pointer:coarse)').matches;
+    call.confirm.innerHTML =
+      '<div class="pj-lucy-confirm-card"><p>Call the Head Pepper at Pepper Junction?</p>' +
+      (canDial ? '' : '<p class="pj-lucy-num">' + num + '</p>') +
+      '<div class="pj-lucy-confirm-row">' +
+        (canDial ? '<a class="pj-lucy-btn pj-lucy-dial" href="tel:+1' + HEAD_PEPPER_TEL.join('') + '">Call</a>' : '') +
+        '<button type="button" class="pj-lucy-btn pj-lucy-nevermind">' + (canDial ? 'Never mind' : 'Close') + '</button>' +
+      '</div></div>';
+    call.confirm.hidden = false;
+    var close = function () { if (call) { call.confirm.hidden = true; call.confirm.innerHTML = ''; } };
+    call.confirm.querySelector('.pj-lucy-nevermind').addEventListener('click', close);
+    var dial = call.confirm.querySelector('.pj-lucy-dial');
+    if (dial) dial.addEventListener('click', function () { setTimeout(close, 300); });
+    call.confirm.querySelector('.pj-lucy-btn').focus({ preventScroll: true });
+  }
+
+  function onKey(e) {
+    if (e.key !== 'Escape') return;
+    if (call && call.confirm && !call.confirm.hidden) { call.confirm.hidden = true; call.confirm.innerHTML = ''; return; }
+    hangUp(false);
+  }
+
+  /* ── The Information line ───────────────────────────────── */
+  function loadCatalog() {
+    if (catalog) return Promise.resolve(catalog);
+    return fetch(A + 'lucy-clips.json?v=20261220b').then(function (r) { return r.json(); })
+      .then(function (d) { catalog = d; return d; });
+  }
+
+  function clipById(id) {
+    if (!catalog) return null;
+    if (catalog.special[id]) return catalog.special[id];
+    for (var i = 0; i < catalog.clips.length; i++) if (catalog.clips[i].id === id) return catalog.clips[i];
+    return null;
+  }
+
+  function deptById(id) {
+    var list = (catalog && catalog.departments) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function openInfoLine() {
+    state = 'info';
+    openCloseup('info');
+    setAsking(true);
+    loadCatalog().catch(function () {});
+    var greet = new Audio(A + 'audio/lucy-intro.mp3');
+    callAudio = greet;
+    greet.addEventListener('timeupdate', function () { if (greet.currentTime >= GREETING_END) greet.pause(); });
+    setTimeout(function () {
+      if (callAudio !== greet) return;
+      showLine(INTRO[0][1]);
+      greet.play().catch(function () {});
+      if (call && call.input && !matchMedia('(pointer:coarse)').matches) call.input.focus({ preventScroll: true });
+    }, VOICE_DELAY);
+  }
+
+  function setAsking(on) {
+    asking = !on;
+    if (!call || !call.form) return;
+    call.input.disabled = !on;
+    call.form.querySelector('.pj-lucy-send').disabled = !on;
+    call.el.querySelectorAll('.pj-lucy-quick .pj-lucy-btn').forEach(function (b) { b.disabled = !on; });
+  }
+
+  function ask(question) {
+    question = String(question || '').replace(/\s+/g, ' ').trim();
+    if (!call || asking || question.length < 2) return;
+    setAsking(false);
+    call.input.value = '';
+    if (call.input) call.input.blur();
+    var myCall = call;
+    var routed = loadCatalog().then(function () { return route(question); })
+      .catch(function () { return { id: 'pay-grade' }; });
+    // "Don't touch that dial" plays while the operator connects
+    playClip('connecting', function () {
+      routed.then(function (r) {
+        if (call !== myCall) return;
+        var dept = r.dept ? deptById(r.dept) : null;
+        playClip(dept ? 'not-my-department' : (r.id || 'pay-grade'), function () {
+          if (call !== myCall) return;
+          // "Not my department": once she's done, the screen shows who to contact.
+          if (dept) { showLine(dept.name); showEmail(dept.email); }
+          setAsking(true);
+          if (call.input && !matchMedia('(pointer:coarse)').matches) call.input.focus({ preventScroll: true });
+        });
+      });
+    });
+  }
+
+  // Ask the operator; if it's slow or unreachable, match the question here.
+  function route(q) {
+    var local = localRoute(q);
+    if (!window.fetch || !window.AbortController) return Promise.resolve({ id: local });
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, OPERATOR_WAIT);
+    return fetch(OPERATOR_URL, { method: 'POST', signal: ctl.signal, credentials: 'omit', cache: 'no-store',
+                                 headers: { 'Content-Type': 'application/json', apikey: OPERATOR_KEY },
+                                 body: JSON.stringify({ q: q }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        clearTimeout(timer);
+        if (d && d.dept && deptById(d.dept) && clipById('not-my-department')) return { id: 'not-my-department', dept: d.dept };
+        return { id: clipById(d && d.clip) ? d.clip : local };
+      })
+      .catch(function () { clearTimeout(timer); return { id: local }; });
+  }
+
+  function localRoute(q) {
+    var t = ' ' + q.toLowerCase().replace(/[^a-z0-9@' -]+/g, ' ').replace(/\s+/g, ' ') + ' ';
+    var best = null, bestScore = 0;
+    catalog.clips.forEach(function (c) {
+      var score = 0;
+      (c.kw || []).forEach(function (k) {
+        if (t.indexOf(' ' + k.toLowerCase()) !== -1) score += k.indexOf(' ') !== -1 ? 2 : 1;   // phrases count double
+      });
+      if (score > bestScore) { bestScore = score; best = c.id; }
+    });
+    return bestScore >= 1 ? best : 'pay-grade';
+  }
+
+  // Plays one of Lucy's clips with its words on the placard, then calls done().
+  function playClip(id, done) {
+    var clip = clipById(id);
+    if (!clip || !call) { if (done) done(); return; }
+    if (callAudio) callAudio.pause();
+    var audio = new Audio(A + 'audio/' + clip.file);
+    callAudio = audio;
+    showLine(clip.lines[0][1]);
+    showEmail(clip.email && clip.lines.every(function (l) { return l[1].indexOf(clip.email) === -1; }) ? clip.email : '');
+    audio.addEventListener('timeupdate', function () {
+      if (callAudio !== audio) return;
+      var line = clip.lines[0][1];
+      clip.lines.forEach(function (l) { if (audio.currentTime >= l[0]) line = l[1]; });
+      showLine(line);
+    });
+    var finished = false, finish = function () { if (finished || callAudio !== audio) return; finished = true; if (done) done(); };
+    audio.addEventListener('ended', finish);
+    audio.addEventListener('error', finish);
+    audio.play().catch(finish);
+  }
+
+  function showEmail(addr) {
+    if (!call || !call.email) return;
+    call.email.innerHTML = addr ? '<a href="mailto:' + addr + '">' + addr + '</a>' : '';
   }
 
   function hangUp(quick) {
-    if (state !== 'call') return;
+    if (state !== 'call' && state !== 'info') return;
     state = 'idle';
+    asking = false;
     if (callAudio) { callAudio.pause(); callAudio = null; }
     document.removeEventListener('keydown', onKey);
-    window.removeEventListener('resize', fitStage);
     var el = call && call.el;
     call = null;
     if (!el) return;
     el.classList.add(quick ? 'is-closing-quick' : 'is-closing');
     el.classList.remove('is-open');
     setTimeout(function () { el.remove(); }, quick ? 180 : 350);
-  }
-
-  /* ── Perspective: lays the flat text box onto the tilted placard ── */
-  function adj(m) { return [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]]; }
-  function mul(a, b) { var c = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) { var s = 0; for (var k = 0; k < 3; k++) s += a[3*i+k] * b[3*k+j]; c[3*i+j] = s; } return c; }
-  function mv(m, v) { return [m[0]*v[0]+m[1]*v[1]+m[2]*v[2], m[3]*v[0]+m[4]*v[1]+m[5]*v[2], m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]; }
-  function basis(x1, y1, x2, y2, x3, y3, x4, y4) { var m = [x1, x2, x3, y1, y2, y3, 1, 1, 1], v = mv(adj(m), [x4, y4, 1]); return mul(m, [v[0], 0, 0, 0, v[1], 0, 0, 0, v[2]]); }
-  function quadTransform(w, h, q) {
-    var s = basis(0, 0, w, 0, 0, h, w, h), d = basis(q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7]);
-    var t = mul(d, adj(s)); t = t.map(function (x) { return x / t[8]; });
-    return 'matrix3d(' + [t[0], t[3], 0, t[6], t[1], t[4], 0, t[7], 0, 0, 1, 0, t[2], t[5], 0, t[8]].join(',') + ')';
   }
 
   /* ── When to ring: right after the bartender greeting ends ── */
@@ -255,7 +440,7 @@
   function init() {
     if (!placePhone()) return;
     if (RING_AFTER_GREETING) watchGreeting();
-    if (TEST_TAP) { phone.classList.add('is-testable'); phone.tabIndex = 0; phone.setAttribute('aria-label', 'Telephone on the bar. Tap to answer.'); }
+    if (INFO_LINE || TEST_TAP) { phone.classList.add('is-testable'); phone.tabIndex = 0; phone.setAttribute('aria-label', 'Telephone on the bar: Pepper Junction Information. Tap to call Lucy.'); }
     if (/[?&]lucyring=1\b/.test(location.search)) setTimeout(startRinging, 1500);   // Dev testing
   }
 
