@@ -316,16 +316,14 @@
    ],
    "email": "Wholesale@pepperjunction401.com",
    "title": "Wholesale",
-   "desc": "Do you sell wholesale? Stocking your products in my store, bulk orders, wholesale pricing for retailers and restaurants.",
+   "desc": "Do you sell wholesale? BBQ dry rubs sold wholesale to commercial kitchens: restaurants, caterers, food trucks, food service.",
    "kw": [
     "wholesale",
-    "bulk",
-    "retailer",
-    "stock your",
-    "my store",
-    "resell",
+    "commercial kitchen",
     "restaurant",
-    "distributor"
+    "caterer",
+    "food truck",
+    "food service"
    ]
   },
   {
@@ -1017,6 +1015,62 @@
      "You’ll hear the Head Pepper’s description of the product. I mean, who feels like reading anymore?"
     ]
    ]
+  },
+  "not-my-department": {
+   "id": "not-my-department",
+   "file": "lucy-not-my-department.mp3",
+   "lines": [
+    [
+     0.0,
+     "Honey, that’s not my department."
+    ],
+    [
+     2.14,
+     "But let me connect you with the department that does."
+    ],
+    [
+     4.44,
+     "Just give me one sec."
+    ]
+   ]
   }
- }
+ },
+ "departments": [
+  {
+   "id": "head-pepper",
+   "name": "The Head Pepper",
+   "email": "HeadPepper@pepperjunction401.com",
+   "covers": "Finding a certain kind of sauce or condiment, flavors, heat, pairings, and questions about specific products."
+  },
+  {
+   "id": "orders",
+   "name": "Orders",
+   "email": "Orders@pepperjunction401.com",
+   "covers": "Questions about an order that was already placed: changes, status details, receipts."
+  },
+  {
+   "id": "wholesale",
+   "name": "Wholesale",
+   "email": "Wholesale@pepperjunction401.com",
+   "covers": "Commercial kitchens buying BBQ dry rubs wholesale. Pepper Junction does not sell in bulk or for resale."
+  },
+  {
+   "id": "badges",
+   "name": "Badges",
+   "email": "Badges@pepperjunction401.com",
+   "covers": "Badges, the Badge Depot, Loyalty Bridge Tokens and rewards on a passenger's account."
+  },
+  {
+   "id": "reviews",
+   "name": "Reviews",
+   "email": "Reviews@pepperjunction401.com",
+   "covers": "Product reviews, the Review Board and the Review Yard."
+  },
+  {
+   "id": "support",
+   "name": "Support",
+   "email": "Support@pepperjunction401.com",
+   "covers": "Account or website problems and technical trouble."
+  }
+ ]
 }
