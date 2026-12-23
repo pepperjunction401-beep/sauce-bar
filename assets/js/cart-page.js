@@ -215,11 +215,25 @@
       );
     }).join('');
     if (summary.loyalty_reward) {
-      var reward=summary.loyalty_reward;
-      var label=reward.reward_kind==='product'
-        ? String(reward.reward_product_slug||'').replace(/-/g,' ')+' · 1 complimentary · $0.00'
-        : String(reward.discount_percent)+'% off paid merchandise';
-      itemsEl.insertAdjacentHTML('beforeend','<article class="pj-cart-page-item"><div class="pj-cart-page-item-main"><strong>Loyalty Bridge reward</strong><div>'+esc(label)+'</div><div>'+esc(reward.tier_cost)+' PJ Credits upon verified payment</div><p>Square verifies the final reward and pricing at checkout. Paid merchandise required.</p><button class="pj-cart-page-remove" type="button" data-loyalty-remove>Remove reward</button></div></article>');
+      var reward = window.PJCart.getLoyaltyDisplay();
+      itemsEl.insertAdjacentHTML('beforeend',
+        '<article class="pj-cart-page-item">' +
+          '<div class="pj-cart-page-item-img-wrap">' +
+            '<img class="pj-cart-page-item-img" src="' + esc(reward.image) + '" alt="' + esc(reward.name) + '" ' +
+              'loading="lazy" onerror="this.onerror=null;this.src=\'assets/PJ-logo.png\'">' +
+          '</div>' +
+          '<div class="pj-cart-page-item-main">' +
+            '<div class="pj-cart-page-item-brand">' + esc(reward.brand) + '</div>' +
+            '<div class="pj-cart-page-item-name">' + esc(reward.name) + '</div>' +
+            '<div class="pj-cart-page-item-meta">Loyalty Bridge reward · ' + esc(reward.credits) + ' credits</div>' +
+            '<div class="pj-cart-page-qty-row">' +
+              '<button class="pj-cart-page-remove" style="margin-left:0;padding-left:0" type="button" data-loyalty-remove>🗑 Remove</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pj-cart-page-item-price"><span>' +
+            (!summary.paid_item_count ? 'Add a paid item to redeem' : reward.price === '$0.00' ? 'Complimentary' : 'Off your order') +
+            '</span><strong>' + esc(reward.price) + '</strong></div>' +
+        '</article>');
     }
   }
 
