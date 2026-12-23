@@ -447,8 +447,19 @@
       );
     }).join('');
     if(summary.loyalty_reward){
-      var r=summary.loyalty_reward;
-      itemsEl.insertAdjacentHTML('beforeend','<div class="pj-cart-item"><div class="pj-cart-item-main"><strong>Loyalty Bridge reward</strong><div>'+esc(r.reward_kind==='product'?String(r.reward_product_slug||'').replace(/-/g,' ')+' · $0.00':String(r.discount_percent)+'% off paid merchandise')+'</div><div>'+esc(r.tier_cost)+' PJ Credits upon verified payment</div><a href="'+esc(getCartBasePath()+'cart-page.html')+'">View or remove reward in cart</a></div></div>');
+      var r=window.PJCart.getLoyaltyDisplay();
+      itemsEl.insertAdjacentHTML('beforeend',
+        '<div class="pj-cart-item">' +
+          '<div class="pj-cart-item-img-wrap"><img class="pj-cart-item-img" src="' + esc(cartPath(r.image)) + '" alt="' + esc(r.name) +
+            '" loading="lazy" onerror="this.onerror=null;this.src=\'' + cartPath('assets/PJ-logo.png') + '\'"></div>' +
+          '<div class="pj-cart-item-main">' +
+            '<div class="pj-cart-item-name">' + esc(r.name) + '</div>' +
+            '<div class="pj-cart-item-brand">' + esc(r.brand) + '</div>' +
+            '<div class="pj-cart-item-meta">Loyalty Bridge reward · ' + esc(r.credits) + ' credits</div>' +
+            '<a class="pj-cart-item-meta" href="' + esc(getCartBasePath()+'cart-page.html') + '">View or remove in cart</a>' +
+          '</div>' +
+          '<div class="pj-cart-line-total">' + esc(r.price) + '</div>' +
+        '</div>');
     }
   }
 
