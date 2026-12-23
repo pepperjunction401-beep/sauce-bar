@@ -1,0 +1,32 @@
+/* PEPPER JUNCTION — MERCANTILE BACK BUTTONS (2026-12-22, Pepper)
+   One bright gold "← Back" on all three Mercantile screens: the full cabinet, an open shelf,
+   and a single bottle. Look only; what each button does is unchanged. */
+#pj-merc-cabinet #pj-merc-cabinet-close,
+#pj-merc-shelf #pj-merc-exit,
+#pj-merc-detail #pj-merc-return{
+  box-sizing:border-box;width:auto;min-height:46px;padding:8px 26px;
+  font:20px/1 'Limelight',Georgia,serif;letter-spacing:.02em;white-space:nowrap;text-align:center;text-shadow:none;
+  color:#ffe9b0;background:linear-gradient(#4a2414,#2a1209);
+  border:2.5px solid #f0c35a;border-radius:8px;
+  box-shadow:0 0 0 1px #6b4216,0 0 12px rgba(240,195,90,.55);cursor:pointer}
+#pj-merc-cabinet #pj-merc-cabinet-close{align-self:flex-start;margin:8px 0 8px 14px}
+#pj-merc-detail #pj-merc-return::before,
+#pj-merc-detail #pj-merc-return::after{content:none}
+#pj-merc-cabinet #pj-merc-cabinet-close:hover,
+#pj-merc-shelf #pj-merc-exit:hover,
+#pj-merc-detail #pj-merc-return:hover{background:linear-gradient(#6a3722,#3d1c10)}
+#pj-merc-cabinet #pj-merc-cabinet-close:focus-visible,
+#pj-merc-shelf #pj-merc-exit:focus-visible,
+#pj-merc-detail #pj-merc-return:focus-visible{outline:2px solid #fff3cf;outline-offset:3px}
+/* Phones: same look, a little shorter, so the whole cabinet still fits on screen */
+@media (max-width:650px), (max-height:650px) and (pointer:coarse){
+  #pj-merc-cabinet #pj-merc-cabinet-close,
+  #pj-merc-shelf #pj-merc-exit,
+  #pj-merc-detail #pj-merc-return{min-height:28px;padding:3px 12px;font-size:13px;border-width:1.5px;border-radius:6px}
+  #pj-merc-cabinet #pj-merc-cabinet-close{position:relative;margin:8px 0 8px 8px}
+  #pj-merc-shelf #pj-merc-exit{position:relative}
+  /* Smaller to look at, still easy for a thumb: invisible 7px of extra tap room around it */
+  #pj-merc-cabinet #pj-merc-cabinet-close::after,
+  #pj-merc-shelf #pj-merc-exit::after,
+  #pj-merc-detail #pj-merc-return::after{content:'';position:absolute;inset:-7px;pointer-events:auto;transform:none;border-radius:0;background:none;border:0;box-shadow:none;width:auto;height:auto}
+}
