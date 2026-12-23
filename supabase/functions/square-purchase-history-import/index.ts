@@ -1,3 +1,4 @@
+import { recordPurchaseClockEvidence } from "../_shared/purchase-clock-evidence.ts";
 import { recordPassengerMerchandiseEvidence } from "../_shared/passenger-merchandise-evidence.ts";
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -603,6 +604,8 @@ Deno.serve(async (req: Request) => {
 
       if (typeof recorded?.purchase_id === "string" && (recorded?.result === "inserted" || recorded?.result === "refreshed")) {
         await recordPassengerMerchandiseEvidence(admin, recorded.purchase_id, order.line_items ?? []);
+        await recordPurchaseClockEvidence(admin, recorded.purchase_id, order, verifiedPayments, paymentIds,
+          async (id) => (await squareGet("/v2/payments/" + encodeURIComponent(id), squareToken))?.payment);
       }
       const result = recorded?.result;
       if (result === "inserted") inserted += 1;

@@ -1,3 +1,4 @@
+import { recordPurchaseClockEvidence } from "../_shared/purchase-clock-evidence.ts";
 import { recordPassengerMerchandiseEvidence } from "../_shared/passenger-merchandise-evidence.ts";
 import { hasLoyaltyOrderEvidence, loyaltyPreviewMatches } from "../_shared/loyalty-order-evidence.ts";
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
@@ -529,6 +530,8 @@ Deno.serve(async (req: Request) => {
     const purchaseId = recorded?.purchase_id;
     if (typeof purchaseId !== "string") throw new Error("Purchase recorder did not return a purchase ID");
     await recordPassengerMerchandiseEvidence(admin, purchaseId, order.line_items ?? []);
+    await recordPurchaseClockEvidence(admin, purchaseId, order, payment ? [payment] : [], paymentIds,
+      async (id) => (await squareGet("/v2/payments/" + encodeURIComponent(id), squareToken))?.payment);
 
     // The reward is spent ONLY after the existing verified importer has attached
     // the purchase and recorded its free-line exclusion evidence. No browser
