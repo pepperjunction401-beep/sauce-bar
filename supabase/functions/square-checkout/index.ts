@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { loyaltyPreviewMatches } from "../_shared/loyalty-order-evidence.ts";
+import { releasePriorLoyaltyCheckout } from "../_shared/loyalty-checkout-release.ts";
 
 const IS_TESTING_PROJECT =
   Deno.env.get("SUPABASE_URL") === "https://slubpfmpjgoupujptayy.supabase.co";
@@ -668,10 +669,22 @@ Deno.serve(async (req: Request) => {
       });
       if (!loyaltyPreviewMatches(preview,pricing,verifiedLoyalty,variation))
         return json(req,{error:"Square Loyalty reward price validation failed"},409);
-      const {data:binding,error:bindingError} = await admin.rpc("pj_loyalty_begin_order_binding",{
+      const beginBinding = () => admin.rpc("pj_loyalty_begin_order_binding",{
         p_customer_id:verifiedLoyalty.customerId,p_token_number:verifiedLoyalty.token_number,
         p_request_id:checkoutRequestId,p_expected_pricing:pricing,p_reward_variation_id:variation,
       });
+      let {data:binding,error:bindingError} = await beginBinding();
+      if (!bindingError && binding?.status === "checkout_already_pending") {
+        // An earlier reward checkout was opened and not paid. Close it first.
+        const release = await releasePriorLoyaltyCheckout(admin,
+          (method,path,payload) => squareRequest(method,path,squareToken,payload),
+          verifiedLoyalty.customerId);
+        if (release === "paid")
+          return json(req,{error:"Your earlier reward checkout was already paid. Please give it a minute to finish, then try again."},409);
+        if (release === "unconfirmed")
+          return json(req,{error:"We could not close your earlier reward checkout yet. Please try again in a minute."},409);
+        ({data:binding,error:bindingError} = await beginBinding());
+      }
       if (bindingError || binding?.accepted !== true)
         return json(req,{error:"Loyalty reward checkout already pending or unavailable"},409);
       Object.assign(order,pricing,{customer_id:verifiedLoyalty.squareCustomerId,reference_id:"PJ_LOYALTY"});
@@ -753,7 +766,10 @@ Deno.serve(async (req: Request) => {
       if (bindError || bound !== true) {
         // Do not release an unbound discounted payment link. Keep the binding
         // pending for server-side reconciliation, even after an ambiguous error.
+        // The customer never receives this link, so close it if Square allows.
         console.error("Loyalty order binding failed",orderId);
+        await squareRequest("DELETE","/v2/online-checkout/payment-links/"+encodeURIComponent(paymentLinkId),squareToken)
+          .catch(() => console.error("Unbound Loyalty link could not be closed",orderId));
         return json(req,{error:"Could not verify Loyalty checkout identity"},503);
       }
     }
