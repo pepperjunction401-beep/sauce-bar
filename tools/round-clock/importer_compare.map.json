@@ -1,0 +1,1 @@
+{"nodeModulesDir":"auto","imports":{"jsr:@supabase/functions-js/edge-runtime.d.ts":"./stub.ts","npm:@supabase/supabase-js@2":"npm:@supabase/supabase-js@2"}}
