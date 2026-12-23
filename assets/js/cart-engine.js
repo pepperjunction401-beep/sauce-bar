@@ -181,6 +181,44 @@
     return readCart().loyalty_reward || null;
   }
 
+  // Short cart names and pictures for the bridge rewards. Display only: the
+  // server alone decides the reward, its cost and its price.
+  var LOYALTY_NAMES = {
+    'walker-son-slap-ya-mama-cajun-original': ['Slap Ya Mama', 'Walker & Son'],
+    'walker-son-slap-ya-mama-cajun-hot': ['Slap Ya Mama', 'Walker & Son'],
+    'walker-son-slap-ya-mama-hot-sauce': ['Slap Ya Mama', 'Walker & Son'],
+    'ass-kickin-habanero-garlic-salt': ['Habanero Garlic', 'Ass Kickin'],
+    'heartbreaking-dawns-the-green': ['The Green', "Heartbreaking Dawn's"],
+    'dirty-dicks-hot-tropical-hot-sauce': ['Hot Tropical', "Dirty Dick's"],
+    'sucklebusters-original-bbq': ['Original BBQ', 'Sucklebusters'],
+    'sauce-crafters-colon-cleaner-mustard': ['Colon Cleaner', 'Sauce Crafters'],
+    'sucklebusters-hogwaller-14oz': ['Hogwaller', 'Sucklebusters'],
+    '2-pig-mafia-steak-seasoning-14oz': ['Steak Seasoning', '2 Pig Mafia'],
+    'ariston-garlic-infused-olive-oil': ['Garlic Oil', 'Ariston'],
+    'ariston-fig-infused-balsamic-vinegar': ['Fig Balsamic', 'Ariston']
+  };
+  var LOYALTY_DISCOUNT_ART = {10: 'tacoma-narrows', 15: 'sf-oakland-bay', 20: 'golden-gate'};
+
+  function getLoyaltyDisplay() {
+    var reward = getLoyaltyReward();
+    if (!reward) return null;
+    var slug = String(reward.reward_product_slug || '');
+    if (reward.reward_kind !== 'product') {
+      var art = LOYALTY_DISCOUNT_ART[reward.discount_percent];
+      return {
+        name: String(reward.discount_percent) + '% Off', brand: 'Loyalty Bridge',
+        image: art ? 'assets/badges/loyalty/badge-loyalty-' + art + '.png' : 'assets/PJ-logo.png',
+        price: String(reward.discount_percent) + '% off', credits: reward.tier_cost
+      };
+    }
+    var known = LOYALTY_NAMES[slug];
+    return {
+      name: known ? known[0] : slug.replace(/-/g, ' '),
+      brand: known ? known[1] : 'Loyalty Bridge',
+      image: 'assets/sauces/' + slug + '.png', price: '$0.00', credits: reward.tier_cost
+    };
+  }
+
   function clearLoyaltyReward() {
     var cart = readCart();
     delete cart.loyalty_reward;
@@ -1221,6 +1259,7 @@
     getReviewReward: getReviewReward,
     selectLoyaltyReward: selectLoyaltyReward,
     getLoyaltyReward: getLoyaltyReward,
+    getLoyaltyDisplay: getLoyaltyDisplay,
     clearLoyaltyReward: clearLoyaltyReward,
     startCheckout: startCheckout,
 

@@ -1895,6 +1895,28 @@ body {
 #loyalty .pj-loyalty-card.unearned .pj-loyalty-details { visibility: hidden; }
 #loyalty .pj-loyalty-card:not(.unearned) .depot-unlock { display: none; }
 #loyalty .pj-loyalty-card [hidden] { display: none !important; }
+/* REDEEM: added only to unlocked cards, after the server confirms redemption is on. */
+#loyalty .pj-loyalty-card.pj-redeemable .pj-loyalty-details { display: flex; flex-direction: column; }
+#loyalty .pj-loyalty-redeem {
+  align-self: center;
+  margin: auto 0 2px;
+  min-height: 36px;
+  padding: 8px 20px;
+  font: 700 12px/1 Josefin Sans, Arial, sans-serif;
+  letter-spacing: .14em;
+  color: #2a1a05;
+  text-shadow: 0 1px 0 rgba(255,244,200,.6);
+  background: linear-gradient(180deg,#fff3b8 0%,#f0cc62 22%,#d9a636 48%,#b57f1e 52%,#dcae45 78%,#f7e08e 100%);
+  border: 1px solid #7a5412;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 2px 5px rgba(0,0,0,.5);
+  cursor: pointer;
+}
+#loyalty .pj-loyalty-details .coin-back-fact { margin-bottom: 12px; }
+#loyalty .pj-loyalty-redeem:hover { filter: brightness(1.1); }
+#loyalty .pj-loyalty-redeem:active { transform: translateY(1px); }
+#loyalty .pj-loyalty-redeem:disabled { filter: saturate(.5); cursor: wait; }
+#loyalty .pj-loyalty-redeem-status { margin-top: 6px; text-align: center; color: #f1d5a2; font: 11px/1.4 Josefin Sans, Arial, sans-serif; }
 &lt;/style&gt;
 &lt;style id=&quot;pj-progress-stationary-v1&quot;&gt;
 /* Purchase Progress only: independent static globe and approved pump housing. */
@@ -4752,8 +4774,8 @@ document.addEventListener('click',function(event){
  activate(ids.includes(selected)?selected:'depot',false);
 })();
 </script>
-<script src="assets/js/cart-engine.js"></script>
-<script src="assets/js/cart-drawer.js"></script>
+<script src="assets/js/cart-engine.js?v=20261223"></script>
+<script src="assets/js/cart-drawer.js?v=20261223"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 <script src="assets/js/pj-auth.js"></script>
@@ -5194,45 +5216,43 @@ document.addEventListener('click',function(event){
           if(header)header.insertAdjacentElement('afterend',note);
           // The authenticated quote enforces the existing coordinated launch gates.
           // Each selected reward is re-quoted by the existing cart and checkout.
-          const oldControls=loyaltySection.querySelector('.pj-loyalty-exchange-controls');
-          if(oldControls)oldControls.remove();
+          loyaltyCards.forEach(function(card){
+            card.classList.remove('pj-redeemable');
+            card.querySelectorAll('.pj-loyalty-redeem,.pj-loyalty-redeem-status').forEach(function(el){el.remove();});
+          });
           const qualified=loyaltyReady?loyaltyCards.map(function(card,i){
             const r=rows.get(i+1);
             return r&&r.balance_qualified===true?{card:card,number:i+1}:null;
           }).filter(Boolean):[];
           if(qualified.length&&window.PJCart&&window.PJCart.selectLoyaltyReward){
-            const controls=doc.createElement('div');
-            controls.className='pj-loyalty-exchange-controls';
-            controls.style.cssText='margin:12px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:#f1d5a2';
-            const select=doc.createElement('select');
-            select.setAttribute('aria-label','Choose an available Loyalty Bridge reward');
-            qualified.forEach(function(entry){
-              const option=doc.createElement('option');
-              option.value=String(entry.number);
-              const image=entry.card.querySelector('img[alt]');
-              option.textContent=image&&image.alt?image.alt:'Bridge '+entry.number;
-              select.appendChild(option);
-            });
-            const button=doc.createElement('button');
-            button.type='button';button.textContent='Select Bridge Reward';
-            const status=doc.createElement('span');status.setAttribute('role','status');
-            button.addEventListener('click',async function(){
-              button.disabled=true;status.textContent='Verifying reward...';
-              try{
-                await window.PJCart.selectLoyaltyReward(Number(select.value));
-                location.assign('cart-page.html');
-              }catch(error){
-                status.textContent=error.message||'Reward unavailable. Please try again.';
-                button.disabled=false;
-              }
-            });
-            controls.append(select,button,status);
             auth.client.rpc('pj_loyalty_my_exchange_quote',{p_token_number:qualified[0].number}).then(function(result){
               const q=result&&!result.error&&result.data;
               if(!note.isConnected||!q||q.status!=='qualifies'||q.token_number!==qualified[0].number)return;
-              note.insertAdjacentElement('afterend',controls);
-              note.textContent='Choose an available bridge reward for your cart. Credits are deducted only after verified payment.';
-            }).catch(function(){/* Server quote unavailable: keep exchange controls hidden. */});
+              // One REDEEM button at the bottom of each unlocked card. Locked cards get none.
+              qualified.forEach(function(entry){
+                const details=entry.card.querySelector('.pj-loyalty-details');
+                if(!details)return;
+                const image=entry.card.querySelector('img[alt]');
+                const button=doc.createElement('button');
+                button.type='button';button.className='pj-loyalty-redeem';button.textContent='REDEEM';
+                button.setAttribute('aria-label','Redeem '+(image&&image.alt?image.alt:'Bridge '+entry.number));
+                const status=doc.createElement('div');
+                status.className='pj-loyalty-redeem-status';status.setAttribute('role','status');status.hidden=true;
+                button.addEventListener('click',async function(){
+                  button.disabled=true;status.hidden=true;
+                  try{
+                    await window.PJCart.selectLoyaltyReward(entry.number);
+                    location.assign('cart-page.html');
+                  }catch(error){
+                    status.textContent=error.message||'Reward unavailable. Please try again.';
+                    status.hidden=false;button.disabled=false;
+                  }
+                });
+                details.append(button,status);
+                entry.card.classList.add('pj-redeemable');
+              });
+              if(depotFrame)depotFrame.style.height=Math.max(doc.body.scrollHeight,750)+'px';
+            }).catch(function(){/* Server quote unavailable: no REDEEM buttons. */});
           }
         }
         // Year navigation preserves the original art with edition-specific earned state.
