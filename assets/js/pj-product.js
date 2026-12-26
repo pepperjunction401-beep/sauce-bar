@@ -833,25 +833,25 @@
 
   /* ── Celestial badge — current month, auto-updates yearly ── */
   var CELESTIAL_MAP = {
-    1:  'aquarius',
-    2:  'pisces',
-    3:  'aries',
-    4:  'taurus',
-    5:  'gemini',
-    6:  'cancer',
-    7:  'leo',
-    8:  'virgo',
-    9:  'libra',
-    10: 'scorpio',
-    11: 'sagittarius',
-    12: 'capricorn'
+    1:  'capricorn',
+    2:  'aquarius',
+    3:  'pisces',
+    4:  'aries',
+    5:  'taurus',
+    6:  'gemini',
+    7:  'cancer',
+    8:  'leo',
+    9:  'virgo',
+    10: 'libra',
+    11: 'scorpio',
+    12: 'sagittarius'
   };
 
   var CELESTIAL_NAMES = {
-    1:  'Aquarius', 2:  'Pisces',    3:  'Aries',
-    4:  'Taurus',   5:  'Gemini',    6:  'Cancer',
-    7:  'Leo',      8:  'Virgo',     9:  'Libra',
-    10: 'Scorpio',  11: 'Sagittarius', 12: 'Capricorn'
+    1:  'Capricorn', 2:  'Aquarius', 3:  'Pisces',
+    4:  'Aries',     5:  'Taurus',   6:  'Gemini',
+    7:  'Cancer',    8:  'Leo',      9:  'Virgo',
+    10: 'Libra',     11: 'Scorpio',  12: 'Sagittarius'
   };
 
   var CELESTIAL_EARN = 'Make 1 purchase this month to earn this badge';
@@ -985,7 +985,10 @@
     var celestialName = CELESTIAL_NAMES[currentMonth];
     if (celestialSlug) {
       html += badgeItem(
-        '../assets/badges/celestial/badge-celestial-' + celestialSlug + '-' + currentYear + '.png',
+        '../assets/badges/celestial/' +
+          /* 2026 art sits in the main folder; each later year has its own. */
+          (currentYear > 2026 ? 'badges-celestial-' + currentYear + '/' : '') +
+          'badge-celestial-' + celestialSlug + '-' + currentYear + '.png',
         celestialName, CELESTIAL_EARN, false
       );
     }
