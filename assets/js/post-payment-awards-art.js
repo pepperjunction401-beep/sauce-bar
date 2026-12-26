@@ -109,8 +109,9 @@
     var year = Number(hit[1]), month = Number(hit[2]);
     return present(base, {
       title: nameFromCode(signs[month - 1]) + ' · ' + year,
-      image: year === 2026 ?
-        art('celestial', 'badge-celestial-' + signs[month - 1] + '-2026.png') : '',
+      image: year === 2026 || year === 2027 ?
+        art(year === 2026 ? 'celestial' : 'celestial/badges-celestial-' + year,
+          'badge-celestial-' + signs[month - 1] + '-' + year + '.png') : '',
       label: 'Celestial · ' + year
     });
   });
