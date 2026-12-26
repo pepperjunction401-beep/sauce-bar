@@ -879,7 +879,9 @@
       category: celestial.slug,
       label: 'Celestial Badge',
       name: badgeName,
-      image: 'celestial/badge-celestial-' + celestial.slug + '-' + year + '.png',
+      // 2026 art sits in the main folder; each later year has its own.
+      image: 'celestial/' + (year > 2026 ? 'badges-celestial-' + year + '/' : '') +
+        'badge-celestial-' + celestial.slug + '-' + year + '.png',
       message: monthLabel + ' · ' + year + ' monthly Celestial Badge unlocked for this purchase.',
       current: 1,
       threshold: 1,
