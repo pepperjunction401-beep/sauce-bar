@@ -4774,7 +4774,7 @@ document.addEventListener('click',function(event){
  activate(ids.includes(selected)?selected:'depot',false);
 })();
 </script>
-<script src="assets/js/cart-engine.js?v=20261223"></script>
+<script src="assets/js/cart-engine.js?v=20261226"></script>
 <script src="assets/js/cart-drawer.js?v=20261223"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
@@ -4873,7 +4873,7 @@ document.addEventListener('click',function(event){
         broadcast:'radio',market_run:'groceries',free_shipping:'free-shipping',
         distance_rider:'taxi',rock_like_a_doc:'doctor',
         there_goes_the_house:'mortgage',hot_sauce_over_a_yacht:'boat'};
-      const celestialAwards=results[6].error?[]:(results[6].data||[]); let editionYear=2026; const timeSecrets=results[8]&&!results[8].error?(results[8].data||[]):[];
+      const celestialAwards=results[6].error?[]:(results[6].data||[]); let editionYear=Math.min(2027,Math.max(2026,new Date().getFullYear())); const timeSecrets=results[8]&&!results[8].error?(results[8].data||[]):[];
       const roundLevels=new Map((results[7].data||[]).map(function(a){return [a.window_code,Number(a.earned_level)];}));
       const passengerTokenAssets={day_coach:'token-day-coach.png',parlor_car:'token-parlor-car.png',sleeping_car:'token-sleeping-car.png',dining_car:'token-dining-car.png',private_car:'token-private-car.png',pullman:'token-pullman-patron.png',magnate:'token-railroad-magnate.png'};
       const passengerAwards=results[9]&&!results[9].error?(results[9].data||[]):[];
@@ -5093,12 +5093,34 @@ document.addEventListener('click',function(event){
                 card.classList.add('future');
               else card.classList.add('current');
             }
+            // 2026 art sits in the main folder; each later year has its own.
+            const signs=['capricorn','aquarius','pisces','aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius'];
+            const picture=card.querySelector('.celestial-img');
+            if(picture&&signs[month-1]){
+              const src='https://pepperjunction401.com/assets/badges/celestial/'+(editionYear>2026?'badges-celestial-'+editionYear+'/':'')+
+                'badge-celestial-'+signs[month-1]+'-'+editionYear+'.png';
+              if(picture.getAttribute('src')!==src)picture.setAttribute('src',src);
+            }
             const label=card.querySelector('.celestial-badge-month');
             if(label){
               label.textContent=label.textContent.replace(/ · Now/g,'');
               label.textContent=label.textContent.replace(/20(?:26|27)/g,String(editionYear)); if(month===now.getMonth()+1&&now.getFullYear()===editionYear)
                 label.textContent+=' · Now';
             }
+            // Unearned months say how to collect them. Earned and retired months say nothing.
+            const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+            const howTo=card.querySelector('.depot-unlock');
+            if(howTo){
+              howTo.textContent='Place an order for the month of '+monthNames[month-1]+' to collect this badge.';
+              howTo.hidden=earnedMonth||card.classList.contains('retired');
+            }
+            // Gold border follows the real current month (it was fixed on July).
+            const isNow=now.getFullYear()===editionYear&&month===now.getMonth()+1;
+            const gold='rgba(212,168,50,0.5)';
+            card.style.border=isNow?'1px solid '+gold:'';
+            card.querySelectorAll('.celestial-face').forEach(function(face){
+              face.style.borderColor=isNow?gold:'';face.style.background='';
+            });
             // Generate the ribbon from calendar state, never from the artwork or static HTML.
             let banner=card.querySelector('.celestial-banner-clip');
             if(!banner){
@@ -5276,6 +5298,7 @@ document.addEventListener('click',function(event){
         const existing=doc.getElementById('pj-earned-time-secrets');if(existing)existing.remove();
         const secrets={
           celestial_horse_2026:['Year of the Horse 2026','assets/badges/secret/badge-secret-celestial-horse-2026.png'],
+          celestial_fire_goat_2027:['Fire Goat 2027','assets/badges/secret/badge-celestial-fire-goat-2027.png'],
           round_clock_clocked_out:['Clocked Out','assets/badges/secret/badge-secret-shop-oround-the-clock-clocked-out.png']
         };
         const earnedSecrets=timeSecrets.map(function(a){return secrets[a.secret_code];}).filter(Boolean);
