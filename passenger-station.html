@@ -5107,6 +5107,20 @@ document.addEventListener('click',function(event){
               label.textContent=label.textContent.replace(/20(?:26|27)/g,String(editionYear)); if(month===now.getMonth()+1&&now.getFullYear()===editionYear)
                 label.textContent+=' · Now';
             }
+            // Unearned months say how to collect them. Earned and retired months say nothing.
+            const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+            const howTo=card.querySelector('.depot-unlock');
+            if(howTo){
+              howTo.textContent='Place an order for the month of '+monthNames[month-1]+' to collect this badge.';
+              howTo.hidden=earnedMonth||card.classList.contains('retired');
+            }
+            // Gold border follows the real current month (it was fixed on July).
+            const isNow=now.getFullYear()===editionYear&&month===now.getMonth()+1;
+            const gold='rgba(212,168,50,0.5)';
+            card.style.border=isNow?'1px solid '+gold:'';
+            card.querySelectorAll('.celestial-face').forEach(function(face){
+              face.style.borderColor=isNow?gold:'';face.style.background='';
+            });
             // Generate the ribbon from calendar state, never from the artwork or static HTML.
             let banner=card.querySelector('.celestial-banner-clip');
             if(!banner){
