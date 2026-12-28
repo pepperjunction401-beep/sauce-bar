@@ -1022,6 +1022,61 @@
   }
 
   /* ══════════════════════════════════════════════════════════════
+     PRODUCT LABELS (category, food style, pepper type)
+     Pages were built from one template that says Hot Sauce / Caribbean /
+     Habanero. Those labels now come from the database record. Pages with
+     hand-written labels are left alone. No heat = no heat label.
+  ══════════════════════════════════════════════════════════════ */
+  function templateLabels() {
+    var pills = Array.prototype.slice.call(document.querySelectorAll('.meta-pills > .meta-pill'))
+      .filter(function(el) { return !el.classList.contains('heat') && !el.classList.contains('out-of-stock'); });
+    return pills.length === 3 && pills[0].textContent.trim() === 'Hot Sauce' &&
+      pills[2].textContent.trim() === 'Habanero' ? pills : null;
+  }
+
+  /* Never show the template wording while the database is loading */
+  var labelPills = null;
+  function holdLabels() {
+    labelPills = templateLabels();
+    var heat = document.getElementById('heat-pill');
+    if (heat) heat.style.visibility = 'hidden';
+    if (labelPills) labelPills.forEach(function(el) { el.style.visibility = 'hidden'; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', holdLabels);
+  else holdLabels();
+
+  function applyProductLabels(product) {
+    if (!product) return;
+    var heatPill = document.getElementById('heat-pill');
+    if (heatPill) {
+      heatPill.style.visibility = '';
+      if (!(Number(product['Heat Level']) > 0)) heatPill.style.display = 'none';
+    }
+
+    var pills = labelPills || templateLabels();
+    if (!pills) return;
+    var category = String(product['Category'] || '').trim();
+    var CATEGORY = {
+      'HOT SAUCE': 'Hot Sauce', 'WING SAUCE': 'Wing Sauce', 'BBQ SAUCE': 'BBQ Sauce',
+      'CONDIMENTS': 'Condiment', 'SEASONINGS/DRY RUBS': 'Seasoning', 'SNACKS': 'Snack',
+      'OLIVE OIL/VINEGAR': /vinegar|balsamic/i.test(product['Product Name'] || '') ? 'Vinegar' : 'Olive Oil'
+    };
+    var first = CATEGORY[category.toUpperCase()] || category;
+    var style = String(product['Food Style'] || '').trim();
+    if (first.toLowerCase().split(' ').indexOf(style.toLowerCase()) !== -1) style = ''; /* no "Condiment / Condiment" */
+    var pepper = String(product['Pepper Type'] || '').split(',').map(function(t) {
+      t = t.trim().replace(/^jalapeno$/i, 'Jalapeño');
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    }).filter(function(t) { return t && t.toLowerCase() !== 'none'; }).join(' · ');
+
+    [first, style, pepper].forEach(function(text, i) {
+      pills[i].textContent = text;
+      pills[i].style.display = text ? '' : 'none';
+      pills[i].style.visibility = '';
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
      8. PUBLIC INTERFACE
      Exposed as window.PJProduct so product pages can call it
      after their JSON fetch completes.
@@ -1070,6 +1125,7 @@
      *   PJProduct.loadSimilar(data, product, PAGE_SLUG);
      */
     loadSimilar: function(data, product, slug) {
+      try { applyProductLabels(product); } catch (e) { console.warn('Product labels unavailable:', e); }
       loadSimilar(data, product, slug);
     }
 
