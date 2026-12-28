@@ -1863,11 +1863,13 @@ body {
 #how-it-hits .coin-grid { align-items: stretch; }
 #how-it-hits .timeslot-card { aspect-ratio: auto; height: 100%; min-height: 0; }
 #how-it-hits .timeslot-info { justify-content: flex-start; }
-/* Owner colors: cream card, red title, dark green catchphrase. */
-#how-it-hits .timeslot-card { background: #F5E6C8; border-color: #B88939; }
-#how-it-hits .timeslot-name { color: #750E0D; }
-#how-it-hits .timeslot-catchphrase { color: #1E3020; opacity: 1; }
-#how-it-hits .timeslot-card:not(.unearned) .timeslot-img { filter: drop-shadow(0 3px 6px rgba(0,0,0,0.28)); }
+/* Owner colors: dark green cards on a cream case, burgundy title bar, cream title. */
+.page-body &gt; #how-it-hits.badge-category { background: #F5E6C8; }
+.page-body &gt; #how-it-hits.badge-category &gt; .category-header { background: #750E0D; }
+.page-body &gt; #how-it-hits.badge-category &gt; .category-header .category-name,
+#how-it-hits .category-header .depot-back-top,
+#how-it-hits .category-header .depot-back-top:hover,
+#how-it-hits .category-header .depot-back-top:focus-visible { color: #F5E6C8; }
 #how-it-hits .timeslot-catchphrase { display: block; overflow: visible; -webkit-line-clamp: unset; }
 &lt;/style&gt;
 &lt;style id=&quot;pj-loyalty-stationary-cards-v1&quot;&gt;
@@ -2532,7 +2534,6 @@ header.pj-unified-bar, header.page-header.pj-unified-bar {
 &lt;!-- ═══ HOW IT HITS BADGES ════════════════════════════════════ --&gt;
 &lt;section class=&quot;badge-category&quot; id=&quot;how-it-hits&quot;&gt;
 &lt;div class=&quot;category-header&quot;&gt;
-&lt;div class=&quot;category-icon&quot;&gt;🌊&lt;/div&gt;
 &lt;div class=&quot;category-titles&quot;&gt;
 &lt;div class=&quot;category-name&quot;&gt;How It Hits Badges&lt;/div&gt;
 &lt;/div&gt;
