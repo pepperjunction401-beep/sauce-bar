@@ -1875,7 +1875,12 @@ body {
 #how-it-hits .pj-hit-level-bubble { transition: opacity 0.2s ease; }
 #how-it-hits .timeslot-card.pj-expanded .pj-hit-level-bubble { opacity: 0; }
 @media (hover: hover) and (pointer: fine) {
-  #how-it-hits .timeslot-card:hover .pj-hit-level-bubble { opacity: 0; }
+  /* Only the artwork enlarges the badge; hovering the catchphrase does nothing.
+     The picture ignores the mouse so the zone stays put while it is enlarged. */
+  #how-it-hits .timeslot-img, #how-it-hits .pj-hit-level-bubble { pointer-events: none; }
+  #how-it-hits .timeslot-card:not(.pj-expanded):hover .timeslot-img { transform: none; }
+  #how-it-hits .timeslot-card:not(.pj-expanded) .timeslot-img-wrap:hover .timeslot-img { transform: scale(2); }
+  #how-it-hits .timeslot-card:not(.unearned) .timeslot-img-wrap:hover .pj-hit-level-bubble { opacity: 0; }
 }
 &lt;/style&gt;
 &lt;style id=&quot;pj-loyalty-stationary-cards-v1&quot;&gt;
@@ -5491,6 +5496,8 @@ document.addEventListener('click',function(event){
       function paintWhenDepotReady(){
         const doc=depotFrame&&depotFrame.contentDocument;
         if(!doc || !doc.querySelector('#states .coin-flip-card'))return;
+        // Cards may still be arriving; painting now would leave late ones in showroom state.
+        if(doc.readyState==='loading'){doc.addEventListener('DOMContentLoaded',paintWhenDepotReady,{once:true});return;}
         if(depotFrame)depotFrame.removeEventListener('load',paintWhenDepotReady);
         paint();
       }
