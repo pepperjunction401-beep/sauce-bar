@@ -1871,6 +1871,8 @@ body {
 #how-it-hits .category-header .depot-back-top:hover,
 #how-it-hits .category-header .depot-back-top:focus-visible { color: #F5E6C8; }
 #how-it-hits .timeslot-catchphrase { display: block; overflow: visible; -webkit-line-clamp: unset; font-size: 13px; line-height: 1.45; color: #FFFFFF; opacity: 1; }
+/* The catchphrase is part of the reward: it stays hidden until the badge is earned. */
+#how-it-hits .timeslot-card.unearned .timeslot-catchphrase { display: none; }
 /* The level counter steps aside while a badge is enlarged. */
 #how-it-hits .pj-hit-level-bubble { transition: opacity 0.2s ease; }
 #how-it-hits .timeslot-card.pj-expanded .pj-hit-level-bubble { opacity: 0; }
