@@ -1873,6 +1873,15 @@ body {
 #how-it-hits .timeslot-catchphrase { display: block; overflow: visible; -webkit-line-clamp: unset; font-size: 13px; line-height: 1.45; color: #FFFFFF; opacity: 1; }
 /* The catchphrase is part of the reward: it stays hidden until the badge is earned. */
 #how-it-hits .timeslot-card.unearned .timeslot-catchphrase { display: none; }
+/* Event Badges: achieved badges only; the full calendar lives on event-badges.html. */
+#events .pj-event-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px; }
+#events .pj-event-empty { margin: 4px 0; font-size: 15px; line-height: 1.5; color: #F5E6C8; grid-column: 1 / -1; }
+#events .timeslot-card { aspect-ratio: auto; }
+#events .timeslot-img { border-radius: 50%; object-fit: cover; }
+#events .pj-event-date { margin: 0; text-align: center; font: 400 17px/1.3 'Limelight', Georgia, serif; color: #FFFFFF; }
+#events .pj-event-date span { display: block; font: 700 12px/1.6 'Josefin Sans', Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #F3CA68; }
+#events .pj-event-all { display: inline-block; margin-top: 24px; padding: 14px 20px 12px; border: 2px solid #a8853f; border-radius: 6px; background: #750E0D; color: #F5E6C8; font: 700 14px 'Josefin Sans', Arial, sans-serif; text-decoration: none; }
+#events .pj-event-all:hover, #events .pj-event-all:focus-visible { background: #8F1F0D; }
 /* The level counter steps aside while a badge is enlarged. */
 #how-it-hits .pj-hit-level-bubble { transition: opacity 0.2s ease; }
 #how-it-hits .timeslot-card.pj-expanded .pj-hit-level-bubble { opacity: 0; }
@@ -3752,17 +3761,8 @@ header.pj-unified-bar, header.page-header.pj-unified-bar {
 &lt;div class=&quot;category-name&quot;&gt;Event Badges (Specialty)&lt;/div&gt;
 &lt;/div&gt;
 &lt;a class=&quot;depot-back-top&quot; href=&quot;#depot-top&quot;&gt;↑ Back to top&lt;/a&gt;&lt;/div&gt;
-&lt;div class=&quot;badge-grid&quot;&gt;
-&lt;div aria-disabled=&quot;true&quot; class=&quot;badge-card pending unearned&quot;&gt;&lt;span class=&quot;badge-status pending&quot;&gt;⬜ Art Needed&lt;/span&gt;&lt;div class=&quot;badge-placeholder&quot; style=&quot;display:flex;&quot;&gt;🌶️&lt;/div&gt;&lt;div class=&quot;badge-info&quot;&gt;&lt;div class=&quot;badge-name&quot;&gt;National Hot Sauce Day&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;depot-unlock&quot;&gt;Keep collecting qualifying purchases to unlock.&lt;/div&gt;&lt;/div&gt;
-&lt;div aria-disabled=&quot;true&quot; class=&quot;badge-card pending unearned&quot;&gt;&lt;span class=&quot;badge-status pending&quot;&gt;⬜ Art Needed&lt;/span&gt;&lt;div class=&quot;badge-placeholder&quot; style=&quot;display:flex;&quot;&gt;🍕&lt;/div&gt;&lt;div class=&quot;badge-info&quot;&gt;&lt;div class=&quot;badge-name&quot;&gt;National Pizza Day&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;depot-unlock&quot;&gt;Keep collecting qualifying purchases to unlock.&lt;/div&gt;&lt;/div&gt;
-&lt;div aria-disabled=&quot;true&quot; class=&quot;badge-card pending unearned&quot;&gt;&lt;span class=&quot;badge-status pending&quot;&gt;⬜ Art Needed&lt;/span&gt;&lt;div class=&quot;badge-placeholder&quot; style=&quot;display:flex;&quot;&gt;🍕&lt;/div&gt;&lt;div class=&quot;badge-info&quot;&gt;&lt;div class=&quot;badge-name&quot;&gt;National Cheese Pizza Day&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;depot-unlock&quot;&gt;Keep collecting qualifying purchases to unlock.&lt;/div&gt;&lt;/div&gt;
-&lt;div aria-disabled=&quot;true&quot; class=&quot;badge-card pending unearned&quot;&gt;&lt;span class=&quot;badge-status pending&quot;&gt;⬜ Art Needed&lt;/span&gt;&lt;div class=&quot;badge-placeholder&quot; style=&quot;display:flex;&quot;&gt;🍕&lt;/div&gt;&lt;div class=&quot;badge-info&quot;&gt;&lt;div class=&quot;badge-name&quot;&gt;National Pepperoni Pizza Day&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;depot-unlock&quot;&gt;Keep collecting qualifying purchases to unlock.&lt;/div&gt;&lt;/div&gt;
-&lt;div aria-disabled=&quot;true&quot; class=&quot;badge-card pending unearned&quot;&gt;&lt;span class=&quot;badge-status pending&quot;&gt;⬜ Art Needed&lt;/span&gt;&lt;div class=&quot;badge-placeholder&quot; style=&quot;display:flex;&quot;&gt;🍔&lt;/div&gt;&lt;div class=&quot;badge-info&quot;&gt;&lt;div class=&quot;badge-name&quot;&gt;National Cheeseburger Day&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;depot-unlock&quot;&gt;Keep collecting qualifying purchases to unlock.&lt;/div&gt;&lt;/div&gt;
-&lt;div aria-disabled=&quot;true&quot; class=&quot;badge-card pending unearned&quot;&gt;&lt;span class=&quot;badge-status pending&quot;&gt;⬜ Art Needed&lt;/span&gt;&lt;div class=&quot;badge-placeholder&quot; style=&quot;display:flex;&quot;&gt;🥑&lt;/div&gt;&lt;div class=&quot;badge-info&quot;&gt;&lt;div class=&quot;badge-name&quot;&gt;National Guacamole Day&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;depot-unlock&quot;&gt;Keep collecting qualifying purchases to unlock.&lt;/div&gt;&lt;/div&gt;
-&lt;div aria-disabled=&quot;true&quot; class=&quot;badge-card pending unearned&quot;&gt;&lt;span class=&quot;badge-status pending&quot;&gt;⬜ Art Needed&lt;/span&gt;&lt;div class=&quot;badge-placeholder&quot; style=&quot;display:flex;&quot;&gt;🌶️&lt;/div&gt;&lt;div class=&quot;badge-info&quot;&gt;&lt;div class=&quot;badge-name&quot;&gt;National Hot &amp;amp; Spicy Day&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;depot-unlock&quot;&gt;Keep collecting qualifying purchases to unlock.&lt;/div&gt;&lt;/div&gt;
-&lt;div aria-disabled=&quot;true&quot; class=&quot;badge-card pending unearned&quot;&gt;&lt;span class=&quot;badge-status pending&quot;&gt;⬜ Art Needed&lt;/span&gt;&lt;div class=&quot;badge-placeholder&quot; style=&quot;display:flex;&quot;&gt;🌮&lt;/div&gt;&lt;div class=&quot;badge-info&quot;&gt;&lt;div class=&quot;badge-name&quot;&gt;National Taco Day&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;depot-unlock&quot;&gt;Keep collecting qualifying purchases to unlock.&lt;/div&gt;&lt;/div&gt;
-&lt;div aria-disabled=&quot;true&quot; class=&quot;badge-card pending unearned&quot;&gt;&lt;span class=&quot;badge-status pending&quot;&gt;⬜ Art Needed&lt;/span&gt;&lt;div class=&quot;badge-placeholder&quot; style=&quot;display:flex;&quot;&gt;🍗&lt;/div&gt;&lt;div class=&quot;badge-info&quot;&gt;&lt;div class=&quot;badge-name&quot;&gt;National Chicken Wing Day&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;depot-unlock&quot;&gt;Keep collecting qualifying purchases to unlock.&lt;/div&gt;&lt;/div&gt;
-&lt;/div&gt;
+&lt;div class=&quot;pj-event-shelf&quot; id=&quot;pj-event-shelf&quot;&gt;&lt;p class=&quot;pj-event-empty&quot;&gt;Event badges you achieve will appear here.&lt;/p&gt;&lt;/div&gt;
+&lt;a class=&quot;pj-event-all&quot; href=&quot;event-badges.html&quot; target=&quot;_top&quot;&gt;See all event badges&lt;/a&gt;
 &lt;/section&gt;
 &lt;!-- ═══ STATE ENTRY BADGES ═════════════════════════════════════ --&gt;
 &lt;section class=&quot;badge-category&quot; id=&quot;states&quot;&gt;
@@ -4914,7 +4914,9 @@ document.addEventListener('click',function(event){
       auth.client.from('pj_review_badge_awards').select('tier').eq('customer_id',user.id),
       auth.client.rpc('pj_purchase_progress_my_pump_details'),
       // How It Hits: signed-in customer's own levels; one level per five products.
-      auth.client.rpc('pj_how_it_hits_my_levels')
+      auth.client.rpc('pj_how_it_hits_my_levels'),
+      // Event Badges: all event badges, flagged when this customer achieved them.
+      auth.client.rpc('pj_event_badges_my_collection')
     ];
     Promise.all(sections).then(function(results){
       // An optional family may not yet exist in the active Supabase project.
@@ -5243,6 +5245,37 @@ document.addEventListener('click',function(event){
             if(banner)banner.hidden=!card.classList.contains('retired');
           }
         });
+        // Event Badges: only achieved ones are promoted here. A missing or failed
+        // feed leaves the shelf empty and affects no other family.
+        const eventShelf=doc.getElementById('pj-event-shelf');
+        if(eventShelf){
+          const eventResult=results[16];
+          if(eventResult&&eventResult.error)console.warn('Event badges unavailable',eventResult.error);
+          const achieved=(eventResult&&!eventResult.error?(eventResult.data||[]):[]).filter(function(b){return b.achieved===true;});
+          // srcdoc has a production base URL; use the actual host page for the link and art.
+          const all=doc.querySelector('#events .pj-event-all');
+          if(all)all.setAttribute('href',new URL('event-badges.html',window.location.href).href);
+          eventShelf.querySelectorAll('.timeslot-card').forEach(function(c){c.remove();});
+          const empty=eventShelf.querySelector('.pj-event-empty');
+          if(empty)empty.hidden=achieved.length>0;
+          achieved.forEach(function(b){
+            const card=doc.createElement('div');card.className='timeslot-card no-flip';
+            const wrap=doc.createElement('div');wrap.className='timeslot-img-wrap';
+            const art=doc.createElement('img');art.className='timeslot-img';art.alt=b.event_name;
+            art.src=new URL('assets/badges/events/'+encodeURIComponent(b.art_file),window.location.href).href;
+            const when=new Date(b.event_date+'T12:00:00Z');
+            const line=doc.createElement('p');line.className='pj-event-date';
+            const day=doc.createElement('span');
+            day.textContent=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'long'}).format(when);
+            line.append(day,new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'}).format(when));
+            wrap.appendChild(art);card.append(wrap,line);
+            card.addEventListener('click',function(){
+              const open=!card.classList.contains('pj-expanded');
+              card.classList.toggle('pj-expanded',open);card.dataset.pjState=open?'1':'0';
+            });
+            eventShelf.appendChild(card);
+          });
+        }
         // Purchase Progress stationary display; reuse the existing verified levels.
         const progressLevels=new Map((results[5].data||[]).map(function(a){return [a.badge_code,Number(a.earned_level)];}));
         const pumpDetails=new Map((!results[14].error&&Array.isArray(results[14].data)?results[14].data:[]).map(function(row){return [row.badge_code,row];}));

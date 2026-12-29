@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta name="robots" content="noindex"/>
+<title>Pepper Junction — Event Badges</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&amp;family=Limelight&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--burgundy:#750E0D;--deep:#1E3020;--cream:#F5E6C8;--gold:#F3CA68;--green:#355E3B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--cream);font-family:'Josefin Sans',Arial,sans-serif}
+.ev-header{background:var(--burgundy);border-bottom:4px solid var(--gold);padding:27px clamp(16px,4vw,56px) 22px;text-align:center}
+.ev-kicker{font-size:11px;letter-spacing:.23em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.ev-header h1{font:400 clamp(30px,5.5vw,62px)/1.18 'Limelight',Georgia,serif;letter-spacing:.03em;margin:11px 0 10px;text-shadow:0 2px 0 #5a180e,0 4px 10px rgba(0,0,0,.28)}
+.ev-header p{font-size:16px;line-height:1.45;margin:0 auto;max-width:640px}
+.ev-nav{position:sticky;top:0;z-index:20;background:#16291a;border-bottom:2px solid #a77e36;padding:12px 15px;display:flex;justify-content:space-between;gap:10px}
+.ev-link{display:inline-flex;align-items:center;min-height:47px;padding:9px 16px;border:2px solid #a8853f;border-radius:6px;background:var(--green);color:var(--cream);font:700 13px 'Josefin Sans',Arial,sans-serif;text-decoration:none}
+.ev-link:hover{background:#456c48}.ev-link:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:30px 18px 60px}
+.ev-case{background:var(--cream);border:3px solid #a8853f;margin-bottom:34px}
+.ev-case h2{margin:0;padding:17px 24px;background:var(--burgundy);color:var(--cream);font:400 clamp(22px,3vw,30px)/1.1 'Limelight',Georgia,serif}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;padding:24px}
+.ev-card{background:var(--deep);padding:20px 16px 22px;text-align:center;margin:0}
+.ev-art{position:relative;border-radius:50%;overflow:hidden;aspect-ratio:1}
+.ev-art img{display:block;width:100%;height:100%;object-fit:cover}
+.ev-banner{position:absolute;left:-10%;right:-10%;top:50%;transform:translateY(-50%) rotate(-18deg);padding:9px 0 6px;background:var(--burgundy);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);color:var(--cream);font:400 30px/1 'Limelight',Georgia,serif;letter-spacing:.14em;box-shadow:0 5px 14px rgba(0,0,0,.55)}
+.ev-day{display:block;margin-top:18px;font:700 15px/1 'Josefin Sans',Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.ev-date{display:block;margin-top:7px;font:400 25px/1.15 'Limelight',Georgia,serif;color:#fff}
+.ev-tag{display:inline-block;margin-top:12px;padding:8px 16px 6px;border-radius:4px;background:var(--gold);color:#1E3020;font:700 13px/1 'Josefin Sans',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.ev-note{margin:0;padding:28px 24px;color:#3b2a1c;font-size:17px;line-height:1.5}
+.ev-status{text-align:center;font-size:16px;padding:40px 16px}
+@media(max-width:640px){main{padding:18px 10px 40px}.ev-grid{grid-template-columns:1fr;padding:14px;gap:16px}.ev-link{font-size:12px;padding:9px 11px}}
+</style></head><body hidden>
+<header class="ev-header"><div class="ev-kicker">Pepper Junction · Passenger Station</div><h1>Event Badges</h1>
+<p>Place an order on the date shown and the badge is yours. One day only.</p></header>
+<nav class="ev-nav" aria-label="Event Badges navigation"><a class="ev-link" href="passenger-station.html#depot">← My Badge Depot</a><a class="ev-link" href="main.html">Shop Pepper Junction</a></nav>
+<main id="ev-main"><p class="ev-status" role="status">Loading event badges…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/pj-auth.js"></script>
+<script>
+(function(){
+  'use strict';
+  const auth=window.PJAuth, main=document.getElementById('ev-main');
+  function message(text){
+    document.body.hidden=false;
+    const p=document.createElement('p');p.className='ev-status';p.setAttribute('role','status');p.textContent=text;main.replaceChildren(p);
+  }
+  if(!auth||!auth.firstParty)return; // External preview: no credentials, no customer data.
+  if(!auth.enabled){location.replace('account.html?return=station');return;}
+  // Calendar dates are compared on the customer's own clock.
+  function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function part(iso,options){return new Intl.DateTimeFormat('en-US',Object.assign({timeZone:'UTC'},options)).format(new Date(iso+'T12:00:00Z'));}
+  function el(tag,cls,text){const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n;}
+  function card(b,now){
+    const c=el('article','ev-card'),art=el('div','ev-art'),img=document.createElement('img');
+    const retired=!b.achieved&&b.event_date<now;
+    img.src='assets/badges/events/'+encodeURIComponent(b.art_file);img.width=520;img.height=520;
+    img.alt=b.event_name+(retired?' (retired)':b.achieved?' (achieved)':'');art.append(img);
+    if(retired){const r=el('div','ev-banner','RETIRED');r.setAttribute('aria-hidden','true');art.append(r);}
+    c.append(art,el('span','ev-day',part(b.event_date,{weekday:'long'})),el('span','ev-date',part(b.event_date,{month:'long',day:'numeric',year:'numeric'})));
+    if(b.achieved)c.append(el('span','ev-tag','Achieved'));
+    else if(b.event_date===now)c.append(el('span','ev-tag','Today only'));
+    return c;
+  }
+  function section(title,list,now,empty){
+    const s=el('section','ev-case'),h=document.createElement('h2');h.textContent=title;s.append(h);
+    if(list.length){const g=el('div','ev-grid');list.forEach(function(b){g.append(card(b,now));});s.append(g);}
+    else s.append(el('p','ev-note',empty));
+    return s;
+  }
+  auth.verifiedUser().then(function(user){
+    if(!user){location.replace(auth.loginLocation());return;}
+    document.body.hidden=false;
+    return auth.client.rpc('pj_event_badges_my_collection').then(function(result){
+      if(result.error)throw result.error;
+      const now=today(),all=(result.data||[]).slice().sort(function(a,b){return a.event_date<b.event_date?-1:a.event_date>b.event_date?1:0;});
+      const ahead=all.filter(function(b){return b.event_date>=now;}),past=all.filter(function(b){return b.event_date<now;}).reverse();
+      main.replaceChildren(section('Coming Up',ahead,now,'The next event badges are on their way.'));
+      if(past.length)main.append(section('Past Events',past,now,''));
+    });
+  }).catch(function(error){
+    console.warn('Event badges unavailable',error);
+    message('Event badges could not be loaded right now. Please refresh and try again.');
+  });
+})();
+</script>
+</body></html>
