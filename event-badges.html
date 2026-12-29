@@ -20,7 +20,7 @@ main{max-width:1240px;margin:0 auto;padding:30px 18px 60px}
 .ev-case h2{margin:0;padding:17px 24px;background:var(--burgundy);color:var(--cream);font:400 clamp(22px,3vw,30px)/1.1 'Limelight',Georgia,serif}
 .ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;padding:24px}
 .ev-card{background:var(--deep);padding:20px 16px 22px;text-align:center;margin:0}
-.ev-art{position:relative;border-radius:50%;overflow:hidden;aspect-ratio:1}
+.ev-art{position:relative;overflow:hidden;aspect-ratio:1}
 .ev-art img{display:block;width:100%;height:100%;object-fit:cover}
 .ev-banner{position:absolute;left:-10%;right:-10%;top:50%;transform:translateY(-50%) rotate(-18deg);padding:9px 0 6px;background:var(--burgundy);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);color:var(--cream);font:400 30px/1 'Limelight',Georgia,serif;letter-spacing:.14em;box-shadow:0 5px 14px rgba(0,0,0,.55)}
 .ev-day{display:block;margin-top:18px;font:700 15px/1 'Josefin Sans',Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
@@ -53,7 +53,7 @@ main{max-width:1240px;margin:0 auto;padding:30px 18px 60px}
   function card(b,now){
     const c=el('article','ev-card'),art=el('div','ev-art'),img=document.createElement('img');
     const retired=!b.achieved&&b.event_date<now;
-    img.src='assets/badges/events/'+encodeURIComponent(b.art_file);img.width=520;img.height=520;
+    img.src='assets/badges/events/'+encodeURIComponent(b.art_file);img.width=520;img.height=520;img.loading='lazy';
     img.alt=b.event_name+(retired?' (retired)':b.achieved?' (achieved)':'');art.append(img);
     if(retired){const r=el('div','ev-banner','RETIRED');r.setAttribute('aria-hidden','true');art.append(r);}
     c.append(art,el('span','ev-day',part(b.event_date,{weekday:'long'})),el('span','ev-date',part(b.event_date,{month:'long',day:'numeric',year:'numeric'})));
