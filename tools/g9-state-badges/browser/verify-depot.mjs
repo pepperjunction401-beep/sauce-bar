@@ -53,7 +53,8 @@ async function runCase(label,{session=true,projection=baseCollection,projectionE
         return chain;
       };
       const client={
-        auth:{getUser:async()=>({data:{user:verified},error:null}),
+        auth:{getSession:async()=>({data:{session:verified?{access_token:'mock',user:verified}:null},error:null}),
+          getUser:async()=>({data:{user:verified},error:null}),
           signOut:async()=>({error:null})},
         from:()=>builder(),
         rpc:async(name)=>{
