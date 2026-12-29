@@ -1859,6 +1859,29 @@ body {
 }
 #shop-oround-the-clock .timeslot-card .depot-unlock,
 #milestone .timeslot-card .depot-unlock { margin-top: auto; }
+/* How It Hits: same single-face card; longer catchphrases show in full. */
+#how-it-hits .coin-grid { align-items: stretch; }
+#how-it-hits .timeslot-card { aspect-ratio: auto; height: 100%; min-height: 0; }
+#how-it-hits .timeslot-info { justify-content: flex-start; }
+/* Owner colors: dark green cards on a cream case, burgundy title bar, cream title. */
+.page-body &gt; #how-it-hits.badge-category { background: #F5E6C8; }
+.page-body &gt; #how-it-hits.badge-category &gt; .category-header { background: #750E0D; }
+.page-body &gt; #how-it-hits.badge-category &gt; .category-header .category-name,
+#how-it-hits .category-header .depot-back-top,
+#how-it-hits .category-header .depot-back-top:hover,
+#how-it-hits .category-header .depot-back-top:focus-visible { color: #F5E6C8; }
+#how-it-hits .timeslot-catchphrase { display: block; overflow: visible; -webkit-line-clamp: unset; font-size: 13px; line-height: 1.45; color: #FFFFFF; opacity: 1; }
+/* The level counter steps aside while a badge is enlarged. */
+#how-it-hits .pj-hit-level-bubble { transition: opacity 0.2s ease; }
+#how-it-hits .timeslot-card.pj-expanded .pj-hit-level-bubble { opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  /* Only the artwork enlarges the badge; hovering the catchphrase does nothing.
+     The picture ignores the mouse so the zone stays put while it is enlarged. */
+  #how-it-hits .timeslot-img, #how-it-hits .pj-hit-level-bubble { pointer-events: none; }
+  #how-it-hits .timeslot-card:not(.pj-expanded):hover .timeslot-img { transform: none; }
+  #how-it-hits .timeslot-card:not(.pj-expanded) .timeslot-img-wrap:hover .timeslot-img { transform: scale(2); }
+  #how-it-hits .timeslot-card:not(.unearned) .timeslot-img-wrap:hover .pj-hit-level-bubble { opacity: 0; }
+}
 &lt;/style&gt;
 &lt;style id=&quot;pj-loyalty-stationary-cards-v1&quot;&gt;
 /* Loyalty only: stationary card, independent artwork stage, persistent details
@@ -2060,6 +2083,7 @@ header.pj-unified-bar, header.page-header.pj-unified-bar {
 &lt;div class=&quot;depot-customer-bar&quot;&gt;&lt;div&gt;Your Badge Depot · Preview Account&lt;/div&gt;&lt;div&gt;PJ Loyalty: 125 / 275 credits · Illustrative collection only&lt;/div&gt;&lt;/div&gt;&lt;nav class=&quot;quick-nav&quot; id=&quot;depot-top&quot;&gt;
 &lt;a class=&quot;nav-pill&quot; href=&quot;#railroad&quot;&gt;Railroad Tokens&lt;/a&gt;
 &lt;a class=&quot;nav-pill&quot; href=&quot;#heat&quot;&gt;Heat Badges&lt;/a&gt;
+&lt;a class=&quot;nav-pill&quot; href=&quot;#how-it-hits&quot;&gt;How It Hits&lt;/a&gt;
 &lt;a class=&quot;nav-pill&quot; href=&quot;#celestial&quot;&gt;Celestial&lt;/a&gt;
 &lt;a class=&quot;nav-pill&quot; href=&quot;#food&quot;&gt;Food Categories&lt;/a&gt;
 &lt;a class=&quot;nav-pill&quot; href=&quot;#coins&quot;&gt;Bottle-Purchase Coins&lt;/a&gt;
@@ -2514,6 +2538,52 @@ header.pj-unified-bar, header.page-header.pj-unified-bar {
 &lt;div class=&quot;coin-back-section-label&quot;&gt;Rocky Point · The Corkscrew&lt;/div&gt;
 &lt;div class=&quot;coin-back-text&quot;&gt;First-of-its-kind in New England when it opened in 1984. One 360-degree loop. Two full twists. First riders described it as &quot;getting tossed around in a clothes dryer&quot; and &quot;strapped on a giant runaway roller skate.&quot; After Rocky Point closed the Corkscrew sold for $805,000 and now operates at Wild Waves Theme Park in Federal Way, Washington as the Wild Thing. Rhode Island's most notorious ride is still running — just not here.&lt;/div&gt;
 &lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;!-- ═══ HOW IT HITS BADGES ════════════════════════════════════ --&gt;
+&lt;section class=&quot;badge-category&quot; id=&quot;how-it-hits&quot;&gt;
+&lt;div class=&quot;category-header&quot;&gt;
+&lt;div class=&quot;category-titles&quot;&gt;
+&lt;div class=&quot;category-name&quot;&gt;How It Hits Badges&lt;/div&gt;
+&lt;/div&gt;
+&lt;a class=&quot;depot-back-top&quot; href=&quot;#depot-top&quot;&gt;↑ Back to top&lt;/a&gt;&lt;/div&gt;
+&lt;div class=&quot;coin-grid&quot;&gt;
+&lt;div aria-disabled=&quot;true&quot; class=&quot;timeslot-card no-flip unearned&quot;&gt;
+&lt;div class=&quot;timeslot-img-wrap&quot;&gt;&lt;img alt=&quot;Water Park&quot; class=&quot;timeslot-img&quot; onerror=&quot;this.style.opacity='0.2'&quot; src=&quot;https://pepperjunction401.com/assets/badges/how-it-hits/badge-how-it-hits-water-park.png&quot;/&gt;&lt;/div&gt;
+&lt;div class=&quot;timeslot-info&quot;&gt;
+&lt;div class=&quot;timeslot-catchphrase&quot;&gt;“We don’t need a lifeguard on duty. A water park suits you just fine with that playful heat.”&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div aria-disabled=&quot;true&quot; class=&quot;timeslot-card no-flip unearned&quot;&gt;
+&lt;div class=&quot;timeslot-img-wrap&quot;&gt;&lt;img alt=&quot;Jacuzzi Heat&quot; class=&quot;timeslot-img&quot; onerror=&quot;this.style.opacity='0.2'&quot; src=&quot;https://pepperjunction401.com/assets/badges/how-it-hits/badge-how-it-hits-jacuzzi-heat.png&quot;/&gt;&lt;/div&gt;
+&lt;div class=&quot;timeslot-info&quot;&gt;
+&lt;div class=&quot;timeslot-catchphrase&quot;&gt;“In your dreams a couple snow bunnies will join you, but we all know you can’t handle things that hot.”&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div aria-disabled=&quot;true&quot; class=&quot;timeslot-card no-flip unearned&quot;&gt;
+&lt;div class=&quot;timeslot-img-wrap&quot;&gt;&lt;img alt=&quot;Bonfire&quot; class=&quot;timeslot-img&quot; onerror=&quot;this.style.opacity='0.2'&quot; src=&quot;https://pepperjunction401.com/assets/badges/how-it-hits/badge-how-it-hits-bonfire.png&quot;/&gt;&lt;/div&gt;
+&lt;div class=&quot;timeslot-info&quot;&gt;
+&lt;div class=&quot;timeslot-catchphrase&quot;&gt;“Hey there, Captain Adventurous. You’re one of the cool kids now dancing that close to the fire. Try Rip Current heat to push those adventurous limits.”&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div aria-disabled=&quot;true&quot; class=&quot;timeslot-card no-flip unearned&quot;&gt;
+&lt;div class=&quot;timeslot-img-wrap&quot;&gt;&lt;img alt=&quot;Rip Current&quot; class=&quot;timeslot-img&quot; onerror=&quot;this.style.opacity='0.2'&quot; src=&quot;https://pepperjunction401.com/assets/badges/how-it-hits/badge-how-it-hits-rip-current.png&quot;/&gt;&lt;/div&gt;
+&lt;div class=&quot;timeslot-info&quot;&gt;
+&lt;div class=&quot;timeslot-catchphrase&quot;&gt;“Most people are looking for the lifeguard when they’re hit by a rip current. But not you. With this type of heat you keep your head and enjoy it. You’re ready for the rush of the Rogue Wave style of heat.”&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div aria-disabled=&quot;true&quot; class=&quot;timeslot-card no-flip unearned&quot;&gt;
+&lt;div class=&quot;timeslot-img-wrap&quot;&gt;&lt;img alt=&quot;Rogue Wave&quot; class=&quot;timeslot-img&quot; onerror=&quot;this.style.opacity='0.2'&quot; src=&quot;https://pepperjunction401.com/assets/badges/how-it-hits/badge-how-it-hits-rogue-wave.png&quot;/&gt;&lt;/div&gt;
+&lt;div class=&quot;timeslot-info&quot;&gt;
+&lt;div class=&quot;timeslot-catchphrase&quot;&gt;“Some people brace for impact. Not you. You see the rogue wave, smile at it, and say, ‘L-F-G!’ Bring the Tsunami heat!”&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div aria-disabled=&quot;true&quot; class=&quot;timeslot-card no-flip unearned&quot;&gt;
+&lt;div class=&quot;timeslot-img-wrap&quot;&gt;&lt;img alt=&quot;Tsunami&quot; class=&quot;timeslot-img&quot; onerror=&quot;this.style.opacity='0.2'&quot; src=&quot;https://pepperjunction401.com/assets/badges/how-it-hits/badge-how-it-hits-tsunami.png&quot;/&gt;&lt;/div&gt;
+&lt;div class=&quot;timeslot-info&quot;&gt;
+&lt;div class=&quot;timeslot-catchphrase&quot;&gt;“Like the infamous Narragansett Towers, you’ve survived a fire and a few storms. For handling this magnitude of heat you have Pepper Junction’s full respect!”&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -4840,7 +4910,9 @@ document.addEventListener('click',function(event){
       auth.client.rpc('pj_state_my_collection'),
       // Review Badge Phase 3 permanent awards; customer-only RLS read.
       auth.client.from('pj_review_badge_awards').select('tier').eq('customer_id',user.id),
-      auth.client.rpc('pj_purchase_progress_my_pump_details')
+      auth.client.rpc('pj_purchase_progress_my_pump_details'),
+      // How It Hits: signed-in customer's own levels; one level per five products.
+      auth.client.rpc('pj_how_it_hits_my_levels')
     ];
     Promise.all(sections).then(function(results){
       // An optional family may not yet exist in the active Supabase project.
@@ -4887,6 +4959,13 @@ document.addEventListener('click',function(event){
         .map(function(a){return Number(a.tier);})
         .filter(function(t){return Number.isSafeInteger(t)&&t>=1&&t<=12;}):[]);
       if(reviewResult&&reviewResult.error)console.warn('Review Badge awards unavailable',reviewResult.error);
+      // How It Hits levels come only from pj_how_it_hits_my_levels(). A missing or
+      // failed feed leaves its six cards locked and affects no other family.
+      const hitResult=results[15];
+      const hitLevels=new Map((hitResult&&!hitResult.error?(hitResult.data||[]):[]).filter(function(a){
+        return typeof a.hit_code==='string'&&Number.isSafeInteger(Number(a.earned_level))&&Number(a.earned_level)>0;
+      }).map(function(a){return ['badge-how-it-hits-'+a.hit_code.replace(/_/g,'-')+'.png',Number(a.earned_level)];}));
+      if(hitResult&&hitResult.error)console.warn('How It Hits levels unavailable',hitResult.error);
       const stateResult=results[12];
       const stateCollection=stateResult&&!stateResult.error?stateResult.data:null;
       const stateReady=!!(stateCollection&&stateCollection.status==='verified'&&
@@ -4985,6 +5064,21 @@ document.addEventListener('click',function(event){
         bubble.style.cssText='position:absolute;top:-4px;right:-4px;z-index:60;min-width:32px;height:32px;padding:0 7px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#9b7837;border:1px solid #edce84;color:#fff;font:700 13px/1 Josefin Sans,Arial,sans-serif;box-shadow:0 2px 6px #0008;pointer-events:none;';
         target.appendChild(bubble);
       }
+      // How It Hits uses the State badge's Roman numeral bubble on its own card style.
+      function paintHitLevelBubble(doc,card,level){
+        card.querySelectorAll('.pj-hit-level-bubble').forEach(function(b){b.remove();});
+        if(!Number.isSafeInteger(level)||level<1)return;
+        const target=card.querySelector('.timeslot-img-wrap');
+        if(!target)return;
+        const bubble=doc.createElement('span');
+        bubble.className='pj-hit-level-bubble';
+        bubble.textContent=level<=3999?stateLevelRoman(level):String(level);
+        bubble.setAttribute('role','img');
+        bubble.setAttribute('aria-label','How It Hits level '+String(level));
+        bubble.title='Level '+String(level);
+        bubble.style.cssText='position:absolute;top:-4px;right:-4px;z-index:60;min-width:32px;height:32px;padding:0 7px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#9b7837;border:1px solid #edce84;color:#fff;font:700 13px/1 Josefin Sans,Arial,sans-serif;box-shadow:0 2px 6px #0008;pointer-events:none;';
+        target.appendChild(bubble);
+      }
       function paint(){
         const doc=depotFrame&&depotFrame.contentDocument;
         if(!doc||!doc.body){stateNote.textContent='Badge display unavailable.';return;}
@@ -5059,6 +5153,19 @@ document.addEventListener('click',function(event){
             paintStateLevelBubble(doc,card,level);
             const unlockHint=card.querySelector('.depot-unlock');
             if(unlockHint)unlockHint.hidden=level>0;
+          }
+          if(sectionId==='how-it-hits'){
+            const level=hitLevels.get(asset)||0;
+            card.classList.toggle('unearned',level<1);
+            if(level>0)card.removeAttribute('aria-disabled');
+            else card.setAttribute('aria-disabled','true');
+            paintHitLevelBubble(doc,card,level);
+            // srcdoc has a production base URL; load this art from the actual host page.
+            if(img&&asset){
+              const src=new URL('assets/badges/how-it-hits/'+asset,window.location.href).href;
+              // Clear the dimming left behind if the first address had no picture.
+              if(img.getAttribute('src')!==src){img.style.opacity='';img.setAttribute('src',src);}
+            }
           }
           if(sectionId==='shop-oround-the-clock'){
             const windowByAsset={
@@ -5389,6 +5496,8 @@ document.addEventListener('click',function(event){
       function paintWhenDepotReady(){
         const doc=depotFrame&&depotFrame.contentDocument;
         if(!doc || !doc.querySelector('#states .coin-flip-card'))return;
+        // Cards may still be arriving; painting now would leave late ones in showroom state.
+        if(doc.readyState==='loading'){doc.addEventListener('DOMContentLoaded',paintWhenDepotReady,{once:true});return;}
         if(depotFrame)depotFrame.removeEventListener('load',paintWhenDepotReady);
         paint();
       }
