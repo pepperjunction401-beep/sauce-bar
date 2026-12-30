@@ -2400,44 +2400,6 @@
     <button type="button" id="bartender-gate-skip"><span style="font-size:16px;line-height:1;">&#9193;</span> Skip</button>
   </div>
 
-  <!-- ═══ BARTENDER ════════════════════════════════════════════ -->
-  <section class="bartender-section ivory-section">
-    <div class="container">
-      <div class="menu-ribbon reveal"><span>Your Host</span></div>
-      <div class="bartender-inner">
-
-        <div class="bartender-chat reveal">
-          <div class="chat-window">
-            <div class="chat-messages" id="chat-messages">
-              <div class="chat-msg bartender">
-                <div class="chat-avatar">PJ</div>
-                <div class="chat-bubble">Welcome to Pepper Junction. Ask me any general questions about Pepper Junction: Hours, location, history...etc.</div>
-              </div>
-            </div>
-            <div class="chat-thinking" id="chat-thinking">The bartender is thinking...</div>
-            <div class="chat-input-row">
-              <input
-                class="chat-input"
-                id="chat-input"
-                type="text"
-                placeholder="Ask about the brand, hours, events..."
-                maxlength="300"
-              />
-              <button class="chat-send" id="chat-send">Send</button>
-            </div>
-          </div>
-
-          <img
-            src="assets/bartender-sign.png"
-            alt="The Bartender — Ask me anything about Pepper Junction"
-            style="width:100%;height:auto;display:block;"
-          />
-        </div>
-
-      </div>
-    </div>
-  </section>
-
   <!-- ═══ CATEGORIES ═══════════════════════════════════════════ -->
   <section class="categories-section ivory-section" id="categories">
     <div class="container">
@@ -2585,7 +2547,6 @@
   </footer>
 
   <!-- ═══ SCRIPTS ══════════════════════════════════════════════ -->
-  <script src="docs/brand/PJ_BRAND_DATA.js"></script>
   <script>
   (function () {
 
@@ -2600,62 +2561,6 @@
       });
     }, { threshold: 0.12 });
     revealEls.forEach(function (el) { observer.observe(el); });
-
-    /* ── BARTENDER CHAT ── */
-    const messagesEl  = document.getElementById('chat-messages');
-    const inputEl     = document.getElementById('chat-input');
-    const sendBtn     = document.getElementById('chat-send');
-    const thinkingEl  = document.getElementById('chat-thinking');
-
-    // Match questions against approved local answers. No AI service required.
-    function findAnswer(question) {
-      const q = question.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ').trim();
-      const bank = window.PJ_HOST_ANSWERS || {};
-      let best = null, score = 0;
-      Object.keys(bank).forEach(function (key) {
-        const entry = bank[key];
-        entry.terms.forEach(function (term) {
-          const t = term.toLowerCase();
-          const whole = new RegExp('(?:^|\\s)' + t.replace(/[.*+?^$\{\}()|[\]\\]/g, '\\$&') + '(?:$|\\s)');
-          if (whole.test(q)) {
-            const points = t.length;
-            if (points > score) { score = points; best = entry.answer; }
-          }
-        });
-      });
-      return best || "I can help with Pepper Junction's hours, location, story, products, events, shipping and returns. Try asking about one of those topics, or contact us directly for something else.";
-    }
-
-    let history = [];
-
-    function addMessage(role, text) {
-      const wrap = document.createElement('div');
-      wrap.className = 'chat-msg ' + (role === 'bartender' ? 'bartender' : 'user');
-      const avatar = document.createElement('div');
-      avatar.className = 'chat-avatar';
-      avatar.textContent = role === 'bartender' ? 'PJ' : 'You';
-      const bubble = document.createElement('div');
-      bubble.className = 'chat-bubble';
-      bubble.textContent = text;
-      wrap.appendChild(avatar);
-      wrap.appendChild(bubble);
-      messagesEl.appendChild(wrap);
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-    }
-
-    function sendMessage() {
-      const question = inputEl.value.trim();
-      if (!question) return;
-      inputEl.value = '';
-      addMessage('user', question);
-      addMessage('bartender', findAnswer(question));
-    }
-
-    sendBtn.addEventListener('click', sendMessage);
-    inputEl.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') sendMessage();
-    });
-
   })();
   </script>
 
