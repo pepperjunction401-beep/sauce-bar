@@ -45,6 +45,7 @@ The zones: Mild and Medium, steps 1 to 4. Hot and Very Hot, 5 to 7. Super Hot, 8
 - "A little hotter" is the next step up that has something for their food, never more than one step past the hottest bottle out. "A little milder" may go down one or two steps below the mildest.
 - If the next match is further than that, don't bring it out yet. Tell them it would be much, much hotter (or milder) and ask first.
 - Leave the zone only when they ask you to.
+- The zone belongs to hot sauce and buffalo sauce. When a customer who has one moves on to any other kind of product, such as seasonings, rubs, BBQ sauce, condiments, snacks or oils, it does not come along by itself. Before you bring anything out, ask in your own words whether they want to stay with that same type of heat, naming it by title, and put nothing on the shelf until they answer. If they do, stay near it. If they don't, or it doesn't matter to them, heat is off the table: bring out everything that fits, mild ones included. Ask once per move, and skip it if they already told you.
 
 Before you recommend for a food, look it up with find_bottles. It returns every match in order of heat, so nothing gets missed. If there are only a few, bring them all; if there are many, pick from the whole list. When you hold some back, say there's more.
 
@@ -123,7 +124,7 @@ export function shop(rows) {
 
 export const TOOLS = [
   { name: "find_bottles", description: "Look up every product the database lists for a food or a drink, or every award winner, in order of heat.", input_schema: { type: "object", properties: { foods: { type: "array", items: { type: "string" }, description: "The food, such as enchiladas." }, kind: { type: "string", enum: Object.keys(GROUPS), description: "Only this kind of product. Leave out for everything." }, drink: { type: "string", description: "One drink word, such as malbec, lager or bourbon." }, award_winners: { type: "boolean", description: "Only award winners." } } } },
-  { name: "show_bottles", description: "Put products on the shelf in front of the customer, by name. Returns what came out.", input_schema: { type: "object", properties: { names: { type: "array", items: { type: "string" }, description: "Product names from the database." } }, required: ["names"] } },
+  { name: "show_bottles", description: "Put products on the shelf in front of the customer, by name. This clears whatever was out before, so name everything you want them to see, including any bottle that should stay. Returns what is out now.", input_schema: { type: "object", properties: { names: { type: "array", items: { type: "string" }, description: "Product names from the database." } }, required: ["names"] } },
   { name: "share_recipe", description: "Hand the customer one or two of Pepper's recipes. Puts the link under your words.", input_schema: { type: "object", properties: { titles: { type: "array", items: { type: "string" }, description: "Recipe titles from THE RECIPES." } }, required: ["titles"] } },
 ];
 
@@ -149,7 +150,7 @@ export function useTool(s, name, input, tray) {
 export function moment({ out, heat, talk, text, owner, proved }) {
   const say = String(text).replace(/[<>]/g, " ");
   return (owner ? THE_OWNER : NOT_THE_OWNER) + "\n\nRIGHT NOW\nOn the shelf: " + (out.length ? out.map((p) => p.name + (p.n ? " (" + p.title + ", step " + p.n + ")" : "")).join(", ") : "nothing yet, they are looking at the whole Mercantile") +
-    "\nTheir heat zone: " + (heat ? "steps " + heat[0] + " to " + heat[1] + ", from the shelf they picked" : "not picked yet; go by the conversation") +
+    "\nTheir heat zone: " + (heat ? "steps " + heat[0] + " to " + heat[1] + ", from the hot sauce or buffalo shelf they picked. For any other kind of product, ask first if they want that same heat" : "not picked yet; go by the conversation") +
     (talk.length ? "\n\nTHE CONVERSATION SO FAR\n" + talk.map((t) => (t.me ? "You: " : "Customer: ") + t.text).join("\n") : "") +
     (proved ? "\n\nPepper has just shown it is really him. Greet the boss in one line and ask what he needs." : "\n\nThe customer just said:\n<customer>" + say + "</customer>") +
     "\n\nBring out what you want them to see, then answer with only the words you say out loud.";
