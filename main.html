@@ -2336,6 +2336,7 @@
 <link rel="stylesheet" href="assets/css/pj-merc-rotate.css"><!-- Mercantile "turn your phone" prompt, added 2026-12-17 -->
 <link rel="stylesheet" href="assets/css/pj-lucy-phone.css?v=20261221c"><!-- Lucy's phone on the bar, added 2026-12-18 -->
 <link rel="stylesheet" href="assets/css/pj-merc-back.css?v=20261222b"><!-- Mercantile Back buttons, added 2026-12-22 -->
+<link rel="stylesheet" href="assets/css/pj-fuzionist.css"><!-- The Fuzionist at the Mercantile (test link only), added 2026-12-31 -->
 </head>
 <body>
 
@@ -2935,6 +2936,8 @@ el('pj-merc-cabinet-hotspots').addEventListener('click',e=>{const b=e.target.clo
 el('pj-merc-cabinet-close').addEventListener('click',closeCabinet);
 el('pj-merc-return').addEventListener('click',backBottle);el('pj-merc-exit').addEventListener('click',closeShelf);
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(detail.classList.contains('is-visible'))backBottle();else if(shelf.classList.contains('is-visible'))closeShelf();else if(cabinet.classList.contains('is-visible'))closeCabinet()});
+/* Doorway for the Fuzionist (assets/js/pj-fuzionist.js), added 2026-12-31. Nothing above changes. */
+window.PJMerc={art,groups,show,openCabinet,openBottle,data:()=>data,from:b=>{trigger=b}};
 fetch('data/Database_Pepper_Junction.json').then(r=>{if(!r.ok)throw Error('Catalog unavailable');return r.json()}).then(rows=>{data=rows;populateCabinet();const params=new URLSearchParams(location.search);const indexText=params.get('pjMercShelf'),slug=params.get('pjMercBottle');if(indexText!==null&&slug&&/^\d+$/.test(indexText)){const i=Number(indexText);if(i<groups.length){const item=data.find(p=>p.slug===slug&&art[p.slug]&&groups[i][1](p));if(item){const triggerButton=document.querySelector('[data-pj-dept="'+i+'"]');openShelf(i,triggerButton);const bottle=Array.from(el('pj-merc-products').children).find(b=>b.dataset.pjMercSlug===slug);if(bottle)openBottle(item,bottle);const clean=new URL(location.href);clean.searchParams.delete('pjMercShelf');clean.searchParams.delete('pjMercBottle');history.replaceState(history.state,'',clean.href)}}}}).catch(e=>console.warn('Mercantile catalog unavailable',e));
 })();
 </script>
@@ -2944,5 +2947,6 @@ fetch('data/Database_Pepper_Junction.json').then(r=>{if(!r.ok)throw Error('Catal
 <script src="assets/js/pj-shelf-audio.js" defer></script><!-- Mercantile shelf audio, added 2026-12-13 -->
 <script src="assets/js/pj-merc-rotate.js" defer></script><!-- Mercantile "turn your phone" prompt, added 2026-12-17 -->
 <script src="assets/js/pj-lucy-phone.js?v=20261221c" defer></script><!-- Lucy's phone on the bar, added 2026-12-18 -->
+<script src="assets/js/pj-fuzionist.js" defer></script><!-- The Fuzionist at the Mercantile (test link only), added 2026-12-31 -->
 </body>
 </html>
