@@ -37,7 +37,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var cabinet = $('pj-merc-cabinet'), shelf = $('pj-merc-shelf'), detail = $('pj-merc-detail'), slots = $('pj-merc-products'), spots = $('pj-merc-spots'), caseSpots = $('pj-merc-cabinet-hotspots');
   if (!cabinet || !shelf || !detail || !slots || !spots || !caseSpots) return;
-  var fresh = function () { return { mode: 'hello', title: '', out: [], heat: null, talk: [], line: '', recipes: [], pass: null }; };
+  var fresh = function () { return { mode: 'hello', title: '', out: [], heat: null, talk: [], line: '', links: [], fresh: 0, given: [], pass: null }; };
   var S = fresh(), busy = null, where = '', restoring = false;
   var step = function (p) { return Number(p['Heat Level']) || 0; };
   var bySlug = function (s) { return M.data().find(function (p) { return p.slug === s && M.art[p.slug]; }); };
@@ -48,22 +48,29 @@
   var panel = document.createElement('section');
   panel.id = 'pj-fuz'; panel.hidden = true; panel.setAttribute('aria-label', 'The Fuzionist');
   panel.innerHTML = '<div class="pj-fuz-say" aria-live="polite"><b>The Fuzionist</b><p></p></div><div class="pj-fuz-recipes"></div><div class="pj-fuz-acts"></div>' +
-    '<form class="pj-fuz-ask" hidden><input autocomplete="off" enterkeyhint="go" maxlength="300" aria-label="Talk to the Fuzionist" placeholder="Tell me what you\u2019re after"><button type="submit" class="pj-fuz-gold">TELL HIM</button></form>';
+    '<form class="pj-fuz-ask" hidden><input autocomplete="off" enterkeyhint="go" maxlength="300" aria-label="Talk to the Fuzionist" placeholder="Tell me what you\u2019re after"><button type="submit" class="pj-fuz-gold">TELL HIM</button></form><div class="pj-fuz-recipes pj-fuz-older"></div>';
   var call = document.createElement('button');
   call.id = 'pj-fuz-call'; call.type = 'button'; call.className = 'pj-fuz-gold pj-fuz-wine'; call.hidden = true; call.textContent = 'CONSULT';
   document.body.append(panel, call);
-  var bubble = panel.querySelector('.pj-fuz-say'), line = bubble.querySelector('p'), notes = panel.querySelector('.pj-fuz-recipes'), acts = panel.querySelector('.pj-fuz-acts'), form = panel.querySelector('form'), input = form.querySelector('input');
+  var bubble = panel.querySelector('.pj-fuz-say'), line = bubble.querySelector('p'), notes = panel.querySelector('.pj-fuz-recipes'), older = panel.querySelector('.pj-fuz-older'), acts = panel.querySelector('.pj-fuz-acts'), form = panel.querySelector('form'), input = form.querySelector('input');
 
   function say() {
     S.line = Array.prototype.filter.call(arguments, Boolean).join(' ');
-    line.textContent = S.line; hand([]); panel.scrollTop = 0; save();
+    line.textContent = S.line; panel.scrollTop = 0; save();
   }
+  /* Every link he hands over stays until the visit ends: the newest above the text box, earlier ones below it. */
   function hand(list) {
-    S.recipes = list;
-    notes.replaceChildren.apply(notes, list.filter(function (r) { return /^https:\/\/recipekeeperonline\.com\//.test(r.url); }).map(function (r) {
+    list = list.filter(function (r) { return r.store ? /^https?:\/\//.test(r.url) : /^https:\/\/recipekeeperonline\.com\//.test(r.url); });
+    if (!list.length) return;
+    S.links = list.concat(S.links.filter(function (o) { return !list.some(function (n) { return n.url === o.url; }); }));
+    S.fresh = list.length; links(); save();
+  }
+  function links() {
+    var all = S.links.map(function (r) {
       var a = document.createElement('a'), s = document.createElement('small');
-      a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'pj-fuz-recipe'; s.textContent = 'From Pepper\u2019s recipes'; a.append(s, r.title); return a;
-    }));
+      a.href = r.url; a.target = '_blank'; a.rel = 'noopener nofollow'; a.className = 'pj-fuz-recipe'; s.textContent = r.store ? 'Nearby store. Call ahead.' : 'From Pepper\u2019s recipes'; a.append(s, r.title); return a;
+    });
+    notes.replaceChildren.apply(notes, all.slice(0, S.fresh)); older.replaceChildren.apply(older, all.slice(S.fresh));
   }
   function buttons(list) {
     acts.replaceChildren.apply(acts, list.map(function (x) { var b = document.createElement('button'); b.type = 'button'; b.className = 'pj-fuz-gold' + (x[2] ? ' pj-fuz-wine' : ''); b.textContent = x[0]; b.addEventListener('click', x[1]); return b; }));
@@ -81,7 +88,7 @@
     caseSpots.classList.toggle('pj-fuz-pick', now === 'case' && S.mode === 'consult');
     if (now === where) return;
     var was = where; where = now;
-    if (!now) { hush(); S = fresh(); line.textContent = ''; hand([]); buttons([]); save(); return; }  // he left the Mercantile: next visit starts clean
+    if (!now) { hush(); S = fresh(); line.textContent = ''; links(); buttons([]); save(); return; }  // he left the Mercantile: next visit starts clean
     if (now === 'case' && !restoring) {
       if (!was && S.mode === 'hello') hello();
       else if (was === 'shelf' && S.mode === 'consult') { hush(); S.out = []; S.title = ''; say(ASK); }
@@ -135,7 +142,7 @@
   function tell(text) {
     hush();
     var me = busy = new AbortController(), late = setTimeout(function () { me.abort('late'); }, 50000);
-    var send = { text: text, talk: S.talk.slice(-8), out: S.out, heat: S.heat, pass: S.pass };
+    var send = { text: text, talk: S.talk.slice(-40), given: S.given, out: S.out, heat: S.heat, pass: S.pass };
     say('Hmm\u2026'); bubble.classList.add('is-thinking');
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store', credentials: 'omit', signal: me.signal, body: JSON.stringify(send) })
       .then(function (r) { return r.json(); })
@@ -145,8 +152,10 @@
         if ('pass' in r) S.pass = r.pass;
         var set = 'shelf' in r;                                   // a real answer, not a set line
         if (set && r.shelf) { var items = r.shelf.map(bySlug).filter(Boolean); if (items.length) { var k = Array.from(new Set(items.map(function (p) { return p.Category; }))); draw(k.length === 1 ? KINDS[k[0]] : 'THE FUZIONIST\u2019S PICKS', items); } }
-        if (set && !r.forget) S.talk = S.talk.concat({ me: false, text: text }, { me: true, text: r.say }).slice(-8);
-        say(r.say); if (r.recipes && r.recipes.length) { hand(r.recipes); save(); }
+        if (set && !r.forget) S.talk = S.talk.concat({ me: false, text: text }, { me: true, text: r.say }).slice(-40);   // the last 20 back-and-forths
+        say(r.say);
+        (r.recipes || []).forEach(function (x) { if (S.given.indexOf(x.title) < 0) S.given.push(x.title); });
+        hand((r.recipes || []).map(function (x) { return { title: x.title, url: x.url }; }).concat((r.stores || []).map(function (x) { return { title: x.title, url: x.url, store: true }; })));
       })
       .catch(function (e) { if (busy !== me) return; console.warn('Fuzionist', e); say(LOST); })
       .finally(function () { clearTimeout(late); if (busy === me) { busy = null; bubble.classList.remove('is-thinking'); } });
@@ -177,10 +186,10 @@
       if (!M.data().length || !open(detail)) return;
       clearInterval(wait);
       Object.keys(S).forEach(function (k) { if (k in kept) S[k] = kept[k]; });
-      var l = S.line, r = S.recipes || [], items = S.out.map(bySlug).filter(Boolean);
+      var l = S.line, items = S.out.map(bySlug).filter(Boolean);
       M.from(caseSpots.querySelector('[data-pj-cabinet-dept]'));
       if (S.mode === 'consult' && items.length) draw(S.title, items);
-      say(l); hand(r); look(); save(); restoring = false;
+      say(l); links(); look(); save(); restoring = false;
     }, 100);
   }
   look();
