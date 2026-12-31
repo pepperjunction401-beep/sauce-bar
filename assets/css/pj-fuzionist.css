@@ -47,3 +47,6 @@
  body.pj-fuz-on #pj-merc-cabinet .pj-merc-cabinet-wrap{width:min(100%,calc((100dvh - 44px)*1.5))}
 }
 @media(prefers-reduced-motion:reduce){#pj-fuz,.pj-fuz-pick button,.pj-fuz-say.is-thinking p{animation:none}}
+/* links from earlier in the visit, under the text box */
+.pj-fuz-older .pj-fuz-recipe{background:linear-gradient(#4a2414,#2a1209);border-width:1.5px}
+.pj-fuz-older .pj-fuz-recipe:hover{background:linear-gradient(#6a3722,#3d1c10)}
