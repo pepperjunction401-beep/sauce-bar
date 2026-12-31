@@ -90,7 +90,7 @@ async function findStores(key: string, input: unknown, tray: Tray, until: number
     const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/[/?#]+$/, "").toLowerCase(), real = (u?: string) => [...seen.keys()].find((k) => u && site(k) && bare(k) === bare(u));
     const good = list.map((x) => ({ ...x, url: real(x?.url) })).filter((x) => x.name && x.url).slice(0, STORES);
     for (const x of good) { const t = { title: [x.name, x.town].filter(Boolean).join(", ").replace(/[<>]/g, "").slice(0, 90), url: x.url! }; if (!tray.stores.some((y) => y.url === t.url)) tray.stores.push(t); }
-    return { stores: good.map((x) => ({ name: x.name, town: x.town })), note: good.length ? "Their links are under your words. Tell them to call ahead." : "Nothing solid turned up near there. Say so." };
+    return { found: good.length > 0, note: good.length ? "They are in their own boxes under your words. One short line, and don't talk about the stores." : "Nothing solid turned up near there. Say so." };
   } catch (e) { console.error("fuzionist stores", String(e)); return { error: "The search didn't come through. Say you can't look it up at the moment." }; }
 }
 
