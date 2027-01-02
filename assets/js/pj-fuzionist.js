@@ -68,7 +68,7 @@
   function links() {
     var all = S.links.map(function (r) {
       var a = document.createElement('a'), s = document.createElement('small');
-      a.href = r.url; a.target = '_blank'; a.rel = 'noopener nofollow'; a.className = 'pj-fuz-recipe'; s.textContent = r.store ? 'Nearby store. Call ahead.' : 'From Pepper\u2019s recipes'; a.append(s, r.title); return a;
+      a.href = r.url; a.target = '_blank'; a.rel = 'noopener nofollow'; a.className = 'pj-fuz-recipe'; s.textContent = r.store ? 'Nearby store. Search the site for availability.' : 'From Pepper\u2019s recipes'; a.append(s, r.title); return a;
     });
     notes.replaceChildren.apply(notes, all.slice(0, S.fresh)); older.replaceChildren.apply(older, all.slice(S.fresh));
   }
