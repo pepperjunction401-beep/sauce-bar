@@ -99,7 +99,7 @@ async function think(s: ReturnType<typeof shop>, question: string, tray: Tray) {
   if (!key) throw new Error("no key");
   const messages: { role: string; content: unknown }[] = [{ role: "user", content: question }];
   const until = Date.now() + WAIT, used = { in: 0, out: 0, kept: 0 };
-  let blank = false;
+  let blank = 0;
   for (let round = 0; round < MAX_ROUNDS; round++) {
     const res = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST", signal: AbortSignal.timeout(Math.max(1000, until - Date.now())),
@@ -114,9 +114,14 @@ async function think(s: ReturnType<typeof shop>, question: string, tray: Tray) {
       const words = blocks.filter((b) => b.type === "text").map((b) => b.text).join(" ").replace(/\*\*?|__|^#+ /gm, "").replace(/[ \t]+/g, " ").trim();
       if (!words) {                                             // now and then nothing comes back: ask once more before giving up
         console.warn("fuzionist blank", data.stop_reason, blocks.map((b) => b.type).join());
-        if (blank || round === MAX_ROUNDS - 1) throw new Error("empty");
-        blank = true;
-        if (blocks.length) messages.push({ role: "assistant", content: blocks }, { role: "user", content: "Say your answer to the customer now, out loud." });
+        if (++blank > 3) throw new Error("empty");
+        const nudge = { type: "text", text: "Say your answer to the customer now, out loud." };
+        if (blocks.length) messages.push({ role: "assistant", content: blocks }, { role: "user", content: [nudge] });
+        else if (blank === 1) {                                 // nothing at all came back: add the nudge to what he was last told
+          const last = messages[messages.length - 1];
+          last.content = (typeof last.content === "string" ? [{ type: "text", text: last.content }] : last.content as unknown[]).concat(nudge);
+        }
+        round--;                                                // a blank doesn't use up one of his look-ups
         continue;
       }
       return { words, model: data.model, used, rounds: round + 1 };
