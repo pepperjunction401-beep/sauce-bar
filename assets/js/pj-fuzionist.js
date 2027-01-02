@@ -47,7 +47,7 @@
   /* ---- his panel ---- */
   var panel = document.createElement('section');
   panel.id = 'pj-fuz'; panel.hidden = true; panel.setAttribute('aria-label', 'The Fuzionist');
-  panel.innerHTML = '<div class="pj-fuz-say" aria-live="polite"><b>The Fuzionist</b><p></p></div><div class="pj-fuz-recipes"></div><div class="pj-fuz-acts"></div>' +
+  panel.innerHTML = '<div class="pj-fuz-say" aria-live="polite"><b>The Fuzionist</b><small>Your AI Fuzionist</small><p></p></div><div class="pj-fuz-recipes"></div><div class="pj-fuz-acts"></div>' +
     '<form class="pj-fuz-ask" hidden><input autocomplete="off" enterkeyhint="go" maxlength="300" aria-label="Talk to the Fuzionist" placeholder="Tell me what you\u2019re after"><button type="submit" class="pj-fuz-gold">TELL HIM</button></form><div class="pj-fuz-recipes pj-fuz-older"></div>';
   var call = document.createElement('button');
   call.id = 'pj-fuz-call'; call.type = 'button'; call.className = 'pj-fuz-gold pj-fuz-wine'; call.hidden = true; call.textContent = 'CONSULT';
@@ -68,7 +68,7 @@
   function links() {
     var all = S.links.map(function (r) {
       var a = document.createElement('a'), s = document.createElement('small');
-      a.href = r.url; a.target = '_blank'; a.rel = 'noopener nofollow'; a.className = 'pj-fuz-recipe'; s.textContent = r.store ? 'Nearby store. Search the site for availability.' : 'From Pepper\u2019s recipes'; a.append(s, r.title); return a;
+      a.href = r.url; a.target = '_blank'; a.rel = 'noopener nofollow'; a.className = 'pj-fuz-recipe'; s.textContent = r.store ? (/^https:\/\/www\.google\.com\/maps\//.test(r.url) ? 'Nearby stores on Google' : 'Nearby store. Search the site for availability.') : 'From Pepper\u2019s recipes'; a.append(s, r.title); return a;
     });
     notes.replaceChildren.apply(notes, all.slice(0, S.fresh)); older.replaceChildren.apply(older, all.slice(S.fresh));
   }
