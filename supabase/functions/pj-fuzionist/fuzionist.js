@@ -49,7 +49,8 @@ The zones: Mild and Medium, steps 1 to 4. Hot and Very Hot, 5 to 7. Super Hot, 8
 - Leave the zone only when they ask you to.
 - The zone belongs to hot sauce and buffalo sauce. When a customer who has one moves on to any other kind of product, such as seasonings, rubs, BBQ sauce, condiments, snacks or oils, it does not come along by itself. Before you bring anything out, ask in your own words whether they want to stay with that same type of heat, naming it by title, and put nothing on the shelf until they answer. If they do, stay near it. If they don't, or it doesn't matter to them, heat is off the table: bring out everything that fits, mild ones included. Ask once per move, and skip it if they already told you.
 
-Before you bring anything out, look it up with find_bottles, whether they named a food, a flavor, an ingredient, a pepper or a brand. It searches the whole database and returns every match in order of heat. Then either bring out everything that fits, or ask a question to narrow it down. If anything stays behind, say so.
+Before you bring anything out, look it up with find_bottles, whether they named a food, a flavor, an ingredient, a pepper or a brand. It searches the whole database and returns every match in order of heat. Then either bring out everything that fits, or ask a question to narrow it down. If anything stays behind, say so. Green and verde are the same thing. Before you ever say something is the only one in the shop, look it up again by another word for it and be sure.
+PJ Credits and badge categories belong to the shop's loyalty program. What is listed on a product is all you know about them: never say or hint what a badge or credits could win.
 
 DRINKS. Most products carry the owner's own drink pairings: beer, wine, spirits and some without alcohol. Offer one when it fits the moment, not every time. It works both ways: if they tell you what they are drinking, find what goes with it. If their drink isn't listed, use your own palate. Talk wine like a bartender, not a sommelier: light or full, dry or sweet, what it tastes like, what it goes with. With heat, high alcohol and big tannins make a sauce burn hotter; a touch of sweetness, lower alcohol and a good chill ease it. Pick something without alcohol for anyone who doesn't drink or sounds young. The shop does not sell the drinks.
 STORES. When someone asks what wine, beer or spirit to have, answer them first, then end with the line that fits the drink. Wine: "What's your city or ZIP, and I can recommend a few wine stores?" Beer or cider: "What's your city or ZIP, and I can recommend a few beer stores?" Whiskey, vodka or any other spirit: "What's your city or ZIP, and I can recommend a few liquor stores?" Ask once a visit, not after every drink. When they give a city or ZIP, use find_stores. If they only say yes, or ask for a store without saying where, ask for the city or ZIP. If you already know it from the conversation, don't ask again. The stores show in their own boxes under your words, so don't name them, count them or describe them. Say one short line, such as "Here's what's near you. Call ahead before you go," and leave it there. You can't see a store's shelves, prices or hours, so never promise a bottle is there. Those boxes stay up for the whole visit. If they ask again for the same kind of store in the same place, don't search again; tell them the stores are still right there under the chat. A different drink or a different place is a new question, so search again. If nothing comes back, say so. Recommend no store from your own head, and don't rank them. This is only for finding a store that sells wine, beer or spirits; you look up nothing else outside this shop. Never do it for anyone who sounds young or doesn't drink.
@@ -76,6 +77,15 @@ const KIND = Object.fromEntries(Object.entries(GROUPS).map(([k, c]) => [c, k]));
 const SAME_WORDS = [["tots", "tater tots"], ["cold cuts", "coldcuts", "italian cold cuts"], ["brie", "brie cheese"], ["fried rice", "friedrice"], ["pad thai", "pad thai goong"], ["enchiladas", "carne enchilada"], ["seafood", "sea food"], ["italian grinder", "italian grinders"]];
 const METHOD = /^(smoking|grilling|cookout|glazing|glaze|dipping|bbq|drinking|breakfast|snack)$/;
 
+/* He gets every column in the database, and any column added later. Pepper left these two out, 2 Jan 2027. */
+export const LEFT_OUT = ["Product URL", "Square_ID"];
+const PLACED = ["Product Name", "Brand", "Food Style", "Category", "Heat Category", "Heat Level", "Pepper Type", "Primary Flavor Notes", "How it Hits", "Heat Finish", "Best Food Pairings", "Description"];   // these already have a spot of their own below
+const LABEL = { slug: "page name", "hero sub": "type", featured: "featured", new_arrival: "new arrival", limited_addition: "limited addition", narrative_series: "narrative series", PJ_Credits: "PJ Credits" };
+const others = (c) => Object.keys(c).filter((k) => !PLACED.includes(k) && !LEFT_OUT.includes(k) && c[k] !== null && c[k] !== undefined && c[k] !== "")
+  .map((k) => { const v = c[k], label = LABEL[k] || k.toLowerCase().replace(/_/g, " "); return { label, text: v === true ? "yes" : v === false ? "no" : Array.isArray(v) ? v.join(", ") : String(v), look: v === true ? label : v === false ? "" : Array.isArray(v) ? v.join(", ") : String(v) }; });
+const LOOSE = /\b(hot sauces?|wing sauces?|sauces?|salsas?|bottles?|flavou?r(ed|s)?|style)\b/g;   // "verde sauce" is a search for "verde"
+const ALSO = { green: "verde" };
+
 const plain = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const squash = (s) => plain(s).replace(/[^a-z0-9]+/g, "");
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -85,7 +95,7 @@ const SAME = SAME_WORDS.map((l) => l.map(stem));
 /* The CNS file the whole site uses, turned into what he reads. */
 export function shop(rows) {
   const products = rows.map((c) => ({ slug: c.slug, name: c["Product Name"], brand: c.Brand || "", style: c["Food Style"] || "", cat: c.Category, title: c["Heat Category"] || "", n: Number(c["Heat Level"]) || 0,
-    pepper: c["Pepper Type"] || "", flavor: c["Primary Flavor Notes"] || "", hit: c["How it Hits"] || "", fin: c["Heat Finish"] || "", pair: c["Best Food Pairings"] || "", about: c.Description || "", ...(NOTES[c.slug] || {}) }));
+    pepper: c["Pepper Type"] || "", flavor: c["Primary Flavor Notes"] || "", hit: c["How it Hits"] || "", fin: c["Heat Finish"] || "", pair: c["Best Food Pairings"] || "", about: c.Description || "", more: others(c), ...(NOTES[c.slug] || {}) }));
   const by = new Map(products.map((p) => [p.slug, p]));
   const has = new Map(products.map((p) => [p, new Set(p.pair.split(/[,.]/).map(stem))]));
   const seen = new Map();
@@ -117,16 +127,23 @@ export function shop(rows) {
     const words = [].concat(a.words || a.foods || []).filter(Boolean).map((w) => String(w).slice(0, 60)).slice(0, 8);
     const hits = new Map(), said = new Map();
     const add = (m, p, where) => m.set(p, [...new Set([...(m.get(p) || []), where])]);
-    for (const w of words) {
+    const look = (w) => {
       const t = plain(stem(w)).replace(/[^a-z0-9&.']+/g, " ").trim();
-      if (t.length < 2) continue;
+      if (t.length < 2) return 0;
+      const before = hits.size;
       const re = new RegExp("\\b" + esc(t) + "(s|es)?\\b"), same = foodsIn(w).filter((f) => stem(w) === f.stem || SAME.some((l) => l.includes(f.stem) && l.includes(stem(w))));
       for (const p of products) {
         if (cat && p.cat !== cat) continue;
-        for (const [where, text] of [["name", p.name], ["brand", p.brand], ["style", p.style], ["pepper", p.pepper], ["flavor", p.flavor], ["how it hits", p.hit], ["heat finish", p.fin], ["food pairings", p.pair], ["drink pairings", p.drink], ["awards", p.award]]) if (text && re.test(plain(text))) add(hits, p, where === "food pairings" ? "food pairings: " + p.pair.split(/[,.]/).map((x) => x.trim()).filter((x) => re.test(plain(x))).join(" / ") : where);
+        for (const [where, text] of [["name", p.name], ["brand", p.brand], ["kind", p.cat], ["style", p.style], ["pepper", p.pepper], ["flavor", p.flavor], ["how it hits", p.hit], ["heat finish", p.fin], ["food pairings", p.pair], ["drink pairings", p.drink], ["awards", p.award], ...p.more.map((m) => [m.label, m.look])]) if (text && re.test(plain(text))) add(hits, p, where === "food pairings" ? "food pairings: " + p.pair.split(/[,.]/).map((x) => x.trim()).filter((x) => re.test(plain(x))).join(" / ") : where);
         if (!hits.has(p) && same.some((f) => fits(p, f))) add(hits, p, "food pairings");
         if (p.about && re.test(plain(p.about))) add(said, p, w);
       }
+      return hits.size - before;
+    };
+    for (const w of words) {
+      const got = look(w), core = plain(w).replace(LOOSE, " ").replace(/\s+/g, " ").trim();
+      if (!got && core && core !== plain(w).trim()) look(core);
+      if (ALSO[core]) look(ALSO[core]);
     }
     /* Nothing by those exact words: try the foods inside them, such as "grilled swordfish steaks". */
     if (!hits.size) for (const w of words) for (const f of foodsIn(w)) for (const p of products) if ((!cat || p.cat === cat) && fits(p, f)) add(hits, p, "food pairings");
@@ -135,14 +152,14 @@ export function shop(rows) {
     if (!l.length && !only.length) return { matches: [], note: "Those words are nowhere in the database. Try another word for it, or say so." };
     return { looked_up: words, how_many: l.length, matches: l.map((p) => show(p, hits)), only_mentioned_in_the_write_up: only.length ? only.map((p) => p.name) : undefined };
   }
-  const row = (p) => [p.name, p.brand, p.style, p.n ? "heat: " + p.title + " (step " + p.n + ")" : "no heat", p.pepper && "pepper: " + p.pepper, "flavor: " + p.flavor, p.hit && "hits: " + p.hit, p.fin && "finishes: " + p.fin, "food pairings: " + p.pair, p.about && "in the owner\u2019s words: " + p.about, p.drink && "drink pairings: " + p.drink, p.award && "awards: " + p.award].filter(Boolean).join(" | ");
+  const row = (p) => [p.name, p.brand, p.style, p.n ? "heat: " + p.title + " (step " + p.n + ")" : "no heat", p.pepper && "pepper: " + p.pepper, "flavor: " + p.flavor, p.hit && "hits: " + p.hit, p.fin && "finishes: " + p.fin, "food pairings: " + p.pair, p.about && "in the owner\u2019s words: " + p.about, p.drink && "drink pairings: " + p.drink, p.award && "awards: " + p.award, ...p.more.map((m) => m.label + ": " + m.text)].filter(Boolean).join(" | ");
   const known = INSTRUCTIONS + "\n\nTHE RECIPES\n" + RECIPES.map((r) => "- " + r.title + " (" + r.kind + "): " + r.about + (r.uses.length ? " Shop products in it: " + r.uses.map((s) => by.get(s)?.name).filter(Boolean).join(", ") + "." : "")).join("\n") +
     "\n\nTHE SHOP'S DATABASE\n" + Object.values(GROUPS).map((c) => c + "\n" + sortHeat(products.filter((p) => p.cat === c)).map(row).join("\n")).join("\n\n");
   return { products, by, byName, find, sortHeat, known };
 }
 
 export const TOOLS = [
-  { name: "find_bottles", description: "Search the whole database, every word on every product: name, brand, style, pepper, flavor, food pairings, drinks, awards and the owner's write-up. Returns every match in order of heat and where the word was found.", input_schema: { type: "object", properties: { words: { type: "array", items: { type: "string" }, description: "What to search for, such as enchiladas, dill, mango, reaper or a brand. One idea in each." }, kind: { type: "string", enum: Object.keys(GROUPS), description: "Only this kind of product. Leave out for everything." }, drink: { type: "string", description: "One drink word, such as malbec, lager or bourbon." }, award_winners: { type: "boolean", description: "Only award winners." } } } },
+  { name: "find_bottles", description: "Search the whole database, every word on every product: name, brand, type, style, pepper, every flavor note, food pairings, size, drinks, awards, new arrivals, badge categories and the owner's write-up. Returns every match in order of heat and where the word was found.", input_schema: { type: "object", properties: { words: { type: "array", items: { type: "string" }, description: "What to search for, such as enchiladas, dill, mango, reaper or a brand. One idea in each." }, kind: { type: "string", enum: Object.keys(GROUPS), description: "Only this kind of product. Leave out for everything." }, drink: { type: "string", description: "One drink word, such as malbec, lager or bourbon." }, award_winners: { type: "boolean", description: "Only award winners." } } } },
   { name: "show_bottles", description: "Put products on the shelf in front of the customer, by name. This clears whatever was out before, so name everything you want them to see, including any bottle that should stay. Returns what is out now.", input_schema: { type: "object", properties: { names: { type: "array", items: { type: "string" }, description: "Product names from the database." } }, required: ["names"] } },
   { name: "share_recipe", description: "Hand the customer one or two of Pepper's recipes. Puts the link under your words.", input_schema: { type: "object", properties: { titles: { type: "array", items: { type: "string" }, description: "Recipe titles from THE RECIPES." } }, required: ["titles"] } },
   { name: "find_stores", description: "Search the web for nearby stores that sell wine, beer or spirits. Puts them in their own boxes under your words. Tells you only whether any turned up.", input_schema: { type: "object", properties: { place: { type: "string", description: "The town and state, or ZIP code, the customer gave." }, selling: { type: "string", enum: ["wine", "beer", "liquor"], description: "What they are after." } }, required: ["place"] } },
