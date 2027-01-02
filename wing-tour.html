@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Pepper Junction — Wing Line</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/css/pj-wing-tour.css">
+</head>
+<body>
+<header class="bar">
+ <a class="brand" href="owner-dashboard.html" aria-label="Back to the Owner Control Room">‹</a>
+ <div class="title"><h1>The Wing Line</h1><p id="count" role="status" aria-live="polite">Checking your ticket…</p></div>
+ <button id="toggle" type="button" aria-pressed="false" hidden>List</button>
+</header>
+<main>
+ <section id="gate"><p id="gate-text">Checking your ticket…</p><a id="gate-link" class="btn gold" href="account.html" hidden>Sign in</a></section>
+ <div id="map" hidden aria-label="Map of wing stops"></div>
+ <section id="list" hidden aria-label="Wing stops by town"></section>
+ <aside id="sheet" hidden role="dialog" aria-labelledby="stop-name" tabindex="-1"></aside>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/pj-auth.js"></script>
+<script src="assets/js/pj-wing-tour.js"></script>
+</body></html>
