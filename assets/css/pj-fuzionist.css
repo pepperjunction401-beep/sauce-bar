@@ -62,3 +62,5 @@
 @media(pointer:coarse) and (max-height:650px){
  .pj-fuz-ask{gap:6px}.pj-fuz-ask input{padding:8px 9px}.pj-fuz-ask .pj-fuz-gold{padding:5px 9px;font-size:13px}
 }
+/* Tells people he is AI. Stays up the whole chat (2027-01-02) */
+.pj-fuz-say small{display:block;margin-top:1px;color:#6a5340;font:11px/1.2 Georgia,serif}

@@ -47,7 +47,7 @@
   /* ---- his panel ---- */
   var panel = document.createElement('section');
   panel.id = 'pj-fuz'; panel.hidden = true; panel.setAttribute('aria-label', 'The Fuzionist');
-  panel.innerHTML = '<div class="pj-fuz-say" aria-live="polite"><b>The Fuzionist</b><p></p></div><div class="pj-fuz-recipes"></div><div class="pj-fuz-acts"></div>' +
+  panel.innerHTML = '<div class="pj-fuz-say" aria-live="polite"><b>The Fuzionist</b><small>Your AI Fuzionist</small><p></p></div><div class="pj-fuz-recipes"></div><div class="pj-fuz-acts"></div>' +
     '<form class="pj-fuz-ask" hidden><input autocomplete="off" enterkeyhint="go" maxlength="300" aria-label="Talk to the Fuzionist" placeholder="Tell me what you\u2019re after"><button type="submit" class="pj-fuz-gold">TELL HIM</button></form><div class="pj-fuz-recipes pj-fuz-older"></div>';
   var call = document.createElement('button');
   call.id = 'pj-fuz-call'; call.type = 'button'; call.className = 'pj-fuz-gold pj-fuz-wine'; call.hidden = true; call.textContent = 'CONSULT';
