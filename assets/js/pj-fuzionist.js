@@ -173,6 +173,24 @@
   }, true);
   call.addEventListener('click', consult);
   form.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value.trim(); if (!t || !M.data().length) return; input.value = ''; input.blur(); tell(t); });
+  /* Phones: while they type, his panel fills what the keyboard leaves and the shelf waits behind it.
+     When the keyboard goes, everything is back where it was. Computers never get this. */
+  var touch = window.matchMedia('(pointer: coarse)'), vv = window.visualViewport, typing = false, left = 0, was = 0;
+  function fit() {
+    if (!typing) return;
+    panel.style.setProperty('--fuz-top', (vv ? vv.offsetTop : 0) + 'px');
+    panel.style.setProperty('--fuz-high', (vv ? vv.height : window.innerHeight) + 'px');
+  }
+  function type(on) {
+    clearTimeout(left);
+    if (on === typing) return;
+    typing = on; document.body.classList.toggle('pj-fuz-typing', on);
+    if (on) { was = window.scrollY; fit(); panel.scrollTop = 0; } else { window.scrollTo(0, was); panel.scrollTop = 0; }
+  }
+  input.addEventListener('focus', function () { if (touch.matches) type(true); });
+  input.addEventListener('blur', function () { clearTimeout(left); left = setTimeout(function () { type(false); }, 120); });   // a moment, so a tap on a link still lands
+  form.querySelector('button').addEventListener('mousedown', function (e) { e.preventDefault(); });                        // keeps the box still while TELL HIM is tapped
+  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
   var mo = new MutationObserver(look);
   [cabinet, shelf, detail].forEach(function (l) { mo.observe(l, { attributes: true, attributeFilter: ['class'] }); });
 

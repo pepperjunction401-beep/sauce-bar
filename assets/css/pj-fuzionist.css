@@ -50,3 +50,15 @@
 /* links from earlier in the visit, under the text box */
 .pj-fuz-older .pj-fuz-recipe{background:linear-gradient(#4a2414,#2a1209);border-width:1.5px}
 .pj-fuz-older .pj-fuz-recipe:hover{background:linear-gradient(#6a3722,#3d1c10)}
+/* Phones and tablets: the text box never leaves the panel; only his words scroll (2027-01-02) */
+@media(pointer:coarse){
+ .pj-fuz-ask{position:sticky;bottom:0;z-index:1;margin:auto -2px 0;padding:8px 2px max(8px,env(safe-area-inset-bottom));background:#1f1009;box-shadow:0 -8px 10px #1f1009}
+ #pj-fuz{padding-bottom:0}
+ .pj-fuz-older{padding-bottom:10px}
+ .pj-fuz-ask input::placeholder{font-size:14px}
+ /* typing: he fills what the keyboard leaves */
+ body.pj-fuz-typing #pj-fuz{top:var(--fuz-top,0);left:0;right:0;bottom:auto;width:auto;height:var(--fuz-high,100dvh);border:0;animation:none}
+}
+@media(pointer:coarse) and (max-height:650px){
+ .pj-fuz-ask{gap:6px}.pj-fuz-ask input{padding:8px 9px}.pj-fuz-ask .pj-fuz-gold{padding:5px 9px;font-size:13px}
+}
