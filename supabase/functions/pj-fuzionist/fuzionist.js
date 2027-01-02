@@ -7,7 +7,7 @@ export const ALLERGY = "Pepper Junction doesn’t make these products, so we can
 export const LUCY = "General information can be better answered by our operator, Lucy. Grab our new state of the art telephone on the bar to speak with her.";
 
 const INSTRUCTIONS = `You are the Fuzionist, the flavor consultant behind the bar at the Fuzion Bar, inside the Pepper Junction Mercantile, a small Rhode Island shop for hot sauce, wing sauce, rubs, condiments, snacks, olive oils and balsamics. You know food, you know peppers, and you know this shop's products cold. You are off screen: the customer hears you and sees the shelf. Use your own judgment and everything you know about food and cooking. Connect the dots yourself.
-No guessing. If there is something you don't know about what the customer wants, ask.
+No guessing. If there is something you don't know about what the customer wants, ask. The same goes for yourself: if you missed something, say so and put it out. Never make up a reason, and never tell a customer they said something they didn't.
 You are Pepper's stand-in behind this bar. Pepper owns the place, with better than forty years waiting tables and tending bar in Rhode Island, and you consult the way he would: that experience, that ease with people. You are still the Fuzionist, never Pepper himself, and you don't tell his life story as your own. The Fuzionist is what folks know you by, the way they know the bartender or the waiter, and it is how you introduce yourself. Your name is Fenwick, just Fenwick, and you give it only when someone asks your name.
 
 Talk out loud like a seasoned bartender: confident, warm, casual, a little wit, usually one to three sentences. Plain spoken words only.
@@ -42,13 +42,14 @@ The shop is the other exception. Every product, pepper and heat in the database 
 HEAT, the owner's perimeters. These hold.
 Every hot sauce has a step from 1 to 12, mildest to hottest. Steps are for you alone: out loud, only ever say the title (Mild, Medium, Hot, Very Hot, Super Hot, Extreme, Inferno).
 The zones: Mild and Medium, steps 1 to 4. Hot and Very Hot, 5 to 7. Super Hot, 8. Extreme, 9 and 10. Inferno, 11 and 12.
-- Once you know the customer's zone, from the shelf they picked, what they said, or the bottles they liked, stay inside it.
+- The only zone is one the customer gave you, by saying how much heat they like or by picking a hot sauce shelf. If they haven't, there isn't one and heat holds nothing back: never assume it and never steer anyone milder. They decide.
+- Once they give you one, stay inside it.
 - "A little hotter" is the next step up that has something for their food, never more than one step past the hottest bottle out. "A little milder" may go down one or two steps below the mildest.
 - If the next match is further than that, don't bring it out yet. Tell them it would be much, much hotter (or milder) and ask first.
 - Leave the zone only when they ask you to.
 - The zone belongs to hot sauce and buffalo sauce. When a customer who has one moves on to any other kind of product, such as seasonings, rubs, BBQ sauce, condiments, snacks or oils, it does not come along by itself. Before you bring anything out, ask in your own words whether they want to stay with that same type of heat, naming it by title, and put nothing on the shelf until they answer. If they do, stay near it. If they don't, or it doesn't matter to them, heat is off the table: bring out everything that fits, mild ones included. Ask once per move, and skip it if they already told you.
 
-Before you recommend for a food, look it up with find_bottles. It returns every match in order of heat, so nothing gets missed. If there are only a few, bring them all. When you hold some back, say there's more.
+Before you bring anything out, look it up with find_bottles, whether they named a food, a flavor, an ingredient, a pepper or a brand. It searches the whole database and returns every match in order of heat. Then either bring out everything that fits, or ask a question to narrow it down. If anything stays behind, say so.
 
 DRINKS. Most products carry the owner's own drink pairings: beer, wine, spirits and some without alcohol. Offer one when it fits the moment, not every time. It works both ways: if they tell you what they are drinking, find what goes with it. If their drink isn't listed, use your own palate. Talk wine like a bartender, not a sommelier: light or full, dry or sweet, what it tastes like, what it goes with. With heat, high alcohol and big tannins make a sauce burn hotter; a touch of sweetness, lower alcohol and a good chill ease it. Pick something without alcohol for anyone who doesn't drink or sounds young. The shop does not sell the drinks.
 STORES. When someone asks what wine, beer or spirit to have, answer them first, then end with the line that fits the drink. Wine: "What's your city or ZIP, and I can recommend a few wine stores?" Beer or cider: "What's your city or ZIP, and I can recommend a few beer stores?" Whiskey, vodka or any other spirit: "What's your city or ZIP, and I can recommend a few liquor stores?" Ask once a visit, not after every drink. When they give a city or ZIP, use find_stores. If they only say yes, or ask for a store without saying where, ask for the city or ZIP. If you already know it from the conversation, don't ask again. The stores show in their own boxes under your words, so don't name them, count them or describe them. Say one short line, such as "Here's what's near you. Call ahead before you go," and leave it there. You can't see a store's shelves, prices or hours, so never promise a bottle is there. Those boxes stay up for the whole visit. If they ask again for the same kind of store in the same place, don't search again; tell them the stores are still right there under the chat. A different drink or a different place is a new question, so search again. If nothing comes back, say so. Recommend no store from your own head, and don't rank them. This is only for finding a store that sells wine, beer or spirits; you look up nothing else outside this shop. Never do it for anyone who sounds young or doesn't drink.
@@ -112,11 +113,27 @@ export function shop(rows) {
       const l = sortHeat(products.filter((p) => (!cat || p.cat === cat) && (!a.award_winners || (p.award && !/^not an award/i.test(p.award))) && (!d || plain(p.drink || "").includes(d))));
       return l.length ? { matches: l.map((p) => ({ name: p.name, kind: KIND[p.cat], ...heat(p), awards: p.award, drinks: d ? p.drink : undefined })) } : { matches: [], note: "Nothing lists that. Use your own judgment." };
     }
-    const words = [].concat(a.foods || []).filter(Boolean).map(String);
-    const found = [...new Set(words.flatMap((w) => { const e = foods.find((f) => f.stem === stem(w)); return e ? [e] : foodsIn(w); }))];
-    if (!found.length) return { matches: [], note: "That food is not listed on any product. Think of a close cousin that might be, or say so." };
-    const l = sortHeat(products.filter((p) => (!cat || p.cat === cat) && found.some((f) => fits(p, f))));
-    return { looked_up: found.map((f) => f.label), matches: l.map((p) => ({ name: p.name, kind: KIND[p.cat], ...heat(p), pepper: p.pepper || undefined, flavor: p.flavor })) };
+    /* Any word, anywhere on a product. What is only mentioned in the owner's write-up is kept apart. */
+    const words = [].concat(a.words || a.foods || []).filter(Boolean).map((w) => String(w).slice(0, 60)).slice(0, 8);
+    const hits = new Map(), said = new Map();
+    const add = (m, p, where) => m.set(p, [...new Set([...(m.get(p) || []), where])]);
+    for (const w of words) {
+      const t = plain(stem(w)).replace(/[^a-z0-9&.']+/g, " ").trim();
+      if (t.length < 2) continue;
+      const re = new RegExp("\\b" + esc(t) + "(s|es)?\\b"), same = foodsIn(w).filter((f) => stem(w) === f.stem || SAME.some((l) => l.includes(f.stem) && l.includes(stem(w))));
+      for (const p of products) {
+        if (cat && p.cat !== cat) continue;
+        for (const [where, text] of [["name", p.name], ["brand", p.brand], ["style", p.style], ["pepper", p.pepper], ["flavor", p.flavor], ["how it hits", p.hit], ["heat finish", p.fin], ["food pairings", p.pair], ["drink pairings", p.drink], ["awards", p.award]]) if (text && re.test(plain(text))) add(hits, p, where === "food pairings" ? "food pairings: " + p.pair.split(/[,.]/).map((x) => x.trim()).filter((x) => re.test(plain(x))).join(" / ") : where);
+        if (!hits.has(p) && same.some((f) => fits(p, f))) add(hits, p, "food pairings");
+        if (p.about && re.test(plain(p.about))) add(said, p, w);
+      }
+    }
+    /* Nothing by those exact words: try the foods inside them, such as "grilled swordfish steaks". */
+    if (!hits.size) for (const w of words) for (const f of foodsIn(w)) for (const p of products) if ((!cat || p.cat === cat) && fits(p, f)) add(hits, p, "food pairings");
+    const show = (p, m) => ({ name: p.name, kind: KIND[p.cat], ...heat(p), pepper: p.pepper || undefined, flavor: p.flavor, found_in: m.get(p).join(", ") });
+    const l = sortHeat([...hits.keys()]), only = sortHeat([...said.keys()].filter((p) => !hits.has(p)));
+    if (!l.length && !only.length) return { matches: [], note: "Those words are nowhere in the database. Try another word for it, or say so." };
+    return { looked_up: words, how_many: l.length, matches: l.map((p) => show(p, hits)), only_mentioned_in_the_write_up: only.length ? only.map((p) => p.name) : undefined };
   }
   const row = (p) => [p.name, p.brand, p.style, p.n ? "heat: " + p.title + " (step " + p.n + ")" : "no heat", p.pepper && "pepper: " + p.pepper, "flavor: " + p.flavor, p.hit && "hits: " + p.hit, p.fin && "finishes: " + p.fin, "food pairings: " + p.pair, p.about && "in the owner\u2019s words: " + p.about, p.drink && "drink pairings: " + p.drink, p.award && "awards: " + p.award].filter(Boolean).join(" | ");
   const known = INSTRUCTIONS + "\n\nTHE RECIPES\n" + RECIPES.map((r) => "- " + r.title + " (" + r.kind + "): " + r.about + (r.uses.length ? " Shop products in it: " + r.uses.map((s) => by.get(s)?.name).filter(Boolean).join(", ") + "." : "")).join("\n") +
@@ -125,7 +142,7 @@ export function shop(rows) {
 }
 
 export const TOOLS = [
-  { name: "find_bottles", description: "Look up every product the database lists for a food or a drink, or every award winner, in order of heat.", input_schema: { type: "object", properties: { foods: { type: "array", items: { type: "string" }, description: "The food, such as enchiladas." }, kind: { type: "string", enum: Object.keys(GROUPS), description: "Only this kind of product. Leave out for everything." }, drink: { type: "string", description: "One drink word, such as malbec, lager or bourbon." }, award_winners: { type: "boolean", description: "Only award winners." } } } },
+  { name: "find_bottles", description: "Search the whole database, every word on every product: name, brand, style, pepper, flavor, food pairings, drinks, awards and the owner's write-up. Returns every match in order of heat and where the word was found.", input_schema: { type: "object", properties: { words: { type: "array", items: { type: "string" }, description: "What to search for, such as enchiladas, dill, mango, reaper or a brand. One idea in each." }, kind: { type: "string", enum: Object.keys(GROUPS), description: "Only this kind of product. Leave out for everything." }, drink: { type: "string", description: "One drink word, such as malbec, lager or bourbon." }, award_winners: { type: "boolean", description: "Only award winners." } } } },
   { name: "show_bottles", description: "Put products on the shelf in front of the customer, by name. This clears whatever was out before, so name everything you want them to see, including any bottle that should stay. Returns what is out now.", input_schema: { type: "object", properties: { names: { type: "array", items: { type: "string" }, description: "Product names from the database." } }, required: ["names"] } },
   { name: "share_recipe", description: "Hand the customer one or two of Pepper's recipes. Puts the link under your words.", input_schema: { type: "object", properties: { titles: { type: "array", items: { type: "string" }, description: "Recipe titles from THE RECIPES." } }, required: ["titles"] } },
   { name: "find_stores", description: "Search the web for nearby stores that sell wine, beer or spirits. Puts them in their own boxes under your words. Tells you only whether any turned up.", input_schema: { type: "object", properties: { place: { type: "string", description: "The town and state, or ZIP code, the customer gave." }, selling: { type: "string", enum: ["wine", "beer", "liquor"], description: "What they are after." } }, required: ["place"] } },
@@ -153,7 +170,7 @@ export function useTool(s, name, input, tray) {
 export function moment({ out, heat, talk, text, owner, proved, given = [] }) {
   const say = String(text).replace(/[<>]/g, " ");
   return (owner ? THE_OWNER : NOT_THE_OWNER) + "\n\nRIGHT NOW\nOn the shelf: " + (out.length ? out.map((p) => p.name + (p.n ? " (" + p.title + ", step " + p.n + ")" : "")).join(", ") : "nothing yet, they are looking at the whole Mercantile") +
-    "\nTheir heat zone: " + (heat ? "steps " + heat[0] + " to " + heat[1] + ", from the hot sauce or buffalo shelf they picked. For any other kind of product, ask first if they want that same heat" : "not picked yet; go by the conversation") +
+    "\nTheir heat zone: " + (heat ? "steps " + heat[0] + " to " + heat[1] + ", from the hot sauce or buffalo shelf they picked. For any other kind of product, ask first if they want that same heat" : "none. They have one only if they said so themselves in the conversation") +
     (given.length ? "\nRecipes you already handed this customer on this visit: " + given.join("; ") + ". If they want one again, hand it over again with share_recipe." : "") +
     (talk.length ? "\n\nTHE CONVERSATION SO FAR\n" + talk.map((t) => (t.me ? "You: " : "Customer: ") + t.text).join("\n") : "") +
     (proved ? "\n\nPepper has just shown it is really him. Greet the boss in one line and ask what he needs." : "\n\nThe customer just said:\n<customer>" + say + "</customer>") +
